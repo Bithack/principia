@@ -11,7 +11,6 @@ import com.bithack.principia.shared.LoginDialog;
 import com.bithack.principia.shared.OpenDialog;
 import com.bithack.principia.shared.PromptSettingsDialog;
 import com.bithack.principia.shared.PublishDialog;
-import com.bithack.principia.shared.PublishedDialog;
 import com.bithack.principia.shared.RegisterDialog;
 import com.bithack.principia.shared.RobotDialog;
 import com.bithack.principia.shared.ScriptDialog;
@@ -89,7 +88,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
     public static final int DIALOG_SETTINGS         = 121;
     public static final int DIALOG_LEVEL_PROPERTIES = 123;
     public static final int DIALOG_PROMPT_SETTINGS  = 129;
-    public static final int DIALOG_PUBLISHED        = 138;
     public static final int DIALOG_LUASCRIPT        = 141;
     public static final int DIALOG_FACTORY          = 149;
     public static final int DIALOG_OPEN_STATE       = 156;
@@ -205,7 +203,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
         case DIALOG_OPEN_STATE:         d = (new OpenDialog(true)).get_dialog(); break;
 
         case DIALOG_PUBLISH:            d = PublishDialog.get_dialog(); break;
-        case DIALOG_PUBLISHED:          d = (new PublishedDialog()).get_dialog(); break;
         case DIALOG_LOGIN:              d = LoginDialog.get_dialog(); break;
         case DIALOG_REGISTER:           d = RegisterDialog.get_dialog(); break;
 

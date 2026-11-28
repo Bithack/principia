@@ -300,6 +300,10 @@ void ui::open_dialog(int num, void *data/*=0*/) {
             UiCommunity::open();
             break;
 
+        case DIALOG_PUBLISHED:
+            UiPublished::open();
+            break;
+
         default: {
             jmethodID mid = env->GetStaticMethodID(cls, "open_dialog", "(IZ)V");
             if (mid)
@@ -355,6 +359,7 @@ void ui::render() {
     UiExport::layout();
     UiJumper::layout();
     UiCommunity::layout();
+    UiPublished::layout();
 
     imgui_driver.post_render();
 }

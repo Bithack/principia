@@ -116,11 +116,7 @@
     <string name="smooth_zoom">Smooth zoom</string>
     <string name="value">Value</string>
     <string name="do_not_require_dragfield">Do not require dragfield</string>
-    <string name="published_successfully_message_p1">Your level has been successfully published on the community website.</string>
-    <string name="published_successfully_message_p2">To view your level, or to submit it to a running contest, please click the button below.</string>
-    <string name="go_to_level_page">Go to level page</string>
     <string name="cancel">Cancel</string>
-    <string name="published_successfully">Published Successfully!</string>
 
     <string name="enable_border_scroll">Enable border scrolling</string>
     <string name="border_scroll_speed">Border scroll speed</string>
