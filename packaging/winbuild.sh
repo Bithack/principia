@@ -115,8 +115,8 @@ build_principia() {
 }
 
 download_nsis() {
-	NSIS_VER=3.12
-	NSIS_HASH="abf79bf16fb3401a56777275e0a421b0cca63398b42b266711abceaeca16ec7e"
+	NSIS_VER=3.13
+	NSIS_HASH="3838554d50dc6b99d48654fb68d05c84f54829b809cf485b2e0a4b033973b07d"
 
 	echo Downloading NSIS...
 

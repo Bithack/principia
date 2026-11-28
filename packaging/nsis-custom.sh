@@ -6,8 +6,8 @@ set -e
 # Packages:
 # apt install git g++ scons curl unzip zlib1g-dev --no-install-recommends
 
-NSIS_VER=3.12
-NSIS_TAG=v312
+NSIS_VER=3.13
+NSIS_TAG=v313
 
 # if /tmp/nsis-custom/ directory exists, remove it
 if [ -d /tmp/nsis-custom ]; then
