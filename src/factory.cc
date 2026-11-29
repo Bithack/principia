@@ -20,12 +20,23 @@ static std::vector<struct factory_object> oil_mixer_objects;
 
 static int filtered[512]; /* XXX */
 static int num_filtered = 0;
-static bool cat_hide[NUM_FACTORIES][of::num_categories];
-static int list_cats[] = {0,1,2,3,4,5,6};
-static const int num_list_cats = sizeof(list_cats)/sizeof(int);
+static std::vector<bool> cat_hide[NUM_FACTORIES];
+
+/// Get the categories of objects that have factory entries, to exclude categories with no objects
+static std::vector<bool> get_factory_categories(const std::vector<factory_object> &objects) {
+    std::vector<bool> categories(of::num_categories, false);
+
+    for (const factory_object &object : objects) {
+        const menu_obj &mo = menu_objects[gid_to_menu_pos[object.gid]];
+        categories[mo.category] = true;
+    }
+
+    return categories;
+}
 
 factory::factory(int factory_type) {
     this->factory_type = factory_type;
+    cat_hide[factory_type].resize(of::num_categories, false);
 
     this->menu_scale = .66f;
     this->set_flag(ENTITY_IS_BETA,              true);
@@ -512,10 +523,13 @@ void game::render_factory() {
     slot_y = btn_outer_y * .8f;
 
     struct tms_sprite *label = 0;
+    float offset;
     if (fa->factory_type == FACTORY_GENERIC) {
         label = filterlabel;
+        offset = 3.f;
     } else if (fa->factory_type == FACTORY_ROBOT) {
         label = factionlabel;
+        offset = 2.f;
     }
 
     if (label) {
@@ -523,27 +537,33 @@ void game::render_factory() {
         tms_ddraw_set_color(this->get_surface()->ddraw, 0.7f, 0.7f, 0.7f, 1.f);
         glBindTexture(GL_TEXTURE_2D, this->texts->texture.gl_texture);
         tms_ddraw_sprite(this->get_surface()->ddraw, label,
-                _tms.window_width/2.f - fwidth/2.f + label->width/2.f,
-                _tms.window_height/2.f+fheight/2.f-top_height +slot_y*.25f,
+                _tms.window_width/2.f - fwidth/2.f + label->width / offset,
+                _tms.window_height/2.f + fheight/2.f - top_height +slot_y*.25f,
                 label->width*.7f,
                 label->height*.7f
                 );
 
         if (fa->factory_type == FACTORY_GENERIC) {
+            const std::vector<bool> categories = get_factory_categories(objs);
+
             float xp = 0.f;
-            for (int x=0; x<num_list_cats; x++) {
-                if (cat_hide[fa->factory_type][list_cats[x]])
+            for (int x=0; x<of::num_categories; x++) {
+                if (!categories[x])
+                    continue;
+
+                if (cat_hide[fa->factory_type][x])
                     tms_ddraw_set_color(this->get_surface()->ddraw, 0.3f, 0.3f, 0.3f, 1.f);
                 else
                     tms_ddraw_set_color(this->get_surface()->ddraw, 1.f, 1.f, 1.f, 1.f);
-                tms_ddraw_sprite(this->get_surface()->ddraw, catsprite_hints[list_cats[x]],
-                        _tms.window_width/2.f - fwidth/2.f + xp + catsprite_hints[list_cats[x]]->width*.7f/2.f + label->width + _tms.xppcm*.125f,
+
+                tms_ddraw_sprite(this->get_surface()->ddraw, catsprite_hints[x],
+                        _tms.window_width/2.f - fwidth/2.f + xp + catsprite_hints[x]->width*.7f/2.f + label->width - _tms.xppcm*.125f,
                         _tms.window_height/2.f+fheight/2.f-top_height +slot_y*.25f,
-                        catsprite_hints[list_cats[x]]->width*.7f,
-                        catsprite_hints[list_cats[x]]->height*.7f
+                        catsprite_hints[x]->width*.7f,
+                        catsprite_hints[x]->height*.7f
                         );
 
-                xp += _tms.xppcm * .125f + catsprite_hints[list_cats[x]]->width*.7f;
+                xp += _tms.xppcm * .125f + catsprite_hints[x]->width*.7f;
             }
         } else if (fa->factory_type == FACTORY_ROBOT) {
             float xp = 0.f;
@@ -904,15 +924,20 @@ int game::factory_handle_event(tms::event *ev) {
 
                         float xp = 0.f;
                         if (fa->factory_type == FACTORY_GENERIC) {
-                            for (int x=0; x<num_list_cats; x++) {
-                                float dx = sp.x - (_tms.window_width/2.f - fwidth/2.f + xp + catsprite_hints[list_cats[x]]->width*.7f/2.f + label->width + _tms.xppcm*.125f);
+                            const std::vector<bool> categories = get_factory_categories(fa->objects());
+
+                            for (int x=0; x<of::num_categories; x++) {
+                                if (!categories[x])
+                                    continue;
+
+                                float dx = sp.x - (_tms.window_width/2.f - fwidth/2.f + xp + catsprite_hints[x]->width*.7f/2.f + label->width - _tms.xppcm*.125f);
                                 float dy = sp.y - (_tms.window_height/2.f+fheight/2.f-top_height +slot_y*.25f);
-                                if (fabsf(dx) < catsprite_hints[list_cats[x]]->width*.7f/2.f + _tms.xppcm*.125f/2.f
-                                    && fabsf(dy) < catsprite_hints[list_cats[x]]->height*.7f/2.f + _tms.yppcm*.125f/2.f) {
-                                    cat_hide[fa->factory_type][list_cats[x]] = !cat_hide[fa->factory_type][list_cats[x]];
+                                if (fabsf(dx) < catsprite_hints[x]->width*.7f/2.f + _tms.xppcm*.125f/2.f
+                                    && fabsf(dy) < catsprite_hints[x]->height*.7f/2.f + _tms.yppcm*.125f/2.f) {
+                                    cat_hide[fa->factory_type][x] = !cat_hide[fa->factory_type][x];
                                 }
 
-                                xp += _tms.xppcm * .125f + catsprite_hints[list_cats[x]]->width*.7f;
+                                xp += _tms.xppcm * .125f + catsprite_hints[x]->width*.7f;
                             }
                         } else if (fa->factory_type == FACTORY_ROBOT) {
                             float w = 17.5f;
@@ -920,7 +945,7 @@ int game::factory_handle_event(tms::event *ev) {
                                 float dx = sp.x - (_tms.window_width/2.f - fwidth/2.f + xp + w/2.f + label->width + _tms.xppcm*.125f);
                                 float dy = sp.y - (_tms.window_height/2.f+fheight/2.f-top_height +slot_y*.25f);
                                 if (fabsf(dx) < w/2.f + _tms.xppcm*.125f/2.f
-                                    && fabsf(dy) < catsprite_hints[list_cats[x]]->height*.7f/2.f + _tms.yppcm*.125f/2.f) {
+                                    && fabsf(dy) < w/2.f + _tms.yppcm*.125f/2.f) {
                                     fa->properties[2].v.i = x;
                                 }
 

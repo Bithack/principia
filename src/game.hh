@@ -1176,8 +1176,8 @@ class game : public pscreen {
 extern game *G;
 
 extern int gid_to_menu_pos[256];
-extern tms_sprite *catsprites[of::num_categories+1];
-extern tms_sprite *catsprite_hints[of::num_categories];
+extern std::vector<tms_sprite*> catsprites;
+extern std::vector<tms_sprite*> catsprite_hints;
 extern tms_sprite *filterlabel;
 extern tms_sprite *factionlabel;
 extern tvec2 move_pos;

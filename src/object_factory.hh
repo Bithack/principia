@@ -248,7 +248,8 @@ class of
     /// global entity id counter
     static uint32_t _id;
 
-    static const int num_categories = 10;
+    static int num_categories;
+    static void init();
 
     static const char *get_object_name_by_gid(uint32_t gid);
 

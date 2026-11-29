@@ -152,6 +152,10 @@
 #include "world.hh"
 #include "ysplitter.hh"
 
+#include <SDL3/SDL.h>
+#include <stdlib.h>
+#include <string.h>
+
 static entity* new_plank() { return new beam(BEAM_THICK); }
 static entity* new_thinplank() { return new beam(BEAM_THIN); }
 static entity* new_robot() { return new robot(); }
@@ -631,327 +635,115 @@ static entity* (*c_creator[])() = {
 
 static int num_creators = sizeof(c_creator)/sizeof(void*);
 
-static const char *categories[] = {
-    "Basic",
-    "Mechanics",
-    "Electronics",
-    "Robotics",
-    "Signal-i1o1",
-    "Signal-i2o1",
-    "Signal-misc",
-    "Tools/effects",
-    "Interaction",
-    "Game",
+struct object_menu_category {
+    const char *name;
+    const char *hint;
+    std::vector<int> ids;
 };
 
-static const char *category_hints[] = {
-    "bas",
-    "mech",
-    "elec",
-    "rob",
-    "s-i1",
-    "s-i2",
-    "s-m",
-    "t/fx",
-    "i",
-    "game",
-};
+static std::vector<object_menu_category> menu_categories;
+static char *menu_data = 0;
+int of::num_categories = 0;
 
-/* Basic */
-static int c0_ids[] = {
-    O_PLANK,
-    O_THICK_PLANK,
-    O_BALL,
-    O_BOX,
-    O_CORNER,
-    O_CYLINDER,
-    O_SUBLAYER_PLANK,
-    O_PLATFORM,
-    O_METAL_BALL,
-    O_RUBBER_BEAM,
-    O_PLASTIC_BEAM,
-    O_PLASTIC_BOX,
-    O_PLASTIC_POLYGON,
-    //O_SEPARATOR,
-    //O_ROOM,
-    O_PIXEL,
-    O_TPIXEL,
-    O_DUMMY,
-    O_SPIKES,
-    O_STICKY_NOTE,
-    O_PLASTIC_CUP,
-    O_BREADBOARD,
-    O_RAIL_STRAIGHT,
-    O_RAIL_UP,
-    O_RAIL_DOWN,
-    O_RAIL_TURN,
-    O_BALL_PIPELINE,
-};
+void of::init() {
+    // Just in case we will reinitialise at runtime
+    menu_categories.clear();
+    num_categories = 0;
+    SDL_free(menu_data);
 
-/* Mechanics */
-static int c1_ids[] = {
-    O_TRAMPOLINE,
-    O_ROPE,
-    O_RUBBERBAND,
-    O_WHEEL,
-    O_SEESAW,
-    O_OPEN_PIVOT,
-    O_DAMPER,
-    O_WALL_PIVOT,
-    O_THRUSTER,
-    O_ROCKET,
-    O_CONVEYOR,
-    O_FAN,
-    O_BUTTON,
-    O_TOGGLE_BUTTON,
-    O_WEIGHT,
-    O_BOMB,
-    O_LAND_MINE,
-    //O_GEARBOX,
-    O_ANGULAR_DAMPER,
-    O_GEAR,
-    O_MAGNET,
-    O_ELECTROMAGNET,
-    // put here because of lack of space in Basic categ
-    O_SEPARATOR
-};
+    menu_data = static_cast<char *>(SDL_LoadFile("data/menu_objects.txt", 0));
+    if (!menu_data) {
+        tms_fatalf("Unable to load menu objects: %s", SDL_GetError());
+        return;
+    }
 
-/* Electronics */
-static int c2_ids[] = {
-    O_BATTERY,
-    O_POWER_SUPPLY,
-    O_SIMPLE_MOTOR,
-    O_POWER_CABLE,
-    O_SIGNAL_CABLE,
-    O_INTERFACE_CABLE,
-    O_JUMPER,
-    O_MAGNETIC_PLUG,
-    O_MAGNETIC_SOCKET,
-    O_INTERFACE_CLIP,
-    O_SIGNALCLIP,
-    O_EC_RESISTOR,
-    O_RECEIVER,
-    O_TRANSMITTER,
-    O_BROADCASTER,
-    O_MINI_TRANSMITTER,
-};
+    int category = -1;
+    int line_number = 0;
+    char *next;
+    for (char *line = menu_data; line; line = next) {
+        ++line_number;
 
-/* Robotics */
-static int c3_ids[] = {
-    O_DC_MOTOR,
-    O_SERVO_MOTOR,
-    O_LINEAR_MOTOR,
-    O_LINEAR_SERVO_MOTOR,
-    O_CT_MINI,
-    O_CT_SERVO,
-    O_CT_FEEDBACK,
-    O_RC_MICRO,
-    O_RC_BASIC,
-    O_RC_IO3,
-    O_RC_MONSTRO,
-    O_LASER,
-    O_LASER_BOUNCER,
-    O_LASER_SENSOR,
-    O_PROXIMITY_SENSOR,
-    O_PRESSURE_SENSOR,
-    O_IMPACT_SENSOR,
-    O_ANGULARVELMETER,
-    O_VELMETER,
-    O_TILTMETER,
-    O_GYROSCOPE,
-    O_OBJECT_FINDER,
-    O_ID_FIELD,
-    O_OBJECT_FIELD,
-    O_TARGET_SETTER,
-};
+        next = strchr(line, '\n');
+        if (next)
+            *next++ = '\0';
 
-/* Signal-i1o1 */
-static int c4_ids[] = {
-    O_INVERTER,
-    O_FLOOR,
-    O_CEIL,
-    O_SQUARE,
-    O_SQRT,
-    O_SPARSIFIER,
-    O_SPARSIFIERPLUS,
-    O_EPSILON,
-    O_TOGGLER,
-    O_MAVG,
-    O_ZERO_RESET_MAVG,
-    O_FIFO,
-    O_VALUE_SHIFT,
-    O_CLAMP,
-    O_MULADD,
-    O_ESUB,
-    O_DECAY,
-    O_LINEAR_DECAY,
-    O_LIMIT,
-    O_SNAP,
-    O_BOUNDARY,
-};
+        // Handle comments, cut off inline comments on the same line
+        char *comment = strstr(line, "//");
+        if (comment)
+            *comment = '\0';
 
-/* Signal-i2o1 */
-static int c5_ids[] = {
-    O_XORGATE,
-    O_ORGATE,
-    O_ANDGATE,
-    O_NANDGATE,
-    O_IFGATE,
-    O_CMPE,
-    O_CMPL,
-    O_CMPLE,
-    O_MIN,
-    O_MAX,
-    O_SUM,
-    O_MUL,
-    O_AVG,
-    O_CONDENSER,
-    O_WRAPCONDENSER,
-    O_MEMORY,
-    O_WRAPADD,
-    O_WRAPSUB,
-    O_WRAPDIST,
-};
+        line += strspn(line, " \t\r");
+        char *end = line + strlen(line);
+        while (end > line && strchr(" \t\r", end[-1]))
+            *--end = '\0';
 
-/* Signal-misc */
-static int c6_ids[] = {
-    O_YSPLITTER,
-    O_MEGASPLITTER,
-    O_IFELSE,
-    O_IFSELECT,
-    O_HALFUNPACK,
-    O_HALFPACK,
-    O_SINCOS,
-    O_ATAN2,
-    O_SWITCH,
-    O_PASSIVE_DISPLAY,
-    O_ACTIVE_DISPLAY,
-    O_DEBUGGER,
-    O_GRAPH,
-    O_POINTER,
-    O_CAMERA_ROTATOR,
-    O_SINEWAVE,
-    O_SAWTOOTH,
-    O_RANDOM,
-    O_TIMER,
-    O_EVENT_LISTENER,
-    O_KEY_LISTENER,
-    O_HP_CONTROL,
-    O_SEQUENCER,
-    O_VAR_GETTER,
-    O_VAR_SETTER,
-};
+        if (!*line)
+            continue;
 
-/* Tools/effects */
-static int c7_ids[] = {
-    O_FX_EMITTER,
-    O_SFX_EMITTER,
-    O_SYNTHESIZER,
-    O_TIMECTRL,
-    O_GRAVITY_MANAGER,
-    O_GRAVITY_SETTER,
-    O_ARTIFICIAL_GRAVITY,
-    O_STABILIZER,
-    O_LUASCRIPT,
-    O_SHAPE_EXTRUDER,
-    O_EMITTER,
-    O_MINI_EMITTER,
-    O_ABSORBER,
-    O_MINI_ABSORBER,
-    O_MULTI_EMITTER,
-    O_AUTO_ABSORBER,
-    O_AUTO_PROTECTOR,
-    O_FLUID
-};
+        if (line[0] == '#') {
+            category = -1;
 
-/* Interaction */
-static int c8_ids[] = {
-    O_CURSOR_FIELD,
-    O_CURSOR_FINDER,
-    O_PROMPT,
-    O_CAM_MARKER,
-    O_CAM_TARGETER,
-    O_CAM_ZOOMER,
-    O_RC_ACTIVATOR,
-    O_PLAYER_ACTIVATOR,
-    O_INTERACTIVE_CYLINDER,
-    O_INTERACTIVE_BOX,
-    O_INTERACTIVE_BALL,
-    O_DRAGFIELD,
-    O_VENDOR,
-    O_TREASURE_CHEST,
-};
+            // First part is the category name
+            char *name = line + 1;
+            name += strspn(name, " \t");
 
-/* Game */
-static int c9_ids[] = {
-    O_ROBOT,
-    O_SPIKEBOT,
-    O_COMPANION,
-    O_BOMBER,
-    O_LOBBER,
-    O_MINIBOT,
-    O_ANIMAL,
-    O_MINI_SPIKEBOT,
-    O_LADDER,
-    O_LADDER_STEP,
-    O_COMMAND_PAD,
-    O_GOAL,
-    O_BACKPACK,
-    O_CHECKPOINT,
-    O_GUARDPOINT,
-    O_GAMEMAN,
-    O_ROBOTMAN,
-    O_SOUNDMAN,
-    O_LEVEL_MANAGER,
-    O_PKG_WARP,
-    O_PKG_STATUS,
-    O_ITEM,
-    O_OILRIG,
-    O_FACTORY,
-    O_ROBOT_FACTORY,
-    O_ARMORY,
-    O_OIL_MIXER,
-    O_REPAIR_STATION,
-    O_CRANE,
-    O_SUCTION_CUP,
-    O_RESOURCE,
-    O_PLANT,
-    O_STATE_SAVER,
-    O_DECORATION,
-};
+            // Second part is the shortened hint name of the category
+            char *hint = strchr(name, '|');
+            if (hint) {
+                *hint++ = '\0';
+                hint += strspn(hint, " \t");
+                end = name + strlen(name);
+                while (end > name && strchr(" \t", end[-1]))
+                    *--end = '\0';
+            }
 
-static const int num_objects[of::num_categories] = {
-    (sizeof(c0_ids)/sizeof(int)),
-    (sizeof(c1_ids)/sizeof(int)),
-    (sizeof(c2_ids)/sizeof(int)),
-    (sizeof(c3_ids)/sizeof(int)),
-    (sizeof(c4_ids)/sizeof(int)),
-    (sizeof(c5_ids)/sizeof(int)),
-    (sizeof(c6_ids)/sizeof(int)),
-    (sizeof(c7_ids)/sizeof(int)),
-    (sizeof(c8_ids)/sizeof(int)),
-    (sizeof(c9_ids)/sizeof(int)),
-};
+            if (!*name) {
+                tms_warnf("menu_objects (%d): empty category name", line_number);
+                continue;
+            }
 
-static int *ids[] = {
-    c0_ids, c1_ids, c2_ids, c3_ids, c4_ids, c5_ids, c6_ids,c7_ids,c8_ids,c9_ids
-};
+            // Hint should probably be required too, but let's just fallback to the full name
+
+            object_menu_category cat = {name, hint && *hint ? hint : name, {}};
+            menu_categories.push_back(cat);
+
+            category = num_categories++;
+            continue;
+        }
+
+        long gid = strtol(line, &end, 10);
+        if (end == line || *end || gid < 0 || gid >= num_creators) {
+            tms_warnf("menu_objects (%d): invalid object ID '%s'", line_number, line);
+            continue;
+        }
+
+        if (category == -1) {
+            tms_warnf("menu_objects (%d): object ID outside a category", line_number);
+            continue;
+        }
+
+        menu_categories[category].ids.push_back(static_cast<int>(gid));
+    }
+
+    if (num_categories == 0)
+        tms_fatalf("menu_objects: no object menu categories defined");
+}
 
 int of::get_gid(int category, int child) {
     /* TODO: bounds check */
-    return ids[category][child];
+    return menu_categories[category].ids[child];
 }
 
 int of::get_num_objects(int cat) {
-    return num_objects[cat];
+    return static_cast<int>(menu_categories[cat].ids.size());
 }
 
 const char *of::get_category_name(int x) {
-    return categories[x];
+    return menu_categories[x].name;
 }
 
 const char *of::get_category_hint(int x) {
-    return category_hints[x];
+    return menu_categories[x].hint;
 }
 
 static entity *_create(p_gid id) {

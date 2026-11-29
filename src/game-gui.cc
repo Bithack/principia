@@ -153,17 +153,15 @@ float menu_xdim, menu_ydim;
 
 static tms_sprite *betasprite;
 static tms_sprite *devsprite;
-tms_sprite *catsprites[of::num_categories+1];
-tms_sprite *catsprite_hints[of::num_categories];
+std::vector<tms_sprite*> catsprites;
+std::vector<tms_sprite*> catsprite_hints;
 tms_sprite *filterlabel;
 tms_sprite *factionlabel;
 static int widest_catsprite = 0;
 static int tallest_catsprite = 0;
 
-float cat_pos[of::num_categories];
-
 std::vector<struct menu_obj> menu_objects;
-std::vector<int> menu_objects_cat[of::num_categories];
+std::vector<std::vector<int>> menu_objects_cat;
 
 int gid_to_menu_pos[256];
 
@@ -1410,6 +1408,10 @@ void game::init_gui() {
     tms_infof("Initializing GUI ");
 
     gui_init = true;
+
+    catsprites.resize(of::num_categories + 1);
+    catsprite_hints.resize(of::num_categories);
+    menu_objects_cat.resize(of::num_categories);
 
     this->text_small = new p_text(font::small);
 
