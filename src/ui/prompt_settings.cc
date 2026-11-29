@@ -45,6 +45,7 @@ namespace UiPromptSettings {
         ImGui_CenterNextWindow();
         ImGui::SetNextWindowSize(UI(300, .0));
         if (ImGui::BeginPopupModal("Prompt##prompt_settings", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
 
             ImGui::SetNextItemWidth(-FLT_MIN);
             ImGui::InputTextMultiline("##message", prompt_text, sizeof(prompt_text), ImVec2(0, ImGui::GetTextLineHeight() * 8),

@@ -123,6 +123,8 @@ namespace UiFrequency {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("Frequency", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             unsigned int max_freq = range ? 4294967040 /* 2^32 - 256 */ : 4294967295 /* 2^32 - 1 */;
             ImGui::DragScalar("Frequency", ImGuiDataType_U32, &freq_range_start, .1, 0, &max_freq, "%u", ImGuiSliderFlags_AlwaysClamp);
             freq_range_size++;

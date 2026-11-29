@@ -45,6 +45,8 @@ namespace UiCamTargeter {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("Cam Targeter", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             ImGui::Text("Follow mode:");
 
             if (ImGui::BeginCombo(" ", follow_mode_names[follow_mode])) {

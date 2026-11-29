@@ -67,6 +67,8 @@ namespace UiVariable {
         ImGui_CenterNextWindow();
         ImGui::SetNextWindowSize(UI(280., 0.));
         if (ImGui::BeginPopupModal("Variable chooser", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             ImGui::Text("Variable name:");
             ImGui::InputText("##VariableName", variable_name, IM_ARRAYSIZE(variable_name));
 

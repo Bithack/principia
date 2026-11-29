@@ -33,6 +33,8 @@ namespace UiResource {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("Resource", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             if (ImGui::BeginCombo("##resource", resource_data[selected_index].name)) {
                 for (int i = 0; i < NUM_RESOURCES; ++i) {
                     bool is_selected = (selected_index == i);

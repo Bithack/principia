@@ -50,6 +50,7 @@ namespace UiTimer {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("Timer", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
 
             if ((seconds * 1000 + milliseconds) < TIMER_MIN_TIME) {
                 seconds = 0;

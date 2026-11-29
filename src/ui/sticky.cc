@@ -49,6 +49,8 @@ namespace UiSticky {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("Sticky Note", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             ImGui::Checkbox("Center X", &center_x);
             ImGui::SameLine();
             ImGui::Checkbox("Center Y", &center_y);

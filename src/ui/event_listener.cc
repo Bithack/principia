@@ -44,6 +44,8 @@ namespace UiEventListener {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("Event listener", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             if (ImGui::BeginCombo("##event", events[selected_event])) {
                 for (int i = 0; i < sizeof(events) / sizeof(events[0]); ++i) {
                     bool is_selected = (selected_event == i);

@@ -84,6 +84,8 @@ namespace UiTreasureChest {
         ImGui_CenterNextWindow();
         ImGui::SetNextWindowSize(UI(300., 0.));
         if (ImGui::BeginPopupModal("Treasure chest", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             entity* e = G->selection.e;
 
             // Entities

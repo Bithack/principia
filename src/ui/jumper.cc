@@ -35,6 +35,7 @@ namespace UiJumper {
 
 		ImGui_CenterNextWindow();
 		if (ImGui::BeginPopupModal("Jumper", REF_TRUE, MODAL_FLAGS)) {
+			ImGui_CloseOnTapout();
 
 			ImGui::SliderFloat("Value", &jumper_value, 0.0f, 1.0f, "%.4f",
 				ImGuiSliderFlags_AlwaysClamp);

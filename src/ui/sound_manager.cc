@@ -37,6 +37,7 @@ namespace UiSoundManager {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("Sound Manager", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
 
             if (ImGui::BeginCombo("##sound", sm::sound_lookup[selected_sound]->name)) {
                 for (int i = 0; i < sizeof(sm::sound_lookup) / sizeof(sm::sound_lookup[0]); ++i) {

@@ -35,6 +35,7 @@ namespace UiSfxEmitterLegacy {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("SFX Emitter (legacy)", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
 
             ImGui::TextUnformatted("Sound");
             if (ImGui::BeginCombo("##sound", sfxemitter_options[sound_id].name)) {

@@ -113,6 +113,8 @@ namespace UiDigitalDisplay {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal(active_display ? "Active display###digi_display" : "Passive display###digi_display", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             if (!active_display)
                 ImGui::Checkbox("Wrap around", &wrap);
 

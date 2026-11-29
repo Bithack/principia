@@ -71,6 +71,8 @@ namespace UiLevelManager {
         ImGui_CenterNextWindow();
         ImGui::SetNextWindowSize(UI(700., 0.));
         if (ImGui::BeginPopupModal("Level Manager", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             bool any_level_found = false;
 
             if (pending_delete_id == 0)

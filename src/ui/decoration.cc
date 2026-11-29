@@ -30,6 +30,8 @@ namespace UiDecoration {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("Decoration type", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             if (ImGui::BeginCombo(" ", decorations[selected_index].name)) {
                 for (int i = 0; i < NUM_DECORATIONS; ++i) {
                     bool is_selected = (selected_index == i);

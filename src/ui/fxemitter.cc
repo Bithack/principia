@@ -63,6 +63,8 @@ namespace UiFXEmitter {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("FX Emitter", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             ImGui::Text("Effects:");
 
             for (int n = 0; n < 4; ++n) {

@@ -45,6 +45,7 @@ namespace UiPublish {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("Publish", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
 
             ImGui::Text("Name:");
             // make the input label 100% width

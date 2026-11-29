@@ -358,6 +358,8 @@ namespace UiSettings {
                 std::min(viewport->WorkSize.y * 0.98f, UI(510) + footer_height)),
             ImGuiCond_Always);
         if (ImGui::BeginPopupModal("Settings", is_saving ? NULL : REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             if ((if_done == IfDone::Exit) && !is_saving) {
                 ImGui::CloseCurrentPopup();
                 ImGui::EndPopup();

@@ -43,6 +43,8 @@ namespace UiShapeExtruder {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("Shape Extruder", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             ImGuiSliderFlags flags = ImGuiSliderFlags_AlwaysClamp;
             ImGui::SliderFloat("Right", &val_right, 0.0f, 2.0f, "%.2f", flags);
             ImGui::SliderFloat("Up", &val_up, 0.0f, 2.0f, "%.2f", flags);

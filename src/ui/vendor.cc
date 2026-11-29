@@ -31,6 +31,8 @@ namespace UiVendor {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("Vendor", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             ImGui::Text("Num. items required");
 
             ImGui::DragInt("##numitems", &items_required, .1, 1, 65535, "%d",

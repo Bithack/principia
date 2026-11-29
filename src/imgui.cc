@@ -26,6 +26,28 @@ void ImGui_CenterNextWindow() {
     ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Always, ImVec2(0.5f, 0.5f));
 }
 
+bool ImGui_TappingOutside() {
+    if (!_tms.touch_controls)
+        return false;
+
+    ImVec2 min = ImGui::GetWindowPos();
+    ImVec2 max = ImVec2(
+        min.x + ImGui::GetWindowSize().x,
+        min.y + ImGui::GetWindowSize().y
+    );
+
+    if (ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
+        ImVec2 mouse = ImGui::GetMousePos();
+
+        if (mouse.x < min.x || mouse.x > max.x ||
+            mouse.y < min.y || mouse.y > max.y) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
 void handle_do_open(bool *do_open, const char* name) {
     if (*do_open) {
         *do_open = false;

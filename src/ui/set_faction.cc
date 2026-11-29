@@ -32,6 +32,8 @@ namespace UiSetFaction {
         handle_do_open(&do_open, "Set Faction");
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("Set Faction", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             if (ImGui::BeginCombo("##faction", factions[selected_faction].name)) {
                 for (int i = 0; i < sizeof(factions) / sizeof(factions[0]); ++i) {
                     bool is_selected = (selected_faction == i);

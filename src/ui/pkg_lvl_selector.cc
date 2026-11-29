@@ -31,6 +31,8 @@ namespace UiPkgLvlSelector {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("Set level ID", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             ImGui::Text("Level ID:");
             ImGui::DragInt("##lvlid", &pkg_level, .1, 0, 255, "%d",
                 ImGuiSliderFlags_AlwaysClamp);

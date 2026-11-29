@@ -531,6 +531,7 @@ namespace UiLevelProperties {
             ImGuiCond_Always);
 
         if (ImGui::BeginPopupModal("Level properties", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
 
             const float footer_height =
                 ImGui::GetStyle().SeparatorSize +

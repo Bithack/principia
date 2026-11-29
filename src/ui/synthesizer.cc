@@ -60,6 +60,8 @@ namespace UiSynthesizer {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("Synthesizer", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             ImGuiSliderFlags flags = ImGuiSliderFlags_AlwaysClamp;
 
             //Base freq

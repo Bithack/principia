@@ -41,6 +41,8 @@ namespace UiLogin {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("Log in", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             if (login_status == LoginStatus::ResultSuccess) {
                 ImGui::CloseCurrentPopup();
                 ImGui::EndPopup();

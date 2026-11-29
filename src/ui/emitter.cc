@@ -32,6 +32,7 @@ namespace UiEmitter {
 
 		ImGui_CenterNextWindow();
 		if (ImGui::BeginPopupModal("Emitter", REF_TRUE, MODAL_FLAGS)) {
+			ImGui_CloseOnTapout();
 
 			ImGui::Text("Absorb entity after emitting:");
 

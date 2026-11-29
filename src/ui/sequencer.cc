@@ -59,6 +59,8 @@ namespace UiSequencer {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("Sequencer", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             if ((seconds * 1000 + milliseconds) < SEQUENCER_MIN_TIME) {
                 seconds = 0;
                 milliseconds = SEQUENCER_MIN_TIME;

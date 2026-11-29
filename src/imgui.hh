@@ -67,13 +67,20 @@ inline bool ImGui_EnterAction() {
 	return ImGui::IsKeyPressed(ImGuiKey_Enter) && !ImGui::IsAnyItemFocused();
 }
 
+bool ImGui_TappingOutside();
+
 inline bool ImGui_EscAction() {
-	return ImGui::IsKeyPressed(ImGuiKey_Escape) && !ImGui::IsAnyItemFocused();
+	return ImGui_TappingOutside() || (ImGui::IsKeyPressed(ImGuiKey_Escape) && !ImGui::IsAnyItemFocused());
 }
 
 inline void ImGui_CloseOnEsc() {
 	if (ImGui_EscAction())
 		ImGui::CloseCurrentPopup();
+}
+
+inline void ImGui_CloseOnTapout() {
+    if (ImGui_TappingOutside())
+        ImGui::CloseCurrentPopup();
 }
 
 inline bool ImGui_SaveKeybind() {

@@ -44,6 +44,8 @@ namespace UiCursorField {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("Cursor Field", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             ImGuiSliderFlags flags = ImGuiSliderFlags_AlwaysClamp;
             ImGui::SliderFloat("Lower X", &val_left, -3.f, 3.f, "%.1f", flags);
             ImGui::SliderFloat("Upper X", &val_right, -3.f, 3.f, "%.1f", flags);

@@ -55,7 +55,6 @@ namespace UiOpenObject {
 		ImGui::SetNextWindowSize(UI(600.f, 0.f));
 
 		if (ImGui::BeginPopupModal(multiemitter_mode ? "Select object###open_object" : "Import object###open_object", REF_TRUE, MODAL_FLAGS)) {
-
 			ImGui_CloseOnEsc();
 
 			ImGui::BeginChild("object_list_child", UI(0.f, 350.f), ImGuiChildFlags_NavFlattened, FRAME_FLAGS);

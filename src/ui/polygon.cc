@@ -36,6 +36,7 @@ namespace UiPolygon {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("Polygon", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
 
             ImGui::Text("Sublayer Depth");
             ImGui::SliderInt("##depth", &sublayer_depth, 1, 4, "%d", ImGuiSliderFlags_AlwaysClamp);

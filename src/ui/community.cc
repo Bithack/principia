@@ -24,6 +24,8 @@ namespace UiCommunity {
 
         const char *title = android_dialog ? "Leave level?###community-exit" : "Back to main menu?###community-exit";
         if (ImGui::BeginPopupModal(title, REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             ImGui::TextWrapped(android_dialog
                 ? "Do you want to return to the community site or to the main menu?"
                 : "Do you want to return to the main menu?");

@@ -43,6 +43,7 @@ namespace UiSfxEmitter {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("SFX Emitter", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
 
             ImGui::TextUnformatted("Sound");
             if (ImGui::BeginCombo("##sound", sm::sound_lookup[sound_id]->name)) {

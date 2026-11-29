@@ -35,6 +35,8 @@ namespace UiItem {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("Item", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             if (ImGui::BeginCombo("##item", item::get_ui_name(selected_item))) {
                 for (int i = 0; i < NUM_ITEMS; ++i) {
                     bool is_selected = (selected_item == i);

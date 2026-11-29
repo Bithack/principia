@@ -34,6 +34,8 @@ namespace UiKeyListener {
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("Key listener", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             if (ImGui::BeginCombo("##item", key_names[selected_item])) {
                 for (int i = 0; i < TMS_KEY__NUM; ++i) {
                     const char *name = key_names[i];

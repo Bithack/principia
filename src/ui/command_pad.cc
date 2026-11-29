@@ -48,6 +48,8 @@ namespace UiCommandPad {
         handle_do_open(&do_open, "Command Pad");
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("Command Pad", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             if (ImGui::BeginCombo("##command", cpad_type_names[selected_command])) {
 
                 for (int i = 0; i < sizeof(cpad_type_names) / sizeof(cpad_type_names[0]); ++i) {

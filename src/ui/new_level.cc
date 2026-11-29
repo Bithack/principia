@@ -12,8 +12,8 @@ static bool do_open = false;
     void layout() {
         handle_do_open(&do_open, "###new-level");
         ImGui_CenterNextWindow();
-        if (ImGui::BeginPopupModal("New level###new-level", REF_TRUE, MODAL_FLAGS)) {
 
+        if (ImGui::BeginPopupModal("New level###new-level", REF_TRUE, MODAL_FLAGS)) {
             ImGui_CloseOnEsc();
 
             if (ImGui::Button("Custom")) {

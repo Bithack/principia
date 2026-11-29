@@ -54,6 +54,8 @@ namespace UiConfirm {
         ImGui::SetNextWindowSize(UI(280, .0));
 
         if (ImGui::BeginPopupModal("Confirm", NULL, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             ImGui::TextWrapped("%s", confirm_text);
 
             ImGui::Dummy(UI(0.0f, 25.0f));

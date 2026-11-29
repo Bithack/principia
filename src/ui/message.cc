@@ -31,6 +31,8 @@ namespace UiMessage {
         }
         ImGui::SetNextWindowSize(UI(340., 0.));
         if (ImGui::BeginPopupModal(typ, NULL, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             if (msg_type == MessageType::Message) {
                 ImGui::PushStyleColor(ImGuiCol_FrameBg, ImVec4(0, 0, 0, 0));
                 ImGui::PushStyleVar(ImGuiStyleVar_FrameBorderSize, 0.0f);

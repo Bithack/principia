@@ -40,6 +40,7 @@ static bool do_open = false;
 
         ImGui_CenterNextWindow();
         if (ImGui::BeginPopupModal("Rubber", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
 
             ImGuiSliderFlags flags = ImGuiSliderFlags_AlwaysClamp;
             ImGui::SliderFloat("Restitution", &restitution, 0.0f, 1.0f, "%.2f", flags);

@@ -247,6 +247,8 @@ namespace UiRobot {
             ImGuiCond_Always);
 
         if (ImGui::BeginPopupModal("Robot settings", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnTapout();
+
             entity* e = G->selection.e;
 
             if (ImGui::BeginTable("layout", 2, ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV)) {
