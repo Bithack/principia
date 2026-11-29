@@ -15,14 +15,7 @@
     <string name="walking">Walking</string>
     <string name="dead">Dead</string>
     <string name="roaming">Roaming</string>
-    <string name="command">Command</string>
     <string name="remove">Remove</string>
-    <string name="next">Next</string>
-    <string name="previous">Previous</string>
-    <string name="delim">/</string>
-    <string name="insert">Insert</string>
-    <string name="append">Append</string>
-    <string name="object_name">Object name</string>
     <string name="info">Info</string>
     <string name="world">World</string>
     <string name="gameplay">Gameplay</string>
@@ -150,18 +143,12 @@
     <string name="display_wireless_frequency">Display wireless frequency</string>
     <string name="mute_all_sound">Mute all sounds</string>
     <string name="volume">Volume</string>
-    <string name="open_save">Open save</string>
-    <string name="restart_level">Restart level</string>
-    <string name="back_to_main_menu">Back to main menu</string>
-    <string name="back_to_sandbox">Back to sandbox</string>
-    <string name="back_to_community">Back to community</string>
     <string name="allow_high_score_submissions">Allow high score submissions</string>
     <string name="allow_quicksaving">Allow quicksaving</string>
     <string name="allow_respawn_without_checkpoint">Allow respawn without checkpoint</string>
     <string name="store_score_on_game_over">Store high score on game over</string>
     <string name="disable_endscreens">Disable end-screens</string>
     <string name="lower_score_is_better">Lower score is better</string>
-    <string name="save_state">Save state</string>
     <string name="dead_creature_destruction">Allow creature corpse destruction</string>
     <string name="state">State</string>
     <string name="equipment">Equipment</string>
@@ -183,5 +170,4 @@
     <string name="player_respawn_time">Player respawn time</string>
     <string name="confirm_quit_level">Are you sure you want to quit this level?</string>
     <string name="display_fps">Display FPS</string>
-    <string name="selfdestruct">Self-destruct</string>
 </resources>
