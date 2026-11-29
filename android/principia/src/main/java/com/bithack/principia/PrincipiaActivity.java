@@ -1,6 +1,5 @@
 package com.bithack.principia;
 
-import com.bithack.principia.shared.ColorChooserDialog;
 import com.bithack.principia.shared.ConfirmDialog;
 import com.bithack.principia.shared.ConfirmDialog.OnOptionSelectedListener;
 import com.bithack.principia.shared.FactoryDialog;
@@ -76,10 +75,8 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
     public static final int ACTION_ENTITY_MODIFIED = 38;
     public static final int ACTION_AUTOSAVE = 49;
 
-    public static final int DIALOG_BEAM_COLOR       = 101;
     public static final int DIALOG_OPEN             = 103;
     public static final int DIALOG_NEW_LEVEL        = 104;
-    public static final int DIALOG_PIXEL_COLOR      = 106;
     public static final int DIALOG_STICKY           = 109;
     public static final int DIALOG_OPEN_OBJECT      = 113;
     public static final int DIALOG_EXPORT           = 114;
@@ -91,7 +88,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
     public static final int DIALOG_LUASCRIPT        = 141;
     public static final int DIALOG_FACTORY          = 149;
     public static final int DIALOG_OPEN_STATE       = 156;
-    public static final int DIALOG_POLYGON_COLOR    = 157;
     public static final int DIALOG_PUBLISH          = 300;
     public static final int DIALOG_LOGIN            = 301;
     public static final int DIALOG_REGISTER         = 303;
@@ -192,9 +188,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
         case DIALOG_LEVEL_PROPERTIES:   d = LevelDialog.get_dialog(); break;
         case DIALOG_STICKY:             d = StickyDialog.get_dialog(); break;
         case DIALOG_ROBOT:              d = RobotDialog.get_dialog(); break;
-        case DIALOG_PIXEL_COLOR:        d = ColorChooserDialog.get_dialog(); break;
-        case DIALOG_BEAM_COLOR:         d = ColorChooserDialog.get_dialog(); break;
-        case DIALOG_POLYGON_COLOR:      d = ColorChooserDialog.get_dialog(); break;
         case DIALOG_MULTIEMITTER:       d = (new ImportDialog(true)).get_dialog(); break;
         case DIALOG_OPEN_OBJECT:        d = (new ImportDialog(false)).get_dialog(); break;
         case DIALOG_PROMPT_SETTINGS:    d = PromptSettingsDialog.get_dialog(); break;
@@ -308,9 +301,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
 
             case DIALOG_LEVEL_PROPERTIES:   LevelDialog.prepare(dialog); break;
             case DIALOG_ROBOT:              RobotDialog.prepare(dialog); break;
-            case DIALOG_PIXEL_COLOR:        ColorChooserDialog.prepare(dialog, true); break;
-            case DIALOG_BEAM_COLOR:         ColorChooserDialog.prepare(dialog, false); break;
-            case DIALOG_POLYGON_COLOR:      ColorChooserDialog.prepare(dialog, false); break;
             case DIALOG_STICKY:             StickyDialog.prepare(dialog); break;
             case DIALOG_PROMPT_SETTINGS:    PromptSettingsDialog.prepare(dialog); break;
             case DIALOG_LUASCRIPT:          ScriptDialog.prepare(dialog); break;

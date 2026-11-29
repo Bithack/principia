@@ -304,6 +304,12 @@ void ui::open_dialog(int num, void *data/*=0*/) {
             UiPublished::open();
             break;
 
+        case DIALOG_BEAM_COLOR:
+        case DIALOG_PIXEL_COLOR:
+        case DIALOG_POLYGON_COLOR:
+            UiObjColorPicker::open();
+            break;
+
         default: {
             jmethodID mid = env->GetStaticMethodID(cls, "open_dialog", "(IZ)V");
             if (mid)
@@ -360,6 +366,7 @@ void ui::render() {
     UiJumper::layout();
     UiCommunity::layout();
     UiPublished::layout();
+    UiObjColorPicker::layout();
 
     imgui_driver.post_render();
 }
