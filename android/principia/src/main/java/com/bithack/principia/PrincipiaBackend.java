@@ -10,18 +10,12 @@ public class PrincipiaBackend
 
     public static native void addAction(int id, String action_string);
     public static native void addActionAsInt(int action_id, long action_data);
-    public static native void addActionAsPair(int action_id, long data1, long data2);
     public static native void addActionAsTriple(int action_id, long data1, long data2, long data3);
-    public static native void addActionAsVec4(int action_id, float r, float g, float b, float a);
 
-    public static native long getPropertyInt(int property_index);
-    public static native int getPropertyInt8(int property_index);
     public static native String getPropertyString(int property_index);
-    public static native float getPropertyFloat(int property_index);
     public static native void setPropertyInt(int property_index, long value);
     public static native void setPropertyInt8(int property_index, int value);
     public static native void setPropertyString(int property_index, String value);
-    public static native void setPropertyFloat(int property_index, float value);
     public static native String getAvailableBgs();
 
     public static native void setSettings(
@@ -52,7 +46,6 @@ public class PrincipiaBackend
     public static native void setSetting(String setting_name, boolean value);
     public static native void focusGL(boolean f);
 
-    public static native void setNextAction(int action_id);
     public static native void login(String username, String password);
     public static native void register(String username, String email, String password);
 
@@ -104,7 +97,6 @@ public class PrincipiaBackend
 
     public static native void setLevelName(String name);
     public static native void setLevelDescription(String descr);
-    public static native void triggerSave(boolean save_copy);
     public static native boolean isPaused();
     public static native void setPaused(boolean b);
 
@@ -115,9 +107,6 @@ public class PrincipiaBackend
     public static native void setLevelType(int type);
     public static native int getLevelType();
 
-    public static native boolean isAdventure();
-
-    public static native String getLevelPage();
     public static native int getMaxLevelVersion();
 
     public static native String getResources();
@@ -126,7 +115,6 @@ public class PrincipiaBackend
     public static native int getFactoryNumExtraProperties();
     public static native void setMultiemitterObject(long get_id);
     public static native void setImportObject(long get_id);
-    public static native int getLevelIdType();
 
     public static native String getRobotData();
     public static native String getRobotEquipment();

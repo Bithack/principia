@@ -378,11 +378,6 @@ extern "C" {
 
 #define JNI_FUNC(type, name) __attribute__((visibility("default"), used, retain)) type Java_com_bithack_principia_PrincipiaBackend_##name
 
-JNI_FUNC(jstring, getLevelPage)(JNIEnv *env, jclass jcls) {
-    COMMUNITY_URL("level/%d", W->level.community_id);
-
-    return env->NewStringUTF(url);
-}
 
 JNI_FUNC(jstring, getCommunityHost)(JNIEnv *env, jclass jcls) {
     return env->NewStringUTF(P.community_host);
@@ -413,22 +408,6 @@ JNI_FUNC(void, addAction)(JNIEnv *env, jclass jcls, jint action_id, jstring acti
 JNI_FUNC(void, addActionAsInt)(JNIEnv *env, jclass jcls, jint action_id, jlong action_data) {
     uint64_t d = (uint64_t)((int64_t)action_data);
     P.add_action(action_id, d);
-}
-
-JNI_FUNC(void, addActionAsVec4)(JNIEnv *env, jclass jcls, jint action_id, jfloat r, jfloat g, jfloat b, jfloat a) {
-    tvec4 *vec = (tvec4*)malloc(sizeof(tvec4));
-    vec->r = r;
-    vec->g = g;
-    vec->b = b;
-    vec->a = a;
-    P.add_action(action_id, (void*)vec);
-}
-
-JNI_FUNC(void, addActionAsPair)(JNIEnv *env, jclass jcls, jint action_id, jlong data0, jlong data1) {
-    uint32_t *vec = (uint32_t*)malloc(sizeof(uint32_t)*2);
-    vec[0] = data0;
-    vec[1] = data1;
-    P.add_action(action_id, (void*)vec);
 }
 
 JNI_FUNC(void, addActionAsTriple)(JNIEnv *env, jclass jcls, jint action_id, jlong data0, jlong data1, jlong data2) {
@@ -476,33 +455,6 @@ JNI_FUNC(jstring, getPropertyString)(JNIEnv *env, jclass _jcls, jint property_in
     return env->NewStringUTF(nm);
 }
 
-JNI_FUNC(jlong, getPropertyInt)(JNIEnv *env, jclass _jcls, jint property_index) {
-    entity *e = G->selection.e;
-
-    if (e && property_index < e->num_properties && e->properties[property_index].type == P_INT)
-        return (jlong)e->properties[property_index].v.i;
-
-    return 0;
-}
-
-JNI_FUNC(jint, getPropertyInt8)(JNIEnv *env, jclass _jcls, jint property_index) {
-    entity *e = G->selection.e;
-
-    if (e && property_index < e->num_properties && e->properties[property_index].type == P_INT8)
-        return (jint)e->properties[property_index].v.i8;
-
-    return 0;
-}
-
-JNI_FUNC(jfloat, getPropertyFloat)(JNIEnv *env, jclass _jcls, jint property_index) {
-    entity *e = G->selection.e;
-
-    if (e && property_index < e->num_properties && e->properties[property_index].type == P_FLT)
-        return (jfloat)G->selection.e->properties[property_index].v.f;
-
-    return 0.f;
-}
-
 JNI_FUNC(void, setPropertyString)(JNIEnv *env, jclass _jcls, jint property_index, jstring value) {
     entity *e = G->selection.e;
 
@@ -531,15 +483,6 @@ JNI_FUNC(void, setPropertyInt8)(JNIEnv *env, jclass _jcls, jint property_index, 
         e->properties[property_index].v.i8 = (uint8_t)value;
     else
         tms_errorf("Invalid set_property int8");
-}
-
-JNI_FUNC(void, setPropertyFloat)(JNIEnv *env, jclass _jcls, jint property_index, jfloat value) {
-    entity *e = G->selection.e;
-
-    if (e && property_index < e->num_properties && e->properties[property_index].type == P_FLT)
-        e->properties[property_index].v.f = (float)value;
-    else
-        tms_errorf("Invalid set_property float");
 }
 
 JNI_FUNC(jobject, getSettings)(JNIEnv *env, jclass _jcls) {
@@ -848,10 +791,6 @@ JNI_FUNC(jstring, getStickyText)(JNIEnv *env, jclass _jcls) {
     return env->NewStringUTF(nm);
 }
 
-JNI_FUNC(jint, getLevelIdType)(JNIEnv *env, jclass _jcls) {
-    return W->level_id_type;
-}
-
 JNI_FUNC(jstring, getEquipmentsHeadEquipment)(JNIEnv *env, jclass _jcls) {
     std::stringstream ss;
 
@@ -997,21 +936,6 @@ JNI_FUNC(void, fixed)(JNIEnv *env, jclass _jcls) {
 
         if (e->is_robot()) {
             W->add_action(e->id, ACTION_CALL_ON_LOAD);
-        } else {
-            switch (e->g_id) {
-                case O_PLASTIC_POLYGON:
-                    ((polygon*)e)->do_recreate_shape = true;
-                    break;
-
-                case O_ANIMAL:
-                    W->add_action(e->id, ACTION_SET_ANIMAL_TYPE, UINT_TO_VOID(e->properties[0].v.i));
-                    break;
-
-                case O_DECORATION:
-                    ((decoration*)e)->set_decoration_type(e->properties[0].v.i);
-                    ((decoration*)e)->do_recreate_shape = true;
-                    break;
-            }
         }
 
         P.add_action(ACTION_HIGHLIGHT_SELECTED, 0);
@@ -1057,62 +981,6 @@ JNI_FUNC(jstring, getRobotEquipment)(JNIEnv *env, jclass _jcls) {
     robot_base *r = static_cast<robot_base*>(G->selection.e);
 
     return env->NewStringUTF(r->properties[ROBOT_PROPERTY_EQUIPMENT].v.s.buf);
-}
-
-/** ++Color Chooser **/
-JNI_FUNC(jint, getEntityColor)(JNIEnv *env, jclass _jcls) {
-    int color = 0;
-
-    if (G->selection.e) {
-        entity *e = G->selection.e;
-
-        tvec4 c = e->get_color();
-        color = ((int)(c.a * 255.f) << 24)
-            + ((int)(c.r * 255.f) << 16)
-            + ((int)(c.g * 255.f) << 8)
-            +  (int)(c.b * 255.f);
-    }
-
-    return (jint)color;
-}
-
-JNI_FUNC(void, setEntityColor)(JNIEnv *env, jclass _jcls, jint color) {
-    int alpha;
-    float r,g,b;
-    alpha = ((color & 0xFF000000) >> 24);
-    if (alpha < 0) alpha = 0;
-
-    r = (float)((color & 0x00FF0000) >> 16) / 255.f;
-    g = (float)((color & 0x0000FF00) >> 8 ) / 255.f;
-    b = (float)((color & 0x000000FF)      ) / 255.f;
-
-    if (G->selection.e) {
-        entity *e = G->selection.e;
-
-        e->set_color4(r, g, b);
-
-        if (e->g_id == O_PIXEL) {
-            uint8_t frequency = (uint8_t)alpha;
-            e->set_property(4, frequency);
-        }
-
-        P.add_action(ACTION_HIGHLIGHT_SELECTED, 0);
-        P.add_action(ACTION_RESELECT, 0);
-    }
-}
-
-JNI_FUNC(jfloat, getEntityAlpha)(JNIEnv *env, jclass _jcls, jfloat alpha) {
-    jfloat a = 1.f;
-
-    if (G->selection.e && G->selection.e->g_id == O_PIXEL)
-        a = (jfloat)(G->selection.e->properties[4].v.i8 / 255);
-
-    return a;
-}
-
-JNI_FUNC(void, setEntityAlpha)(JNIEnv *env, jclass _jcls, jfloat alpha) {
-    if (G->selection.e && G->selection.e->g_id == O_PIXEL)
-        G->selection.e->properties[4].v.i8 = (uint8_t)(alpha * 255);
 }
 
 /** ++Robot **/
@@ -1228,10 +1096,6 @@ JNI_FUNC(jstring, getLevels)(JNIEnv *env, jclass _jcls, jint level_type) {
     jstring str;
     str = env->NewStringUTF(b.str().c_str());
     return str;
-}
-
-JNI_FUNC(jboolean, isAdventure)(JNIEnv *env, jclass _jcls) {
-    return (jboolean)W->is_adventure();
 }
 
 JNI_FUNC(jint, getLevelType)(JNIEnv *env, jclass _jcls) {
@@ -1561,13 +1425,6 @@ JNI_FUNC(jboolean, getLevelFlag)(JNIEnv *env, jclass _jcls, jlong _flag) {
     uint64_t f = (1ULL << flag);
 
     return (jboolean)(l->flag_active(f));
-}
-
-JNI_FUNC(void, triggerSave)(JNIEnv *env, jclass _jcls, jboolean save_copy) {
-    if (save_copy)
-        P.add_action(ACTION_SAVE_COPY, 0);
-    else
-        P.add_action(ACTION_SAVE, 0);
 }
 
 JNI_FUNC(void, openDialog)(JNIEnv *env, jclass _jcls, jint dialog_id) {
