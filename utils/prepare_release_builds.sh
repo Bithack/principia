@@ -22,6 +22,16 @@ wget ${NIGHTLY_URL}/windows/${BRANCH}/principia_win64.7z.zip
 unzip principia_win64.7z.zip
 mv principia_win64.7z principia_${VERSION}_win64.7z
 
+# Windows ARM 64-bit installer
+wget ${NIGHTLY_URL}/windows/${BRANCH}/principia_winarm64.exe.zip
+unzip principia_winarm64.exe.zip
+mv principia_winarm64.exe principia_${VERSION}_winarm64.exe
+
+# Windows ARM 64-bit portable
+wget ${NIGHTLY_URL}/windows/${BRANCH}/principia_winarm64.7z.zip
+unzip principia_winarm64.7z.zip
+mv principia_winarm64.7z principia_${VERSION}_winarm64.7z
+
 # Windows 32-bit installer
 wget ${NIGHTLY_URL}/windows/${BRANCH}/principia_win32.exe.zip
 unzip principia_win32.exe.zip
