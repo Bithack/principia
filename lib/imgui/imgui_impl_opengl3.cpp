@@ -1127,10 +1127,8 @@ if (_tms.use_gles) { // XXX PRINCIPIA XXX
 } else { // XXX PRINCIPIA XXX
 #if defined(IMGUI_IMPL_OPENGL_ES3)
         glsl_version = "#version 300 es";
-#elif defined(__APPLE__)
-        glsl_version = "#version 150";
 #else
-        glsl_version = "#version 130";
+        glsl_version = "#version 120";
 #endif
 }
     }
