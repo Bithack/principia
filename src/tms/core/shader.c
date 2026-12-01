@@ -88,34 +88,28 @@ tms_shader_free(struct tms_shader *s)
     free(s);
 }
 
-void
-tms_shader_define_vs(struct tms_shader *s, const char *name, const char *value)
+static void tms_shader_define_internal(char ***defines,
+        int *num_defines, const char *name, const char *value)
 {
-    s->vs_defines = realloc(s->vs_defines, (s->num_vs_defines+1)*sizeof(char*));
-    s->vs_defines[s->num_vs_defines] = malloc(strlen(name)+strlen(value)+strlen("#define  \n")+1);
-    sprintf(s->vs_defines[s->num_vs_defines], "#define %s %s\n", name, value);
+    *defines = realloc(*defines, (*num_defines + 1) * sizeof(char *));
 
-    s->num_vs_defines++;
+    size_t size = strlen(name) + strlen(value) + sizeof("#define  \n");
+    (*defines)[*num_defines] = malloc(size);
+    snprintf((*defines)[*num_defines], size, "#define %s %s\n", name, value);
+
+    (*num_defines)++;
 }
 
-void
-tms_shader_define_fs(struct tms_shader *s, const char *name, const char *value)
-{
-    s->fs_defines = realloc(s->fs_defines, (s->num_fs_defines+1)*sizeof(char*));
-    s->fs_defines[s->num_fs_defines] = malloc(strlen(name)+strlen(value)+strlen("#define  \n")+1);
-    sprintf(s->fs_defines[s->num_fs_defines], "#define %s %s\n", name, value);
-
-    s->num_fs_defines++;
+void tms_shader_define_vs(struct tms_shader *s, const char *name, const char *value) {
+    tms_shader_define_internal(&s->vs_defines, &s->num_vs_defines, name, value);
 }
 
-void
-tms_shader_define(struct tms_shader *s, const char *name, const char *value)
-{
-    s->defines = realloc(s->defines, (s->num_defines+1)*sizeof(char*));
-    s->defines[s->num_defines] = malloc(strlen(name)+strlen(value)+strlen("#define   \n")+1);
-    sprintf(s->defines[s->num_defines], "#define %s %s\n", name, value);
+void tms_shader_define_fs(struct tms_shader *s, const char *name, const char *value) {
+    tms_shader_define_internal(&s->fs_defines, &s->num_fs_defines, name, value);
+}
 
-    s->num_defines++;
+void tms_shader_define(struct tms_shader *s, const char *name, const char *value) {
+    tms_shader_define_internal(&s->defines, &s->num_defines, name, value);
 }
 
 static GLint compile(struct tms_shader *sh, GLenum st, const char *src)
