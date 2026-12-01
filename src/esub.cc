@@ -10,7 +10,7 @@ esub::esub() {
 }
 
 void esub::write_quickinfo(char *out) {
-    sprintf(out, "%s (-%.5f)", this->get_name(), this->properties[0].v.f);
+    snprintf(out, 256, "%s (-%.5f)", this->get_name(), this->properties[0].v.f);
 }
 
 edevice *esub::solve_electronics() {

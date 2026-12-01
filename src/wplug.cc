@@ -131,7 +131,7 @@ void wplug::create_body() {
 }
 
 void wireless_plug::write_quickinfo(char *out) {
-    sprintf(out, "%s (f:%u)", this->get_name(), this->properties[0].v.i);
+    snprintf(out, 256, "%s (f:%u)", this->get_name(), this->properties[0].v.i);
 }
 
 void wireless_plug::update_effects() {
@@ -140,7 +140,7 @@ void wireless_plug::update_effects() {
 
     if (W->is_paused() && G->state.sandbox && G->get_zoom() < 9.f && settings["display_wireless_frequency"]->v.b) {
         char val_str[64];
-        sprintf(val_str, "%u", this->properties[0].v.i);
+        snprintf(val_str, sizeof(val_str), "%u", this->properties[0].v.i);
         textbuffer::add_text(val_str, font::medium,
                 p.x, p.y, z,
                 0.f, 0.f, 0.f, 1.f,

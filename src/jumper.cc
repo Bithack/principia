@@ -72,5 +72,5 @@ void jumper::on_slider_change(int s, float value) {
 }
 
 void jumper::write_quickinfo(char *out) {
-    sprintf(out, "%s (%.5f)", this->get_name(), this->properties[0].v.f);
+    snprintf(out, 256, "%s (%.5f)", this->get_name(), this->properties[0].v.f);
 }

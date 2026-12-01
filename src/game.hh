@@ -1137,7 +1137,7 @@ class game : public pscreen {
     inline void show_numfeed(float num, int precision=2)
     {
         this->numfeed_timer = 1.5f;
-        sprintf(this->numfeed_str, "%.*f", precision, num);
+        snprintf(this->numfeed_str, sizeof(this->numfeed_str), "%.*f", precision, num);
     }
 
     /// Can be used to perform an immediate camera move,

@@ -87,7 +87,7 @@ class laser_sensor : public ecomp_simpleconnect {
     void on_load(bool created, bool has_state);
 
     void write_quickinfo(char *out) {
-        sprintf(out, "%s (wavelength: %.1f)", this->get_name(), this->properties[0].v.f);
+        snprintf(out, 256, "%s (wavelength: %.1f)", this->get_name(), this->properties[0].v.f);
     }
     const char *get_slider_label(int s) {
         if (s == 0)

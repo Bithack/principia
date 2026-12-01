@@ -317,7 +317,7 @@ int menu_pkg::render() {
 
         if (is_unlocked(x) && cache[x].show_score) {
             // Render score at bottom-left
-            sprintf(ss, "%d", cache[x].progress->top_score);
+            snprintf(ss, sizeof(ss), "%d", cache[x].progress->top_score);
 
             float x = pos.x - icon_width/2.f;
             float y = pos.y - icon_height/2.f + _tms.yppcm*.125f;
@@ -326,7 +326,7 @@ int menu_pkg::render() {
         }
 
         // render the order number of this level
-        sprintf(ss, "%d", x+1);
+        snprintf(ss, sizeof(ss), "%d", x+1);
 
         float _x = pos.x - icon_width/2.f;
         float _y = pos.y + icon_height/2.f - _tms.yppcm * .25f*scale;

@@ -1628,7 +1628,7 @@ void item::update_effects() {
 }
 
 void item::write_quickinfo(char *out) {
-    sprintf(out, "%s", item_options[this->get_item_type()].name);
+    snprintf(out, 256, "%s", item_options[this->get_item_type()].name);
 }
 
 void item::_init() {

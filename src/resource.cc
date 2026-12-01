@@ -38,9 +38,9 @@ resource::resource() {
 
 void resource::write_quickinfo(char *out) {
     if (this->resource_type < NUM_RESOURCES)
-        sprintf(out, "%s", resource_data[this->resource_type].name);
+        snprintf(out, 256, "%s", resource_data[this->resource_type].name);
     else
-        sprintf(out, "Resource");
+        snprintf(out, 256, "Resource");
 }
 
 void resource::add_to_world() {

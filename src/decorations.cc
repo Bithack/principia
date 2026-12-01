@@ -489,5 +489,5 @@ void decoration::add_to_world() {
 }
 
 void decoration::write_quickinfo(char *out) {
-    sprintf(out, "%s", decorations[this->get_decoration_type()].name);
+    snprintf(out, 256, "%s", decorations[this->get_decoration_type()].name);
 }

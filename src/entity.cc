@@ -1148,22 +1148,22 @@ void entity_multiconnect::find_pairs() {
 }
 
 char *property::stringify() {
-    char *buf = (char*)calloc(1,
+    const size_t size =
             3 +  /* type */
             +1 /* delimiter */
             +(this->type == P_INT || this->type == P_ID ? 11 : 0)
             +(this->type == P_FLT ? 20 : 0)
             +(this->type == P_STR ? this->v.s.len : 0)
             +(this->type == P_INT8? 3 : 0)
-            +1
-            );
+            +1;
+    char *buf = (char *)calloc(1, size);
 
     switch (this->type) {
-        case P_INT: sprintf(buf, "%d;%d", this->type, this->v.i); break;
-        case P_FLT: sprintf(buf, "%d;%.8f", this->type, this->v.f); break;
-        case P_STR: sprintf(buf, "%d;%s", this->type, this->v.s.buf); break;
-        case P_INT8:sprintf(buf, "%d;%d", this->type, this->v.i8); break;
-        case P_ID  :sprintf(buf, "%d;%d", this->type, this->v.i); break;
+        case P_INT: snprintf(buf, size, "%d;%d", this->type, this->v.i); break;
+        case P_FLT: snprintf(buf, size, "%d;%.8f", this->type, this->v.f); break;
+        case P_STR: snprintf(buf, size, "%d;%s", this->type, this->v.s.buf); break;
+        case P_INT8:snprintf(buf, size, "%d;%d", this->type, this->v.i8); break;
+        case P_ID  :snprintf(buf, size, "%d;%d", this->type, this->v.i); break;
         default:
             tms_errorf("Unknown property type: %d", this->type);
             free(buf);
@@ -1224,11 +1224,11 @@ void property::parse(char *buf) {
 void entity::write_tooltip(char *out) {}
 
 void entity::write_quickinfo(char *out) {
-    sprintf(out, "%s", this->get_name());
+    snprintf(out, 256, "%s", this->get_name());
 }
 
 void entity::write_object_id(char *out) {
-    sprintf(out, "\nid: %u, g_id: %u", this->id, this->g_id);
+    snprintf(out, 256, "\nid: %u, g_id: %u", this->id, this->g_id);
 }
 
 void entity::subscribe(entity *target, int event,

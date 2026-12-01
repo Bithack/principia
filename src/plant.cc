@@ -1109,7 +1109,7 @@ void plant::render_damage(plant_branch *br) {
             if (val > 99) val = 99;
             if (val < 0) val = 0;
             char val_str[3];
-            sprintf(val_str, "%d", val);
+            snprintf(val_str, sizeof(val_str), "%d", val);
             float width = 0.f;
             int slen = strlen(val_str);
             struct glyph *g;

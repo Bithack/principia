@@ -234,5 +234,5 @@ void scanner::on_slider_change(int s, float value) {
 }
 
 void scanner::write_quickinfo(char *out) {
-    sprintf(out, "%s (wavelength: %f)", this->get_name(), this->properties[0].v.f);
+    snprintf(out, 256, "%s (wavelength: %f)", this->get_name(), this->properties[0].v.f);
 }

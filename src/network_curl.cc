@@ -504,7 +504,7 @@ int network::submit_score(void *p) {
     curl_mime_filedata(part, data.progress_path);
 
     char tmp[32];
-    sprintf(tmp, "%u", W->level.community_id);
+    snprintf(tmp, sizeof(tmp), "%u", W->level.community_id);
 
     part = curl_mime_addpart(mime);
     curl_mime_name(part, "lvl_id");
@@ -674,7 +674,7 @@ int network::download_pkg(void *_p) {
     CURLcode res;
 
     char save_path[1024];
-    sprintf(save_path, "%s/%d.ppkg",
+    snprintf(save_path, sizeof(save_path), "%s/%d.ppkg",
             pkgman::get_pkg_path(_play_pkg_type),
             _play_pkg_id);
 
@@ -795,7 +795,7 @@ int network::download_level(void *p) {
     }
 
     char save_path[1024];
-    sprintf(save_path, "%s/%d.plvl",
+    snprintf(save_path, sizeof(save_path), "%s/%d.plvl",
             pkgman::get_level_path(type),
             new_id);
 

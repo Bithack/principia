@@ -89,5 +89,5 @@ edevice *generator::solve_electronics() {
 }
 
 void generator::write_quickinfo(char *out) {
-    sprintf(out, "%s (%.0fv)", this->get_name(), this->properties[0].v.f);
+    snprintf(out, 256, "%s (%.0fv)", this->get_name(), this->properties[0].v.f);
 }

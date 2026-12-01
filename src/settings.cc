@@ -134,7 +134,7 @@ void _settings::init() {
 
     this->add("has_opened_classic_puzzles", S_BOOL, false);
 
-    sprintf(this->filename, "%s/settings.ini", tms_storage_path());
+    snprintf(this->filename, sizeof(this->filename), "%s/settings.ini", tms_storage_path());
     FILE *fh;
 
     if ((fh = fopen(this->filename, "r")) == NULL) {

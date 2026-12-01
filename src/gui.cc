@@ -990,7 +990,7 @@ void gui_spritesheet::init() {
     tms_texture_upload(&atlas->texture);
 
     for (int x=0; x<NUM_SOCKET_SPRITES; x++) {
-        sprintf(ss, "OUT%d", x);
+        snprintf(ss, sizeof(ss), "OUT%d", x);
         t_out[x] = new p_text(font::medium);
         t_out[x]->set_text(ss);
 
@@ -998,7 +998,7 @@ void gui_spritesheet::init() {
         tx_out[x]->set_text(ss);
         tx_out[x]->color = TV_BLACK;
 
-        sprintf(ss, "IN%d", x);
+        snprintf(ss, sizeof(ss), "IN%d", x);
         t_in[x] = new p_text(font::medium);
         t_in[x]->set_text(ss);
 

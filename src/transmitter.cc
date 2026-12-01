@@ -118,5 +118,5 @@ edevice* transmitter::solve_electronics() {
 }
 
 void transmitter::write_quickinfo(char *out) {
-    sprintf(out, "%s (f:%u)", this->get_name(), this->properties[0].v.i);
+    snprintf(out, 256, "%s (f:%u)", this->get_name(), this->properties[0].v.i);
 }

@@ -432,7 +432,7 @@ void material_factory::load_bg_texture(bool soft) {
     }
     last_loaded = material_factory::background_id;
 
-    sprintf(bgname, "data/bg/%d.jpg", material_factory::background_id);
+    snprintf(bgname, sizeof(bgname), "data/bg/%d.jpg", material_factory::background_id);
 
     if (tex_bg->load(bgname) != T_OK)
         tex_bg->load("data/bg/0.jpg");
@@ -928,7 +928,7 @@ void material_factory::init_shaders() {
         tms_shader_global_define("SHADOW_BIAS", ".005");
 
     tvec3 light = P.get_light_normal();
-    sprintf(tmp, "vec3(%f,%f,%f)", light.x, light.y, light.z);
+    snprintf(tmp, sizeof(tmp), "vec3(%f,%f,%f)", light.x, light.y, light.z);
     tms_shader_global_define("LIGHT", tmp);
 
     if (settings["enable_shadows"]->v.b) {
@@ -940,7 +940,7 @@ void material_factory::init_shaders() {
 
         if (settings["shadow_quality"]->v.u8 == 1) {
             // Smooth
-            sprintf(tmp,
+            snprintf(tmp, sizeof(tmp),
                 "FS_shadow_dither = shadow.xy + vec2(%f, %f);",
                 1.f / _tms.window_width, 1.f / _tms.window_height);
             strcat(set_shadow, tmp);

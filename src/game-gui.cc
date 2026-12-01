@@ -2754,7 +2754,7 @@ void game::render_gui() {
     if (!W->is_paused() && !W->is_puzzle()) {
         if (W->level.show_score) {
             char score_str[32];
-            sprintf(score_str, "%u", this->get_score());
+            snprintf(score_str, sizeof(score_str), "%u", this->get_score());
 
             this->score_text->set_text(score_str);
 
@@ -3160,7 +3160,7 @@ struct tms_texture* game::get_sandbox_texture(int n) {
         sandbox_texture[n] = tms_texture_alloc();
         char name[256];
 
-        sprintf(name, "data/textures/sandbox-menu-%d.png", n);
+        snprintf(name, sizeof(name), "data/textures/sandbox-menu-%d.png", n);
         tms_texture_load(sandbox_texture[n], name);
         tms_texture_flip_y(sandbox_texture[n]);
 

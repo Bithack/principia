@@ -6688,7 +6688,7 @@ void game::create_level(int type, bool empty, bool play) {
     W->begin();
 
     if (!empty && play) {
-        sprintf(W->level.name, "Random Adventure");
+        snprintf(W->level.name, sizeof(W->level.name), "Random Adventure");
         W->level.name_len = strlen("Random Adventure");
     }
 }

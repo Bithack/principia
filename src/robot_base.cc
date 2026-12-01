@@ -1199,7 +1199,7 @@ bool robot_base::consume(item *c, bool silent, bool first/*=false*/) {
 }
 
 void robot_base::write_quickinfo(char *out) {
-    sprintf(out, "%s, %sroaming", this->get_name(), this->properties[2].v.i8 == 1 ? "":"not ");
+    snprintf(out, 256, "%s, %sroaming", this->get_name(), this->properties[2].v.i8 == 1 ? "":"not ");
 }
 
 bool robot_base::ReportFixture(b2Fixture *f) {

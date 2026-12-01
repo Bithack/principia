@@ -167,11 +167,11 @@ ragdoll::ragdoll() {
         } else if (x < 5) {
             this->limbs[x].body = &this->leg[x-1];
 
-            sprintf(this->limbs[x].name, "Leg %d", x);
+            snprintf(this->limbs[x].name, sizeof(this->limbs[x].name), "Leg %d", x);
         } else {
             this->limbs[x].body = &this->arm[x-5];
 
-            sprintf(this->limbs[x].name, "Arm %d", x-4);
+            snprintf(this->limbs[x].name, sizeof(this->limbs[x].name), "Arm %d", x-4);
         }
     }
 

@@ -311,9 +311,9 @@ const char *command_strings[NUM_COMMANDS] = {
 void command::write_quickinfo(char *out) {
     if (this->cmd < NUM_COMMANDS) {
         if (this->cmd == COMMAND_JUMP)
-            sprintf(out, "%s (%s)", this->get_name(), command_strings[this->cmd]);
+            snprintf(out, 256, "%s (%s)", this->get_name(), command_strings[this->cmd]);
         else
-            sprintf(out, "%s (%s %.2f)", this->get_name(), command_strings[this->cmd], .5f+this->properties[1].v.f);
+            snprintf(out, 256, "%s (%s %.2f)", this->get_name(), command_strings[this->cmd], .5f+this->properties[1].v.f);
     } else
-        sprintf(out, "%s", this->get_name());
+        snprintf(out, 256, "%s", this->get_name());
 }

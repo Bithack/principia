@@ -458,7 +458,7 @@ int network::download_level(void *p) {
     uint32_t old_id = _play_id;
 
     char save_path[1024];
-    sprintf(save_path, "%s/%d.plvl",
+    snprintf(save_path, sizeof(save_path), "%s/%d.plvl",
             pkgman::get_level_path(type),
             new_id);
 
