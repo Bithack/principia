@@ -118,12 +118,13 @@ void tile_factory::init() {
                     }
 
                     if (reading_data) {
-                        char *pch = strtok(buf, ",");
+                        char *saveptr = NULL;
+                        char *pch = strtok_r(buf, ",", &saveptr);
                         while (pch != NULL) {
                             if (pch && i < tm->width*tm->height)
                                 tm->layers[layer_id][i++] = atoi(pch);
 
-                            pch = strtok(NULL, ",");
+                            pch = strtok_r(NULL, ",", &saveptr);
                         }
                     }
                     break;
@@ -136,7 +137,8 @@ void tile_factory::init() {
                             object_type = atoi(value);
                         } else if (strcmp(key, "location") == 0) {
                             int n = 0;
-                            char *pch = strtok(value, ",");
+                            char *saveptr = NULL;
+                            char *pch = strtok_r(value, ",", &saveptr);
                             while (pch != NULL) {
                                 switch (n) {
                                     case 0:
@@ -154,7 +156,7 @@ void tile_factory::init() {
                                 }
 
                                 if (++n == 4) break;
-                                pch = strtok(NULL, ",");
+                                pch = strtok_r(NULL, ",", &saveptr);
                             }
 
                             if (object_type >= 0 && object_type < MAX_OF_ID) {

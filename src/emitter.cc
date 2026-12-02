@@ -641,8 +641,10 @@ void emitter::load_properties() {
     this->emit_properties = new property[num_properties];
 
     char *tmp = strdup(this->properties[5].v.s.buf);
+    char *saveptr = NULL;
+
     /* XXX: This will definitely break if one of the properties contains a newline */
-    char *pch = strtok(tmp, "\n");
+    char *pch = strtok_r(tmp, "\n", &saveptr);
     bool first = true;
     for (int x = 0; x < num_properties; ++x) {
         if (pch == NULL) {
@@ -653,7 +655,7 @@ void emitter::load_properties() {
         this->emit_properties[x].parse(pch);
 
         /* XXX: This will definitely break if one of the properties contains a newline */
-        pch = strtok(NULL, "\n");
+        pch = strtok_r(NULL, "\n", &saveptr);
     }
     free(tmp);
 }

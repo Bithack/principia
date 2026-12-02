@@ -19,7 +19,8 @@ std::vector<char*> p_split(const char *str, size_t len, const char *delim) {
     char *tmp = strdup(str);
     std::vector<char*> ret;
 
-    char *pch = strtok(tmp, ";");
+    char *saveptr = NULL;
+    char *pch = strtok_r(tmp, ";", &saveptr);
 
     if (pch == NULL && len > 0) {
         ret.push_back(strdup(tmp));
@@ -28,7 +29,7 @@ std::vector<char*> p_split(const char *str, size_t len, const char *delim) {
             if (strlen(pch))
                 ret.push_back(strdup(pch));
 
-            pch = strtok(NULL, ";");
+            pch = strtok_r(NULL, ";", &saveptr);
         }
     }
 
