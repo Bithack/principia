@@ -24,7 +24,6 @@ namespace UiLevelManager {
                 return 0;
 
             // Dealloc current data
-            level_metadata->info.~lvlinfo();
             delete level_metadata;
         }
 
