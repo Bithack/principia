@@ -1117,8 +1117,15 @@ lvlfile *pkgman::get_levels(int level_type) {
                 state_level_type = LEVEL_DB_STATE;
 
             char *level_id_c = strchr(ent->d_name, '.');
+            if (!level_id_c)
+                continue;
+
+            char *save_id_c = strchr(level_id_c+1, '.');
+            if (!save_id_c)
+                continue;
+
             level_id = atoi(level_id_c+1);
-            save_id = atoi(strchr(level_id_c+1, '.')+1);
+            save_id = atoi(save_id_c+1);
         } else {
             // Regular level format: {0:d:id}.{1:s:save_id}
             level_id = atoi(ent->d_name);
