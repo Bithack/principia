@@ -127,6 +127,10 @@ namespace UiMultiConfig {
     void open() {
         do_open = true;
 
+        enabled_tabs[TAB_PLASTIC_COLOR] = false;
+        enabled_tabs[TAB_PLASTIC_DENSITY] = false;
+        any_entity_locked = false;
+
         if (G->state.sandbox && W->is_paused() && !G->state.test_playing) {
             if (G->get_mode() == GAME_MODE_MULTISEL && G->selection.m) {
                 for (std::set<entity*>::iterator i = G->selection.m->begin();
