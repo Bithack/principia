@@ -11,7 +11,7 @@
 namespace UiFactory {
     static bool do_open = false;
 
-    static uint32_t oil;
+    static float oil;
     static uint32_t faction;
     static uint32_t resources[NUM_RESOURCES];
 
@@ -48,7 +48,7 @@ namespace UiFactory {
 
         factory *f = static_cast<factory*>(e);
 
-        f->properties[1].v.i = oil;
+        f->properties[1].v.f = oil;
         f->properties[2].v.i = faction;
 
         for (int i = 0; i < NUM_RESOURCES; ++i)
@@ -85,7 +85,7 @@ namespace UiFactory {
         if (!e || !IS_FACTORY(e->g_id))
             return;
 
-        oil = e->properties[1].v.i;
+        oil = e->properties[1].v.f;
         faction = e->properties[2].v.i;
 
         for (int x=0; x<NUM_RESOURCES; ++x)
@@ -120,7 +120,7 @@ namespace UiFactory {
 
     void column_one() {
         // oil
-        int value = oil;
+        int value = (uint16_t)oil;
         ImGui::InputInt("Oil", &value, 1, 10);
         oil = tclampf(value, 0, UINT16_MAX);
 
