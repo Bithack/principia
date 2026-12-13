@@ -130,8 +130,14 @@ edevice *timer::solve_electronics() {
 
     stop  = (bool)((int)roundf(this->s_in[1].get_value()));
 
+    bool was_started = this->started;
     if (start) this->started = true;
     if (stop)  this->started = false;
+
+    if (this->started && !was_started && this->properties[2].v.i) {
+        // Ignore system time elapsed while timer was stopped
+        this->refresh_time();
+    }
 
     return 0;
 }
