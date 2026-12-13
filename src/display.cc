@@ -601,7 +601,10 @@ edevice *active_display::solve_electronics() {
         this->active_symbol = this->properties[1].v.i;
     }
 
-    this->s_out[0].write(((float)this->active_symbol) / (float)(this->num_symbols-1));
+    if (this->num_symbols == 1)
+        this->s_out[0].write(0.f);
+    else
+        this->s_out[0].write(((float)this->active_symbol) / (float)(this->num_symbols-1));
 
     return 0;
 }
