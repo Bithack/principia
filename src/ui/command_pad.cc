@@ -27,7 +27,12 @@ namespace UiCommandPad {
     void apply_properties() {
         entity* e = G->selection.e;
         if (e && e->g_id == O_COMMAND_PAD) {
-            ((command *)e)->set_command(selected_command);
+            bool reset_property = false;
+            // Only reset property if the command has changed
+            if (e->properties[0].v.i != selected_command)
+                reset_property = true;
+
+            ((command *)e)->set_command(selected_command, reset_property);
 
             P.add_action(ACTION_HIGHLIGHT_SELECTED, 0);
             P.add_action(ACTION_RESELECT, 0);
