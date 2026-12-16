@@ -122,7 +122,7 @@ build_curl() {
 		-DBUILD_SHARED_LIBS=OFF
 		-DBUILD_STATIC_LIBS=ON -DCURL_USE_SCHANNEL=ON
 		-DBUILD_{CURL_EXE,LIBCURL_DOCS,MISC_DOCS}=OFF
-		-DCURL_DISABLE_{ALTSVC,AWS,BASIC_AUTH,BEARER_AUTH,BINDLOCAL,DICT,DIGEST_AUTH,DOH,FTP,GOPHER,HSTS,IMAP,IPFS,KERBEROS_AUTH,LDAP,LDAPS,MQTT,NEGOTIATE_AUTH,PARSEDATE,POP3,RTSP,SMTP,SOCKETPAIR,SRP,TELNET,TFTP,WEBSOCKETS}=ON
+		-DCURL_DISABLE_{ALTSVC,AWS,BASIC_AUTH,BEARER_AUTH,BINDLOCAL,DICT,DIGEST_AUTH,DOH,FTP,GOPHER,HSTS,IMAP,IPFS,KERBEROS_AUTH,LDAP,LDAPS,MQTT,NEGOTIATE_AUTH,PARSEDATE,POP3,RTSP,SMTP,SOCKETPAIR,TELNET,TFTP,WEBSOCKETS}=ON
 		-DCURL_USE_LIBPSL=OFF
 		-DCURL_ZLIB=ON -DZLIB_INCLUDE_DIR="$zlibpath/include" -DZLIB_LIBRARY="$zlibpath/lib/libz.dll.a"
 		-DCURL_ZSTD=OFF
@@ -136,12 +136,14 @@ build_curl() {
 }
 
 build_freetype() {
-	fetch_tarball "https://download.savannah.gnu.org/releases/freetype/freetype-$1.tar.gz" $2
+	# upstream: https://download.savannah.gnu.org/releases/freetype/
+	fetch_tarball "https://dl.principia-web.se/deps/src/freetype-$1.tar.gz" $2
 
 	zlibpath=$(depend_get_path zlib)
 	mkdir -p build; cd build
 	cmake .. "${CMAKE_FLAGS[@]}" \
 		-DCMAKE_INSTALL_PREFIX=/ \
+		-DFT_DISABLE_{BROTLI,BZIP2,HARFBUZZ,PNG}=ON \
 		-DBUILD_SHARED_LIBS=OFF -DFT_REQUIRE_ZLIB=ON \
 		-DZLIB_INCLUDE_DIR="$zlibpath/include" -DZLIB_LIBRARY="$zlibpath/lib/libz.a"
 	ninja

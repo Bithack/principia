@@ -50,7 +50,13 @@ _dl_dep() {
 	pushd $DEPS_DIR >/dev/null
 	local ver_var="${1}_ver"
 	local ver="${!ver_var}"
-	local file=$1-$ver-win$ARCH.zip
+	local cache_suffix_var="${1}_cache_suffix"
+	if [ -z "${!cache_suffix_var}" ]; then
+		local cache_suffix=""
+	else
+		local cache_suffix="${!cache_suffix_var}"
+	fi
+	local file=$1-$ver$cache_suffix-win$ARCH.zip
 
 	#if file already exists, skip downloading
 	if [ -f "$file" ]; then
