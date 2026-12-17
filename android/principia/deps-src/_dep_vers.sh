@@ -1,10 +1,10 @@
 #!/bin/bash
 
-curl_ver=8.23.0
-curl_hash=95b22eb32bf6d1fa6e3e9463bdb61cece3efc56d86576a9b3cbd428246a6d854
+curl_ver=8.24.0
+curl_hash=ceb3210eb2fb7b7fe7f461fb128da4eb7e71214717d7418ecfd01149041e7822
 
-mbedtls_ver=3.6.7
-mbedtls_hash=a7e8bcbec0e6f761b4af24f25677626b35f762f68eef79c08677a363212d11f6
+mbedtls_ver=3.6.8
+mbedtls_hash=bc54b818e87f49c0b3281dd85d24adaede0e63b4e822e3fbd49c005a38b9595b
 
 freetype_ver=2.15.0
 freetype_hash=9186627467a616d9a9e3e574748ac0c45fa77398e6364edef3041a8ba8d92f64

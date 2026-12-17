@@ -52,10 +52,10 @@ android {
 }
 
 // get precompiled deps
-def depsVersion = '2026-11-12'
+def depsVersion = '2026-12-17'
 def depsZipName = "deps-${depsVersion}.zip"
 def depsUrl = "https://dl.principia-web.se/deps/android/${depsZipName}"
-def depsSha256 = '38bf591ad1e4d7cf29004296d62cf2cd3f0adfb46a4076f5baceb4cbf2f61a0a'
+def depsSha256 = '3b76934ab2defd58547f652be95652e6769faccd045b331b0a4d11040c97a485'
 
 def depsZip = new File(buildDir, depsZipName)
 def depsDir = new File(buildDir.parent, '../deps')
