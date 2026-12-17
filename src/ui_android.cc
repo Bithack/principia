@@ -310,6 +310,10 @@ void ui::open_dialog(int num, void *data/*=0*/) {
             UiObjColorPicker::open();
             break;
 
+        case DIALOG_TREASURE_CHEST:
+            UiTreasureChest::open();
+            break;
+
         default: {
             jmethodID mid = env->GetStaticMethodID(cls, "open_dialog", "(IZ)V");
             if (mid)
@@ -367,6 +371,7 @@ void ui::render() {
     UiCommunity::layout();
     UiPublished::layout();
     UiObjColorPicker::layout();
+    UiTreasureChest::layout();
 
     imgui_driver.post_render();
 }

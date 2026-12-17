@@ -38,9 +38,7 @@ static const int MAX_ENTITY_COUNT = 15;
 treasure_chest::treasure_chest() : activator(ATTACHMENT_NONE) {
     this->set_flag(ENTITY_ALLOW_CONNECTIONS, false);
     this->set_flag(ENTITY_HAS_ACTIVATOR,    true);
-#ifndef SDL_PLATFORM_ANDROID
     this->set_flag(ENTITY_HAS_CONFIG,        true);
-#endif
     this->set_flag(ENTITY_DYNAMIC_UNLOADING, true);
 
     this->dialog_id = DIALOG_TREASURE_CHEST;
