@@ -30,6 +30,9 @@ bool ImGui_TappingOutside() {
     if (!_tms.touch_controls)
         return false;
 
+    if (ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopupId))
+        return false;
+
     ImVec2 min = ImGui::GetWindowPos();
     ImVec2 max = ImVec2(
         min.x + ImGui::GetWindowSize().x,
