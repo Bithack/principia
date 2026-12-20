@@ -61,7 +61,7 @@ const char *tms_storage_path(void)
 {
 #ifdef __ANDROID__
     return SDL_GetAndroidExternalStoragePath();
-#elif defined(__EMSCRIPTEN__) || defined(SDL_PLATFORM_SWITCH) || defined(SDL_PLATFORM_IOS)
+#elif defined(__EMSCRIPTEN__) || defined(SDL_PLATFORM_SWITCH) || defined(SDL_PLATFORM_IOS) || defined(SDL_PLATFORM_MACOS)
     return SDL_GetPrefPath("Bithack", "Principia");
 #elif defined(SCREENSHOT_BUILD)
     return "storage";
@@ -120,6 +120,8 @@ const char *tms_storage_cache_path(void)
             snprintf(path, 1024, "%s\\Principia", localappdata);
         else // XP doesn't define LOCALAPPDATA, fallback to another dir in APPDATA
             snprintf(path, 1024, "%s\\Principia_cache", getenv("APPDATA"));
+#elif defined(SDL_PLATFORM_MACOS)
+        snprintf(path, 1024, "%s/Library/Caches/Principia", getenv("HOME"));
 #else
         const char *xdg = getenv("XDG_CACHE_HOME");
         if (!xdg)
