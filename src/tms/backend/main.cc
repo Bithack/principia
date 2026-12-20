@@ -324,6 +324,15 @@ void SDL_AppQuit(void *appstate, SDL_AppResult result) {
 
 SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *ev) {
     switch (ev->type) {
+#ifdef SDL_PLATFORM_MACOS
+        case SDL_EVENT_DROP_FILE: {
+            char *args[2] = {0,0};
+            args[1] = (char*)ev->drop.data;
+            tproject_set_args(2, args);
+            break;
+        }
+#endif
+
         #if defined(SDL_PLATFORM_ANDROID) || defined(SDL_PLATFORM_IOS)
             case SDL_EVENT_WINDOW_MINIMIZED:
                 tproject_soft_pause();

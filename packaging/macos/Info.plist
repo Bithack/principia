@@ -10,5 +10,18 @@
 	<string>principia.icns</string>
 	<key>CFBundleIdentifier</key>
 	<string>se.principia-web.principia</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>se.principia-web.principia</string>
+			<key>CFBundleTypeRole</key>
+			<string>Shell</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>principia</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>
