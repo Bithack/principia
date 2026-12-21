@@ -278,6 +278,9 @@ if(WIN32)
 	add_executable(register-protocol-handler
 		packaging/register-protocol-handler/main.c
 		packaging/register-protocol-handler/windows.rc)
+
+	target_compile_options(register-protocol-handler PRIVATE -fno-builtin)
+	target_link_options(register-protocol-handler PRIVATE -nostartfiles)
 endif()
 
 # Installation

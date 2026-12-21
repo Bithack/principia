@@ -1,7 +1,7 @@
 #include <wchar.h>
 #include <windows.h>
 
-static int GetExeDirW(wchar_t *outDir, DWORD size) {
+inline static int GetExeDirW(wchar_t *outDir, DWORD size) {
 	DWORD len = GetModuleFileNameW(NULL, outDir, size);
 	if (len == 0 || len == size) return 0;
 
@@ -14,14 +14,21 @@ static int GetExeDirW(wchar_t *outDir, DWORD size) {
 	return 0;
 }
 
-static int WriteRegistry() {
+__attribute__((always_inline))
+inline static int WriteRegistry() {
 	wchar_t exeDir[MAX_PATH];
 	wchar_t principiaPath[MAX_PATH * 2];
+	size_t principiaPathLen = 0;
 
 	if (!GetExeDirW(exeDir, MAX_PATH))
 		return 0;
 
-	swprintf(principiaPath, MAX_PATH * 2, L"\"%sprincipia.exe\" %%1", exeDir);
+	lstrcpyW(principiaPath, L"\"");
+	lstrcatW(principiaPath, exeDir);
+	lstrcatW(principiaPath, L"principia.exe\" %1");
+
+	while (principiaPath[principiaPathLen] != L'\0')
+        ++principiaPathLen;
 
 	HKEY hKey;
 
@@ -44,7 +51,7 @@ static int WriteRegistry() {
 	const wchar_t *empty = L"";
 
 	RegSetValueExW(hKey, NULL, 0, REG_SZ, (const BYTE*)protocol,
-		(DWORD)((wcslen(protocol) + 1) * sizeof(wchar_t)));
+		(DWORD)(sizeof(protocol) * sizeof(wchar_t)));
 
 	RegSetValueExW(hKey, L"URL Protocol", 0, REG_SZ, (const BYTE*)empty,
 		(DWORD)sizeof(wchar_t));
@@ -56,7 +63,7 @@ static int WriteRegistry() {
 
 	RegSetValueExW(hSub, NULL, 0, REG_SZ,
 		(const BYTE*)principiaPath,
-		(DWORD)((wcslen(principiaPath) + 1) * sizeof(wchar_t)));
+		(DWORD)((principiaPathLen + 1) * sizeof(wchar_t)));
 
 	RegCloseKey(hSub);
 	RegCloseKey(hKey);
@@ -64,7 +71,10 @@ static int WriteRegistry() {
 	return 1;
 }
 
-int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow) {
+#ifdef __i686__
+__attribute((force_align_arg_pointer))
+#endif
+int WinMainCRTStartup(void) {
 	int ret = MessageBoxW(
 		NULL,
 		L"Register a principia:// protocol handler for this user? This will make changes in the Windows Registry.",
@@ -79,5 +89,5 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 			MessageBoxW(NULL, L"Failed to register protocol.", L"Error", MB_OK | MB_ICONERROR);
 	}
 
-	return 0;
+	ExitProcess(0);
 }
