@@ -195,6 +195,8 @@ if(IOS)
 		"-framework OpenGLES"
 		"-framework Security"
 		"-framework CoreFoundation")
+elseif(NINTENDO_SWITCH)
+	list(APPEND LIBS "-lGLESv2")
 endif()
 
 if(ANDROID)
@@ -306,9 +308,14 @@ elseif(EMSCRIPTEN)
 	install(FILES ${CMAKE_BINARY_DIR}/${PROJECT_NAME}.data DESTINATION .)
 
 elseif(NINTENDO_SWITCH)
+	nx_generate_nacp(
+		principia.nacp
+		NAME "Principia"
+		AUTHOR "Bithack & the Principia community")
 
-	nx_create_nro(${PROJECT_NAME})
-
+	nx_create_nro(${PROJECT_NAME}
+		NACP principia.nacp
+		ROMFS "${CMAKE_CURRENT_BINARY_DIR}/romfs")
 else()
 	include(GNUInstallDirs)
 	set(SHAREDIR "${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_DATADIR}")

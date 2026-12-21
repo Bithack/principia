@@ -1,6 +1,6 @@
 
 if(NINTENDO_SWITCH)
-	set(DEP_SDL_VER "69c1e47162c0951f952ca420cf5eb8d51cce88f1")
+	set(DEP_SDL_VER "1a7c31b67a93a7085e06e2ec73077b1c24c28f17")
 	download_dep_tarball(
 		"SDL-switch"
 		"${DEP_SDL_VER}"
