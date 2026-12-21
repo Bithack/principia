@@ -1,0 +1,47 @@
+name: switch
+
+on:
+  push:
+    paths:
+      - 'src/**'
+      - 'lib/**'
+      - 'data/**'
+      - 'packaging/**'
+      - 'cmake/**'
+      - 'CMakeLists.txt'
+      - '.github/workflows/switch.yml'
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'lib/**'
+      - 'data/**'
+      - 'packaging/**'
+      - 'cmake/**'
+      - 'CMakeLists.txt'
+      - '.github/workflows/switch.yml'
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkita64:latest
+      env: { LANG: "C.UTF-8" }
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Build
+        run: |
+          mkdir build; cd build
+          mkdir romfs
+          cp -r ../data romfs/
+          cmake .. -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE=/opt/devkitpro/cmake/Switch.cmake \
+            -DUSE_VENDORED_SDL3=ON
+          ninja
+
+      - name: Upload output as artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: principia-switch
+          path: build/principia.nro
+          if-no-files-found: error
