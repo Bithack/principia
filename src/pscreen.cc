@@ -223,15 +223,7 @@ int pscreen::handle_input(tms::event *ev, int action) {
 #ifndef SDL_PLATFORM_ANDROID
             case TMS_KEY_F11:
                 uint32_t flags = SDL_GetWindowFlags(_tms._window);
-
-                if (settings["window_resizable"]->v.b) {
-                    SDL_SetWindowFullscreen(_tms._window, (flags & SDL_WINDOW_FULLSCREEN) == 0);
-                } else {
-                    SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_WARNING, "Principia",
-                        "Principia does not support resizing the window while in-game. For fullscreen changes to take effect, please restart the game.",
-                        0);
-                }
-
+                SDL_SetWindowFullscreen(_tms._window, (flags & SDL_WINDOW_FULLSCREEN) == 0);
                 settings["window_fullscreen"]->v.b = (flags & SDL_WINDOW_FULLSCREEN) == 0;
                 break;
 #endif

@@ -22,11 +22,9 @@ static int get_logical_cores() {
 #ifdef SDL_PLATFORM_EMSCRIPTEN
     #define ENABLE_SHADOWS_DEFAULT false
     #define ENABLE_AO_DEFAULT false
-    #define WINDOW_RESIZABLE_DEFAULT true
 #else
     #define ENABLE_SHADOWS_DEFAULT true
     #define ENABLE_AO_DEFAULT true
-    #define WINDOW_RESIZABLE_DEFAULT false
 #endif
 
 #ifdef SDL_PLATFORM_ANDROID
@@ -78,7 +76,6 @@ void _settings::init() {
     this->add("window_height",      S_INT32,   _tms.window_height);
     this->add("window_maximized",   S_BOOL,  false);
     this->add("window_fullscreen",  S_BOOL, false);
-    this->add("window_resizable",   S_BOOL, WINDOW_RESIZABLE_DEFAULT);
     this->add("autosave_screensize",S_BOOL,  true);
 
     // UI

@@ -48,7 +48,6 @@ namespace UiSettings {
         //INTERFACE
         "uiscale",
         "window_fullscreen",
-        "window_resizable",
         "autosave_screensize",
         "score_automatically_submit",
         "score_ask_before_submitting",
@@ -284,9 +283,6 @@ namespace UiSettings {
         ImGui::SeparatorText("Windowing");
 
         ImGui::Checkbox("Fullscreen mode", (bool*) &local_settings["window_fullscreen"]->v.b);
-
-        ImGui::Checkbox("Resizable window (BETA)", (bool*) &local_settings["window_resizable"]->v.b);
-        ImGui::SetItemTooltip("Allow the window to be resized.\n\nNOTE: Principia does not support resizing while in-game.\nThings will break.");
 
         ImGui::Checkbox("Autosave screen size", (bool*) &local_settings["autosave_screensize"]->v.b);
         ImGui::SetItemTooltip("Automatically save the current screen size when the window is resized, for next time the game is launched.");

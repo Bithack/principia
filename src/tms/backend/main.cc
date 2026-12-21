@@ -201,7 +201,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv) {
 
     tms_preinit();
 
-    uint32_t flags = SDL_WINDOW_OPENGL | 0;
+    uint32_t flags = SDL_WINDOW_OPENGL;
 
 #ifdef SDL_PLATFORM_IOS
     flags |= SDL_WINDOW_HIGH_PIXEL_DENSITY;
@@ -219,8 +219,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv) {
     if (settings["window_fullscreen"]->v.b)
         flags |= SDL_WINDOW_FULLSCREEN;
 
-    if (settings["window_resizable"]->v.b)
-        flags |= SDL_WINDOW_RESIZABLE;
+    flags |= SDL_WINDOW_RESIZABLE;
 #endif
 
     tms_infof("Creating window...");
