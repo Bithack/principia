@@ -527,7 +527,7 @@ namespace UiLevelProperties {
         ImGui::SetNextWindowSize(
             ImVec2(
                 tclampf(viewport->WorkSize.x * 0.35f, UI(350.0f), UI(600.0f)),
-                viewport->WorkSize.y * 0.90f),
+                std::min(viewport->WorkSize.y * 0.98f, UI(600.0f))),
             ImGuiCond_Always);
 
         if (ImGui::BeginPopupModal("Level properties", REF_TRUE, MODAL_FLAGS)) {
