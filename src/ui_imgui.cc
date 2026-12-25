@@ -76,7 +76,7 @@ void ui::open_dialog(int num, void *data/*=0*/) {
         _DIALOG(DIALOG_TIMER, UiTimer::open())
         _DIALOG(DIALOG_SYNTHESIZER, UiSynthesizer::open())
         _DIALOG(DIALOG_SEQUENCER, UiSequencer::open())
-        _NOANDR(DIALOG_SETTINGS, UiSettings::open())
+        _DIALOG(DIALOG_SETTINGS, UiSettings::open())
         _DIALOG(DIALOG_VARIABLE, UiVariable::open())
         _DIALOG(DIALOG_ITEM, UiItem::open())
         _DIALOG(DIALOG_DECORATION, UiDecoration::open())

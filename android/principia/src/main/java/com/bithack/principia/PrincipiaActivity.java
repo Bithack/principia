@@ -13,7 +13,6 @@ import com.bithack.principia.shared.PublishDialog;
 import com.bithack.principia.shared.RegisterDialog;
 import com.bithack.principia.shared.RobotDialog;
 import com.bithack.principia.shared.ScriptDialog;
-import com.bithack.principia.shared.SettingsDialog;
 import com.bithack.principia.shared.StickyDialog;
 
 import android.app.Dialog;
@@ -48,7 +47,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
     public static int num_dialogs = 0;
 
     static Toast last_toast = null;
-    private static SettingsDialog settings_dialog;
 
     public static final int LEVEL_LOCAL   = 0;
     public static final int LEVEL_DB      = 1;
@@ -82,7 +80,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
     public static final int DIALOG_EXPORT           = 114;
     public static final int DIALOG_ROBOT            = 116;
     public static final int DIALOG_MULTIEMITTER     = 117;
-    public static final int DIALOG_SETTINGS         = 121;
     public static final int DIALOG_LEVEL_PROPERTIES = 123;
     public static final int DIALOG_PROMPT_SETTINGS  = 129;
     public static final int DIALOG_LUASCRIPT        = 141;
@@ -178,11 +175,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
         Dialog d = null;
 
         switch (num) {
-
-        case DIALOG_SETTINGS:
-            if (settings_dialog == null)
-                d = (settings_dialog = new SettingsDialog()).get_dialog();
-            break;
 
         case DIALOG_OPEN:               d = (new OpenDialog(false)).get_dialog(); break;
         case DIALOG_LEVEL_PROPERTIES:   d = LevelDialog.get_dialog(); break;
@@ -294,11 +286,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
     public void onPrepareDialog(int d, Dialog dialog, Bundle bundle)
     {
         switch (d) {
-            case DIALOG_SETTINGS:
-                if (settings_dialog != null)
-                    settings_dialog.load();
-                break;
-
             case DIALOG_LEVEL_PROPERTIES:   LevelDialog.prepare(dialog); break;
             case DIALOG_ROBOT:              RobotDialog.prepare(dialog); break;
             case DIALOG_STICKY:             StickyDialog.prepare(dialog); break;

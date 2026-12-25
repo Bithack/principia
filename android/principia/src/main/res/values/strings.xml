@@ -63,20 +63,9 @@
     <string name="velocity_iterations">Velocity iterations</string>
     <string name="iterations_warning">It is recommended that you set the number of iterations as low as possible, as it will allow players with less powerful devices to play your level.</string>
     <string name="autofit_borders">Auto-fit borders</string>
-    <string name="high">High</string>
-    <string name="presets">Presets</string>
-    <string name="medium">Medium</string>
-    <string name="low">Low</string>
-    <string name="ambient_occlusion">Ambient occlusion</string>
-    <string name="enable_shadows">Enable shadows</string>
     <string name="NA">N/A</string>
     <string name="off">Off</string>
     <string name="on">On</string>
-    <string name="graph">Graph (may drain FPS)</string>
-    <string name="shadow_res">Shadow resolution</string>
-    <string name="shadow_softness">Shadow softness</string>
-    <string name="sharp">Sharp</string>
-    <string name="soft">Soft</string>
     <string name="locked">Locked</string>
     <string name="locked_description">Disallow players from seeing or playing this level outside of packages.</string>
     <string name="password">Password</string>
@@ -87,8 +76,6 @@
     <string name="email">Email address</string>
     <string name="register_account">Register new account</string>
     <string name="register_account_description">Register a new account to access the community site.</string>
-    <string name="uiscale">UI Scale</string>
-    <string name="uiscale_description">This option requires a full restart to take effect.</string>
     <string name="button_1">Button #1</string>
     <string name="button_2">Button #2</string>
     <string name="button_3">Button #3</string>
@@ -103,22 +90,14 @@
     <string name="disable_physics">Disable physics</string>
     <string name="zero">0</string>
     <string name="color_preview">Color preview</string>
-    <string name="cam_speed">Camera swipe speed</string>
-    <string name="zoom_speed">Zoom speed</string>
-    <string name="smooth_cam">Smooth camera</string>
-    <string name="smooth_zoom">Smooth zoom</string>
     <string name="value">Value</string>
     <string name="do_not_require_dragfield">Do not require dragfield</string>
     <string name="cancel">Cancel</string>
-
-    <string name="enable_border_scroll">Enable border scrolling</string>
-    <string name="border_scroll_speed">Border scroll speed</string>
     <string name="code">insert_code_here();</string>
     <string name="save">Save</string>
     <string name="confirm_level_upgrade"><b>Are you sure you want to upgrade the version of this level?</b>\n\nTo get access to new features the version associated with this level must be upgraded. This action can not be undone. Please save a copy before upgrading your level.\n\nBy upgrading this level, some object properties such as density, restitution, friction and applied forces might differ from earlier versions and affect how your level is simulated.</string>
     <string name="confirm_cancel_script_dialog">Are you sure you want to cancel the LuaScript dialog? Any unsaved changes will be lost!</string>
     <string name="close">Close</string>
-    <string name="display_object_id">Display object IDs</string>
     <string name="loading">Loading…</string>
     <string name="prismatic_tolerance">Prismatic tolerance</string>
     <string name="pivot_tolerance">Pivot tolerance</string>
@@ -139,10 +118,6 @@
     <string name="recipes">Recipes</string>
     <string name="resources">Resources</string>
     <string name="recipe_explanation">This is the list of recipes that you can craft via the factory inputs.</string>
-    <string name="display_grapher_value">Display grapher value</string>
-    <string name="display_wireless_frequency">Display wireless frequency</string>
-    <string name="mute_all_sound">Mute all sounds</string>
-    <string name="volume">Volume</string>
     <string name="allow_high_score_submissions">Allow high score submissions</string>
     <string name="allow_quicksaving">Allow quicksaving</string>
     <string name="allow_respawn_without_checkpoint">Allow respawn without checkpoint</string>
@@ -161,7 +136,6 @@
     <string name="weapons">Weapons</string>
     <string name="tools">Tools</string>
     <string name="circuits">Circuits</string>
-    <string name="hide_tips">Hide tips</string>
     <string name="sandbox_back_dna">Do not ask when quitting sandbox level</string>
     <string name="linear_damping">Linear damping</string>
     <string name="angular_damping">Angular damping</string>
@@ -169,5 +143,4 @@
     <string name="creature_absorb_time">Creature absorb time</string>
     <string name="player_respawn_time">Player respawn time</string>
     <string name="confirm_quit_level">Are you sure you want to quit this level?</string>
-    <string name="display_fps">Display FPS</string>
 </resources>

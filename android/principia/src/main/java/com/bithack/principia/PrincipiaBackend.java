@@ -1,7 +1,5 @@
 package com.bithack.principia;
 
-import com.bithack.principia.shared.Settings;
-
 public class PrincipiaBackend
 {
     public static native int getLevelVersion();
@@ -18,30 +16,6 @@ public class PrincipiaBackend
     public static native void setPropertyString(int property_index, String value);
     public static native String getAvailableBgs();
 
-    public static native void setSettings(
-            boolean enable_shadows,
-            boolean enable_ao,
-            int shadow_quality,
-            int shadow_map_resx,
-            int shadow_map_resy,
-            int ao_map_res,
-            float uiscale,
-            float cam_speed,
-            float zoom_speed,
-            boolean smooth_cam,
-            boolean smooth_zoom,
-            boolean border_scroll_enabled,
-            float border_scroll_speed,
-            boolean display_object_ids,
-            boolean display_grapher_value,
-            boolean display_wireless_frequency,
-            float volume,
-            boolean muted,
-            boolean hide_tips,
-            boolean sandbox_back_dna,
-            int display_fps
-                );
-    public static native Settings getSettings();
     public static native boolean getSettingBool(String setting_name);
     public static native void setSetting(String setting_name, boolean value);
     public static native void focusGL(boolean f);
