@@ -5,6 +5,10 @@
 #include <SDL3/SDL.h>
 #include <tms/cpp.hh>
 
+#ifdef SDL_PLATFORM_ANDROID
+#include <jni.h>
+#endif
+
 const char *tips_pc[] = {
     "Double-click and drag from an electronic object to another electronic object to automatically create and add an appropriate cable between them.",
 
@@ -62,11 +66,20 @@ void ui::messagef(const char *format, ...) {
     }
 }
 
-#ifndef SDL_PLATFORM_ANDROID
-
 void ui::open_url(const char *url) {
+#ifdef SDL_PLATFORM_ANDROID
+    JNIEnv *env = (JNIEnv *) SDL_GetAndroidJNIEnv();
+    jobject activity = (jobject) SDL_GetAndroidActivity();
+    jclass cls = env->GetObjectClass(activity);
+
+    jmethodID mid = env->GetStaticMethodID(cls, "open_url", "(Ljava/lang/String;)V");
+
+    if (mid) {
+        jstring str = env->NewStringUTF(url);
+        env->CallStaticVoidMethod(cls, mid, (jvalue*)str);
+    }
+#else
     ui::messagef("Opening the page in your web browser...", url);
     SDL_OpenURL(url);
-}
-
 #endif
+}
