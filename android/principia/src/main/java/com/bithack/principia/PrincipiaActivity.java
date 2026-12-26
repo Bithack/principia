@@ -2,7 +2,6 @@ package com.bithack.principia;
 
 import com.bithack.principia.shared.ConfirmDialog;
 import com.bithack.principia.shared.ConfirmDialog.OnOptionSelectedListener;
-import com.bithack.principia.shared.ImportDialog;
 import com.bithack.principia.shared.Level;
 import com.bithack.principia.shared.LevelDialog;
 import com.bithack.principia.shared.LoginDialog;
@@ -60,8 +59,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
     public static final int ACTION_LOGIN =  7;
     public static final int ACTION_PUBLISH = 11;
     public static final int ACTION_UPGRADE_LEVEL = 16;
-    public static final int ACTION_IMPORT_OBJECT = 19;
-    public static final int ACTION_EXPORT_OBJECT = 20;
     public static final int ACTION_HIGHLIGHT_SELECTED = 28;
     public static final int ACTION_DELETE_LEVEL = 34;
     public static final int ACTION_DELETE_PARTIAL = 35;
@@ -71,10 +68,7 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
 
     public static final int DIALOG_OPEN             = 103;
     public static final int DIALOG_NEW_LEVEL        = 104;
-    public static final int DIALOG_OPEN_OBJECT      = 113;
-    public static final int DIALOG_EXPORT           = 114;
     public static final int DIALOG_ROBOT            = 116;
-    public static final int DIALOG_MULTIEMITTER     = 117;
     public static final int DIALOG_LEVEL_PROPERTIES = 123;
     public static final int DIALOG_PROMPT_SETTINGS  = 129;
     public static final int DIALOG_LUASCRIPT        = 141;
@@ -130,19 +124,9 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
         mSingleton.webman.open_url(url);
     }
 
-    public static boolean is_cool = false;
-
     public static void open_dialog(final int num) {
-        open_dialog(num, false);
-    }
-
-    public static void open_dialog(final int num, final boolean is_cool) {
-        PrincipiaActivity.is_cool = is_cool;
-
         SDLActivity.mSingleton.runOnUiThread(() -> {
             try {SDLActivity.mSingleton.removeDialog(DIALOG_OPEN);} catch(Exception ignored){}
-            try {SDLActivity.mSingleton.removeDialog(DIALOG_MULTIEMITTER);} catch(Exception ignored){}
-            try {SDLActivity.mSingleton.removeDialog(DIALOG_OPEN_OBJECT);} catch(Exception ignored){}
             SDLActivity.mSingleton.showDialog(num);
         });
     }
@@ -171,8 +155,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
         case DIALOG_OPEN:               d = (new OpenDialog()).get_dialog(); break;
         case DIALOG_LEVEL_PROPERTIES:   d = LevelDialog.get_dialog(); break;
         case DIALOG_ROBOT:              d = RobotDialog.get_dialog(); break;
-        case DIALOG_MULTIEMITTER:       d = (new ImportDialog(true)).get_dialog(); break;
-        case DIALOG_OPEN_OBJECT:        d = (new ImportDialog(false)).get_dialog(); break;
         case DIALOG_PROMPT_SETTINGS:    d = PromptSettingsDialog.get_dialog(); break;
         case DIALOG_LUASCRIPT:          d = ScriptDialog.get_dialog(); break;
 
@@ -240,28 +222,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
 
                     return false;
                 });
-        } else if (v == ImportDialog.lv) {
-            AdapterContextMenuInfo aInfo = (AdapterContextMenuInfo) menuInfo;
-
-            final Level level = ImportDialog.list_adapter.getItem(aInfo.position);
-
-            menu.setHeaderTitle("Options for " + level.get_name());
-            menu.add(1, 1, 1, "Delete")
-                .setOnMenuItemClickListener(item -> {
-                    new ConfirmDialog()
-                    .set_listener(new OnOptionSelectedListener() {
-                        @Override
-                        public void onOptionSelected(int option) {
-                            if (option == ConfirmDialog.OPTION_YES) {
-                                PrincipiaBackend.addActionAsInt(ACTION_DELETE_PARTIAL, level.get_id());
-                                ImportDialog.list_adapter.remove(level);
-                            }
-                        }
-                    })
-                    .run("Are you sure you want to delete this object?");
-
-                    return false;
-                });
         }
 
         /* For the details option:
@@ -290,8 +250,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
             case DIALOG_REGISTER:
             case DIALOG_PROMPT_SETTINGS:
             case DIALOG_OPEN:
-            case DIALOG_OPEN_OBJECT:
-            case DIALOG_MULTIEMITTER:
                 break;
 
             default: dialog.setOnShowListener(this); break;

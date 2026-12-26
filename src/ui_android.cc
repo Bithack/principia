@@ -65,14 +65,6 @@ JNI_FUNC(void, addActionAsTriple)(JNIEnv *env, jclass jcls, jint action_id, jlon
     P.add_action(action_id, (void*)vec);
 }
 
-JNI_FUNC(void, setMultiemitterObject)(JNIEnv *env, jclass jcls, jlong level_id) {
-    P.add_action(ACTION_MULTIEMITTER_SET, (uint32_t)level_id);
-}
-
-JNI_FUNC(void, setImportObject)(JNIEnv *env, jclass jcls, jlong level_id) {
-    P.add_action(ACTION_SELECT_IMPORT_OBJECT, (uint32_t)level_id);
-}
-
 JNI_FUNC(jstring, getPropertyString)(JNIEnv *env, jclass _jcls, jint property_index) {
     char *nm = 0;
     entity *e = G->selection.e;

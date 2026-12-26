@@ -77,9 +77,6 @@ public class PrincipiaBackend
 
     public static native int getMaxLevelVersion();
 
-    public static native void setMultiemitterObject(long get_id);
-    public static native void setImportObject(long get_id);
-
     public static native String getRobotData();
     public static native String getRobotEquipment();
     public static native String getEquipmentsHeadEquipment();
