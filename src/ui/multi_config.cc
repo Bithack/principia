@@ -158,7 +158,7 @@ namespace UiMultiConfig {
             if (!ImGui::BeginTabItem(name))
                 return false;
 
-            ImGui::BeginChild(id, ImGui::GetContentRegionAvail(), false);
+            ImGui::BeginChild(id, ImVec2(0,0), false);
             return true;
         };
 
@@ -175,13 +175,13 @@ namespace UiMultiConfig {
         ImGuiViewport *viewport = ImGui::GetMainViewport();
         ImGui::SetNextWindowSize(
             ImVec2(
-                0,
+                std::min(viewport->WorkSize.x * 0.98f, enabled_tabs[TAB_PLASTIC_COLOR] ? UI(545.f) : UI(370.f)),
                 std::min(viewport->WorkSize.y * 0.98f, UI(250) + footer_height)),
             ImGuiCond_Always);
         if (ImGui::BeginPopupModal("Multi config", REF_TRUE, MODAL_FLAGS | ImGuiWindowFlags_HorizontalScrollbar)) {
             ImGui_CloseOnTapout();
 
-            ImGui::BeginChild("##content", ImVec2(0, -footer_height), ImGuiChildFlags_AlwaysAutoResize | ImGuiChildFlags_AutoResizeX);
+            ImGui::BeginChild("##content", ImVec2(0, -footer_height), false);
 
             if (ImGui::BeginTabBar("##tabs")) {
                 if (begin_scrolling_tab("Joint strength", "##joint")) {

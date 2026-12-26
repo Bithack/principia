@@ -375,10 +375,10 @@ namespace UiSettings {
         ImGuiViewport *viewport = ImGui::GetMainViewport();
         ImGui::SetNextWindowSize(
             ImVec2(
-                0,
+                UI(360.f),
                 std::min(viewport->WorkSize.y * 0.98f, UI(510) + footer_height)),
             ImGuiCond_Always);
-        if (ImGui::BeginPopupModal("Settings", is_saving ? NULL : REF_TRUE, MODAL_FLAGS)) {
+        if (ImGui::BeginPopupModal("Settings", is_saving ? NULL : REF_TRUE, MODAL_FLAGS | ImGuiWindowFlags_NoScrollbar)) {
             ImGui_CloseOnTapout();
 
             if ((if_done == IfDone::Exit) && !is_saving) {
@@ -390,7 +390,7 @@ namespace UiSettings {
                 read_settings();
             }
 
-            ImGui::BeginChild("##settings", ImVec2(0, -footer_height), ImGuiChildFlags_AlwaysAutoResize | ImGuiChildFlags_AutoResizeX);
+            ImGui::BeginChild("##settings", ImVec2(0, -footer_height), false);
 
             if (ImGui::BeginTabBar("###settings-tabbbar")) {
                 if (begin_scrolling_tab("Graphics", "###graphics-tab", "Configure graphics and display settings")) {
