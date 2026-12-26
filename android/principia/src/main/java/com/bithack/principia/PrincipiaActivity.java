@@ -13,7 +13,6 @@ import com.bithack.principia.shared.PublishDialog;
 import com.bithack.principia.shared.RegisterDialog;
 import com.bithack.principia.shared.RobotDialog;
 import com.bithack.principia.shared.ScriptDialog;
-import com.bithack.principia.shared.StickyDialog;
 
 import android.app.Dialog;
 import android.content.DialogInterface;
@@ -59,11 +58,9 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
     public static final int LEVEL_MAIN_STATE  = 102;
 
     public static final int ACTION_OPEN = 1;
-    public static final int ACTION_STICKY = 6;
     public static final int ACTION_LOGIN =  7;
     public static final int ACTION_PUBLISH = 11;
     public static final int ACTION_UPGRADE_LEVEL = 16;
-    public static final int ACTION_SET_STICKY_TEXT = 18;
     public static final int ACTION_IMPORT_OBJECT = 19;
     public static final int ACTION_EXPORT_OBJECT = 20;
     public static final int ACTION_HIGHLIGHT_SELECTED = 28;
@@ -75,7 +72,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
 
     public static final int DIALOG_OPEN             = 103;
     public static final int DIALOG_NEW_LEVEL        = 104;
-    public static final int DIALOG_STICKY           = 109;
     public static final int DIALOG_OPEN_OBJECT      = 113;
     public static final int DIALOG_EXPORT           = 114;
     public static final int DIALOG_ROBOT            = 116;
@@ -178,7 +174,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
 
         case DIALOG_OPEN:               d = (new OpenDialog(false)).get_dialog(); break;
         case DIALOG_LEVEL_PROPERTIES:   d = LevelDialog.get_dialog(); break;
-        case DIALOG_STICKY:             d = StickyDialog.get_dialog(); break;
         case DIALOG_ROBOT:              d = RobotDialog.get_dialog(); break;
         case DIALOG_MULTIEMITTER:       d = (new ImportDialog(true)).get_dialog(); break;
         case DIALOG_OPEN_OBJECT:        d = (new ImportDialog(false)).get_dialog(); break;
@@ -288,7 +283,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
         switch (d) {
             case DIALOG_LEVEL_PROPERTIES:   LevelDialog.prepare(dialog); break;
             case DIALOG_ROBOT:              RobotDialog.prepare(dialog); break;
-            case DIALOG_STICKY:             StickyDialog.prepare(dialog); break;
             case DIALOG_PROMPT_SETTINGS:    PromptSettingsDialog.prepare(dialog); break;
             case DIALOG_LUASCRIPT:          ScriptDialog.prepare(dialog); break;
             case DIALOG_FACTORY:            FactoryDialog.prepare(dialog); break;

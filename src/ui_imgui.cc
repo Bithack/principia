@@ -63,7 +63,7 @@ void ui::open_dialog(int num, void *data/*=0*/) {
         _DIALOG(DIALOG_SET_FREQUENCY, UiFrequency::open(false))
         _DIALOG(DIALOG_CONFIRM_QUIT, UiConfirmQuit::open())
         _DIALOG(DIALOG_SET_COMMAND, UiCommandPad::open())
-        _NOANDR(DIALOG_STICKY, UiSticky::open())
+        _DIALOG(DIALOG_STICKY, UiSticky::open())
         _DIALOG(DIALOG_DIGITALDISPLAY, UiDigitalDisplay::open())
         _DIALOG(DIALOG_FXEMITTER, UiFXEmitter::open())
         _DIALOG(DIALOG_EVENTLISTENER, UiEventListener::open())

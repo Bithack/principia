@@ -232,40 +232,6 @@ JNI_FUNC(void, refreshPrompt)(JNIEnv *env, jclass _jcls) {
     }
 }
 
-/** ++Sticky **/
-JNI_FUNC(jboolean, getStickyCenterHoriz)(JNIEnv *env, jclass _jcls) {
-    if (G->selection.e && G->selection.e->g_id == 60)
-        return (jboolean)G->selection.e->properties[1].v.i8;
-
-    return JNI_FALSE;
-}
-
-JNI_FUNC(jboolean, getStickyCenterVert)(JNIEnv *env, jclass _jcls) {
-    if (G->selection.e && G->selection.e->g_id == 60)
-        return (jboolean)G->selection.e->properties[2].v.i8;
-
-    return JNI_FALSE;
-}
-
-JNI_FUNC(jint, getStickySize)(JNIEnv *env, jclass _jcls) {
-    if (G->selection.e && G->selection.e->g_id == 60)
-        return (jint)G->selection.e->properties[3].v.i8;
-
-    return 0;
-}
-
-JNI_FUNC(jstring, getStickyText)(JNIEnv *env, jclass _jcls) {
-    jstring str;
-    char *nm = 0;
-
-    if (G->selection.e && G->selection.e->g_id == 60)
-        nm = G->selection.e->properties[0].v.s.buf;
-
-    if (nm == 0)
-        return env->NewStringUTF("");
-
-    return env->NewStringUTF(nm);
-}
 
 JNI_FUNC(jstring, getEquipmentsHeadEquipment)(JNIEnv *env, jclass _jcls) {
     std::stringstream ss;
@@ -780,18 +746,6 @@ JNI_FUNC(jint, getMaxLevelVersion)(JNIEnv *env, jclass _jcls) {
     return (jint)LEVEL_VERSION;
 }
 
-JNI_FUNC(void, setStickyStuff)(JNIEnv *env, jclass _jcls, jstring text, jint center_horiz, jint center_vert, jint size) {
-    if (G->selection.e && G->selection.e->g_id == O_STICKY_NOTE) {
-        const char *tmp = env->GetStringUTFChars(text, 0);
-        G->selection.e->set_property(0, tmp);
-        env->ReleaseStringUTFChars(text, tmp);
-        G->selection.e->set_property(1, (uint8_t)center_horiz);
-        G->selection.e->set_property(2, (uint8_t)center_vert);
-        G->selection.e->set_property(3, (uint8_t)size);
-
-        P.add_action(ACTION_STICKY, 0);
-    }
-}
 
 JNI_FUNC(void, setLevelLocked)(JNIEnv *env, jclass _jcls, jboolean locked) {
     lvlinfo *l = &W->level;

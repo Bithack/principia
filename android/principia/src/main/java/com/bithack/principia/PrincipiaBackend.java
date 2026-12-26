@@ -58,12 +58,6 @@ public class PrincipiaBackend
 
     public static native String getLevels(int level_type);
 
-    public static native String getStickyText();
-    public static native boolean getStickyCenterHoriz();
-    public static native boolean getStickyCenterVert();
-    public static native int getStickySize();
-    public static native void setStickyStuff(String text, boolean center_horiz, boolean center_vert, int size);
-
     public static native int getRobotState();
     public static native boolean getRobotRoam();
     public static native int getRobotDir();
