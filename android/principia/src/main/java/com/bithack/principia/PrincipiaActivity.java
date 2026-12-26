@@ -2,7 +2,6 @@ package com.bithack.principia;
 
 import com.bithack.principia.shared.ConfirmDialog;
 import com.bithack.principia.shared.ConfirmDialog.OnOptionSelectedListener;
-import com.bithack.principia.shared.FactoryDialog;
 import com.bithack.principia.shared.ImportDialog;
 import com.bithack.principia.shared.Level;
 import com.bithack.principia.shared.LevelDialog;
@@ -79,7 +78,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
     public static final int DIALOG_LEVEL_PROPERTIES = 123;
     public static final int DIALOG_PROMPT_SETTINGS  = 129;
     public static final int DIALOG_LUASCRIPT        = 141;
-    public static final int DIALOG_FACTORY          = 149;
     public static final int DIALOG_OPEN_STATE       = 156;
     public static final int DIALOG_PUBLISH          = 300;
     public static final int DIALOG_LOGIN            = 301;
@@ -179,7 +177,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
         case DIALOG_OPEN_OBJECT:        d = (new ImportDialog(false)).get_dialog(); break;
         case DIALOG_PROMPT_SETTINGS:    d = PromptSettingsDialog.get_dialog(); break;
         case DIALOG_LUASCRIPT:          d = ScriptDialog.get_dialog(); break;
-        case DIALOG_FACTORY:            d = FactoryDialog.get_dialog(); break;
         case DIALOG_OPEN_STATE:         d = (new OpenDialog(true)).get_dialog(); break;
 
         case DIALOG_PUBLISH:            d = PublishDialog.get_dialog(); break;
@@ -285,7 +282,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
             case DIALOG_ROBOT:              RobotDialog.prepare(dialog); break;
             case DIALOG_PROMPT_SETTINGS:    PromptSettingsDialog.prepare(dialog); break;
             case DIALOG_LUASCRIPT:          ScriptDialog.prepare(dialog); break;
-            case DIALOG_FACTORY:            FactoryDialog.prepare(dialog); break;
             case DIALOG_PUBLISH:            PublishDialog.prepare(dialog); break;
             case DIALOG_LOGIN:              LoginDialog.prepare(dialog); break;
         }

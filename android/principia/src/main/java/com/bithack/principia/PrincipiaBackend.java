@@ -77,10 +77,6 @@ public class PrincipiaBackend
 
     public static native int getMaxLevelVersion();
 
-    public static native String getResources();
-    public static native String getFactoryResources();
-    public static native String getRecipes();
-    public static native int getFactoryNumExtraProperties();
     public static native void setMultiemitterObject(long get_id);
     public static native void setImportObject(long get_id);
 

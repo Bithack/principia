@@ -83,7 +83,7 @@ void ui::open_dialog(int num, void *data/*=0*/) {
         _DIALOG(DIALOG_SET_FACTION, UiSetFaction::open())
         _DIALOG(DIALOG_RESOURCE, UiResource::open())
         _DIALOG(DIALOG_VENDOR, UiVendor::open())
-        _NOANDR(DIALOG_FACTORY, UiFactory::open())
+        _DIALOG(DIALOG_FACTORY, UiFactory::open())
         _DIALOG(DIALOG_TREASURE_CHEST, UiTreasureChest::open())
         _DIALOG(DIALOG_RUBBER, UiRubber::open())
         _DIALOG(DIALOG_PUBLISHED, UiPublished::open())

@@ -115,9 +115,6 @@
     <string name="disable_rocket_trigger_explosives">Disable rocket trigger explosives</string>
     <string name="background_color">Background color</string>
     <string name="color">Color</string>
-    <string name="recipes">Recipes</string>
-    <string name="resources">Resources</string>
-    <string name="recipe_explanation">This is the list of recipes that you can craft via the factory inputs.</string>
     <string name="allow_high_score_submissions">Allow high score submissions</string>
     <string name="allow_quicksaving">Allow quicksaving</string>
     <string name="allow_respawn_without_checkpoint">Allow respawn without checkpoint</string>

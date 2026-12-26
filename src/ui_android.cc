@@ -2,16 +2,13 @@
 
 #if defined(SDL_PLATFORM_ANDROID)
 
-#include "adventure.hh"
 #include "command.hh"
-#include "factory.hh"
 #include "game.hh"
 #include "item.hh"
 #include "main.hh"
 #include "menu-play.hh"
 #include "object_factory.hh"
 #include "pkgman.hh"
-#include "resource.hh"
 #include "robot_base.hh"
 #include "settings.hh"
 #include "soundmanager.hh"
@@ -595,82 +592,6 @@ JNI_FUNC(void, setLevelDescription)(JNIEnv *env, jclass _jcls, jstring descr) {
     env->ReleaseStringUTFChars(descr, tmp);
 
     tms_debugf("New description: '%s'", l->descr);
-}
-
-JNI_FUNC(jstring, getFactoryResources)(JNIEnv *env, jclass _jcls) {
-    char info[2048];
-    char *target = info;
-
-    if (G->selection.e && IS_FACTORY(G->selection.e->g_id)) {
-        entity *e = G->selection.e;
-
-        target += sprintf(target, "%d", e->properties[1].v.i);
-        for (int n=0; n<NUM_RESOURCES; ++n) {
-            target += sprintf(target, ",%d", e->properties[FACTORY_NUM_EXTRA_PROPERTIES+n].v.i);
-        }
-    }
-
-    jstring str;
-    str = env->NewStringUTF(info);
-    return str;
-}
-
-/* Returns a list of all resources, including "Oil" */
-JNI_FUNC(jstring, getResources)(JNIEnv *env, jclass _jcls) {
-    char info[2048];
-
-    strcpy(info, "Oil");
-
-    for (int n=0; n<NUM_RESOURCES; ++n) {
-        strcat(info, ",");
-        strcat(info, resource_data[n].name);
-    }
-
-    jstring str;
-    str = env->NewStringUTF(info);
-    return str;
-}
-
-JNI_FUNC(jint, getFactoryNumExtraProperties)(JNIEnv *env, jclass _jcls) {
-    return FACTORY_NUM_EXTRA_PROPERTIES;
-}
-
-JNI_FUNC(jstring, getRecipes)(JNIEnv *env, jclass _jcls) {
-    char info[2048];
-    char *target = info;
-
-    strcat(info, ""); // XXX: is this necessary?
-
-    if (G->selection.e && IS_FACTORY(G->selection.e->g_id)) {
-        factory *fa = static_cast<factory*>(G->selection.e);
-
-        std::vector<struct factory_object> &objs = fa->objects();
-
-        std::vector<uint32_t> recipes;
-        factory::generate_recipes(&recipes, fa->properties[0].v.s.buf);
-
-        for (std::vector<struct factory_object>::const_iterator it = objs.begin();
-                it != objs.end(); ++it) {
-            const struct factory_object &fo = *it;
-            int x = it - objs.begin();
-            int enabled = 0;
-
-            for (std::vector<uint32_t>::iterator it = recipes.begin(); it != recipes.end(); ++it) {
-                if (*it == x) {
-                    enabled = 1;
-                    break;
-                }
-            }
-
-            target += sprintf(target, "%s;%d;%d,",
-                    ((fa->factory_type == FACTORY_ARMORY || fa->factory_type == FACTORY_OIL_MIXER) ? item_options[objs[x].gid].name : of::get_object_name_by_gid(objs[x].gid)),
-                    enabled,x);
-        }
-    }
-
-    jstring str;
-    str = env->NewStringUTF(info);
-    return str;
 }
 
 JNI_FUNC(jstring, getLevelInfo)(JNIEnv *env, jclass _jcls) {
