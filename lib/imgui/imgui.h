@@ -4238,6 +4238,9 @@ struct ImGuiPlatformImeData
     ImGuiID ViewportId;             // ID of platform window/viewport.
 
     bool NumericInputRequested;
+    bool IsMultiline;
+    ImVec2  InputFieldPos;
+    ImVec2  InputFieldSize;
 
     ImGuiPlatformImeData()          { memset((void*)this, 0, sizeof(*this)); }
 };

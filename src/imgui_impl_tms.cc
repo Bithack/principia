@@ -126,15 +126,24 @@ static void ImGui_ImplSDL3_UpdateIme()
         SDL_Rect r;
         r.x = (int)data->InputPos.x;
         r.y = (int)data->InputPos.y;
-        r.w = 1;
-        r.h = (int)data->InputLineHeight;
+        if (data->IsMultiline) {
+            r.x = (int)data->InputFieldPos.x;
+            r.y = (int)data->InputFieldPos.y;
+            r.w = (int)data->InputFieldSize.x;
+            r.h = (int)data->InputFieldSize.y;
+        } else {
+            r.w = 1;
+            r.h = (int)data->InputLineHeight;
+        }
         SDL_SetTextInputArea(window, &r, 0);
         bd->ImeWindow = window;
+        //SDL_Log("SDL_StartTextInputWithRect: %d,%d %dx%d", r.x, r.y, r.w, r.h);
     }
     if (!SDL_TextInputActive(window) && (data->WantVisible || data->WantTextInput)) {
         SDL_PropertiesID props = SDL_CreateProperties();
         SDL_SetNumberProperty(props, SDL_PROP_TEXTINPUT_CAPITALIZATION_NUMBER, SDL_CAPITALIZE_NONE);
         SDL_SetBooleanProperty(props, SDL_PROP_TEXTINPUT_AUTOCORRECT_BOOLEAN, false);
+        SDL_SetBooleanProperty(props, SDL_PROP_TEXTINPUT_MULTILINE_BOOLEAN, data->IsMultiline);
         if (data->NumericInputRequested) {
             SDL_SetNumberProperty(props, SDL_PROP_TEXTINPUT_TYPE_NUMBER, SDL_TEXTINPUT_TYPE_NUMBER);
         } else {

@@ -5789,6 +5789,9 @@ bool ImGui::InputTextEx(const char* label, const char* hint, char* buf, int buf_
             ime_data->InputLineHeight = g.FontSize;
             ime_data->ViewportId = window->Viewport->ID;
             ime_data->NumericInputRequested = (flags & (ImGuiInputTextFlags)ImGuiInputTextFlags_LocalizeDecimalPoint) != 0;
+            ime_data->IsMultiline = is_multiline;
+            ime_data->InputFieldPos = frame_bb.Min;
+            ime_data->InputFieldSize = frame_bb.GetSize();
         }
     }
 
