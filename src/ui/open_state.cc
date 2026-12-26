@@ -4,9 +4,6 @@
 #include "menu-play.hh"
 #include "pkgman.hh"
 
-// TODO: Add delete button for deleting states (needs a new method to delete states in game)
-// Also maybe bring over the search stuff and debloat the StateEntry struct as not all the fields are useful for states
-
 namespace UiOpenState {
     struct StateEntry {
         uint32_t id;
@@ -21,6 +18,7 @@ namespace UiOpenState {
     static std::vector<StateEntry> entries;
     static bool open_state_no_testplaying = false;
     static uint32_t pending_delete_id = 0;
+    static bool pending_reload = false;
 
     static void refresh() {
         entries.clear();
@@ -64,6 +62,8 @@ namespace UiOpenState {
         do_open = true;
 
         refresh();
+        pending_reload = false;
+        pending_delete_id = -1;
     }
 
     void layout() {
@@ -71,11 +71,21 @@ namespace UiOpenState {
 
         ImGui_CenterNextWindow();
 
-        ImGui::SetNextWindowSize(UI(600., 0.));
+        ImGuiViewport *viewport = ImGui::GetMainViewport();
+        ImGui::SetNextWindowSize(
+            ImVec2(
+                std::min(viewport->WorkSize.x * 0.98f, UI(600.)),
+                std::max(viewport->WorkSize.y * 0.98f, UI(1.))),
+            ImGuiCond_Always);
         if (ImGui::BeginPopupModal("Open state", REF_TRUE, MODAL_FLAGS)) {
             ImGui_CloseOnEsc();
 
-            ImGui::BeginChild("state_list_child", UI(0., 350.), ImGuiChildFlags_NavFlattened, FRAME_FLAGS);
+            if (pending_reload) {
+                refresh();
+                pending_reload = false;
+            }
+
+            ImGui::BeginChild("state_list_child", UI(0., 0.), ImGuiChildFlags_NavFlattened, FRAME_FLAGS);
 
             if (ImGui::BeginTable("state_list", 3, ImGuiTableFlags_Borders)) {
                 ImGui::TableSetupColumn("Name", ImGuiTableColumnFlags_WidthStretch);
@@ -86,10 +96,12 @@ namespace UiOpenState {
 
                 bool any_found = false;
 
+                int i = 0;
+
                 for (StateEntry &entry : entries) {
                     any_found = true;
 
-                    ImGui::PushID(entry.save_id);
+                    ImGui::PushID(i);
 
                     ImGui::TableNextRow();
 
@@ -105,10 +117,25 @@ namespace UiOpenState {
                     // Actions
                     ImGui::TableNextColumn();
 
+                    if (ImGui::Button(pending_delete_id == i ? "Confirm?##delete-sandbox-level" : "Delete##delete-sandbox-level", UI(70., 0.))) {
+                        if (pending_delete_id != i) {
+                            pending_delete_id = i;
+                        } else {
+                            pending_delete_id = -1;
+                            if (G->delete_level(entry.id_type, entry.id, entry.save_id)) {
+                                pending_reload = true;
+                            }
+                        }
+                    }
+
+                    ImGui::SameLine();
+
                     if (ImGui::Button("Open state"))
                         open_state(entry);
 
                     ImGui::PopID();
+
+                    i++;
                 }
 
                 ImGui::EndTable();
