@@ -1,111 +1,141 @@
 #include "imgui.hh"
+#include "game.hh"
 #include "main.hh"
 #include "pkgman.hh"
 
 namespace UiOpenObject {
-	struct Entry {
-		uint32_t id;
-		std::string name;
-		std::string modified;
-	};
+    struct Entry {
+        uint32_t id;
+        std::string name;
+        std::string modified;
+    };
 
-	static bool do_open = false;
-	static bool multiemitter_mode = false;
+    static bool do_open = false;
+    static bool multiemitter_mode = false;
 
-	static std::vector<Entry> entries;
+    static std::vector<Entry> entries;
 
-	static void refresh() {
-		entries.clear();
+    static uint32_t pending_delete_id = 0;
+    static bool pending_reload = false;
 
-		lvlfile *level = pkgman::get_levels(LEVEL_PARTIAL);
+    static void refresh() {
+        entries.clear();
 
-		while (level) {
-			entries.push_back({
-				level->id,
-				level->name,
-				level->modified_date,
-			});
+        lvlfile *level = pkgman::get_levels(LEVEL_PARTIAL);
 
-			lvlfile *next = level->next;
-			delete level;
-			level = next;
-		}
-	}
+        while (level) {
+            entries.push_back({
+                level->id,
+                level->name,
+                level->modified_date,
+            });
 
-	static void confirm_import(uint32_t level_id) {
-		if (multiemitter_mode)
-			P.add_action(ACTION_MULTIEMITTER_SET, level_id);
-		else
-			P.add_action(ACTION_SELECT_IMPORT_OBJECT, level_id);
+            lvlfile *next = level->next;
+            delete level;
+            level = next;
+        }
+    }
 
-		ImGui::CloseCurrentPopup();
-	}
+    static void confirm_import(uint32_t level_id) {
+        if (multiemitter_mode)
+            P.add_action(ACTION_MULTIEMITTER_SET, level_id);
+        else
+            P.add_action(ACTION_SELECT_IMPORT_OBJECT, level_id);
 
-	void open(bool _multiemitter_mode) {
-		multiemitter_mode = _multiemitter_mode;
-		do_open = true;
+        ImGui::CloseCurrentPopup();
+    }
 
-		refresh();
-	}
+    void open(bool _multiemitter_mode) {
+        multiemitter_mode = _multiemitter_mode;
+        do_open = true;
 
-	void layout() {
-		handle_do_open(&do_open, "Import object###open_object");
+        refresh();
+        pending_reload = false;
+        pending_delete_id = -1;
+    }
 
-		ImGui_CenterNextWindow();
-		ImGui::SetNextWindowSize(UI(600.f, 0.f));
+    void layout() {
+        handle_do_open(&do_open, "Import object###open_object");
 
-		if (ImGui::BeginPopupModal(multiemitter_mode ? "Select object###open_object" : "Import object###open_object", REF_TRUE, MODAL_FLAGS)) {
-			ImGui_CloseOnEsc();
+        ImGui_CenterNextWindow();
 
-			ImGui::BeginChild("object_list_child", UI(0.f, 350.f), ImGuiChildFlags_NavFlattened, FRAME_FLAGS);
+        ImGuiViewport *viewport = ImGui::GetMainViewport();
+        ImGui::SetNextWindowSize(
+            ImVec2(
+                std::min(viewport->WorkSize.x * 0.98f, UI(600.)),
+                std::max(viewport->WorkSize.y * 0.98f, UI(1.))),
+            ImGuiCond_Always);
+        if (ImGui::BeginPopupModal(multiemitter_mode ? "Select object###open_object" : "Import object###open_object", REF_TRUE, MODAL_FLAGS)) {
+            ImGui_CloseOnEsc();
 
-			if (ImGui::BeginTable("object_list", 4, ImGuiTableFlags_Borders)) {
-				ImGui::TableSetupColumn("ID", ImGuiTableColumnFlags_WidthFixed);
-				ImGui::TableSetupColumn("Name", ImGuiTableColumnFlags_WidthStretch);
-				ImGui::TableSetupColumn("Last modified", ImGuiTableColumnFlags_WidthFixed);
-				ImGui::TableSetupColumn("Actions", ImGuiTableColumnFlags_WidthFixed);
+            if (pending_reload) {
+                refresh();
+                pending_reload = false;
+            }
 
-				ImGui::TableHeadersRow();
+            ImGui::BeginChild("object_list_child", UI(0.f, 0.f), ImGuiChildFlags_NavFlattened, FRAME_FLAGS);
 
-				bool any_found = false;
+            if (ImGui::BeginTable("object_list", 4, ImGuiTableFlags_Borders)) {
+                ImGui::TableSetupColumn("ID", ImGuiTableColumnFlags_WidthFixed);
+                ImGui::TableSetupColumn("Name", ImGuiTableColumnFlags_WidthStretch);
+                ImGui::TableSetupColumn("Last modified", ImGuiTableColumnFlags_WidthFixed);
+                ImGui::TableSetupColumn("Actions", ImGuiTableColumnFlags_WidthFixed);
 
-				for (const Entry &entry : entries) {
-					any_found = true;
+                ImGui::TableHeadersRow();
 
-					ImGui::PushID(entry.id);
+                bool any_found = false;
 
-					ImGui::TableNextRow();
+                for (const Entry &entry : entries) {
+                    any_found = true;
 
-					// ID
-					ImGui::TableNextColumn();
-					ImGui::AlignTextToFramePadding();
-					ImGui::Text("%u", entry.id);
+                    ImGui::PushID(entry.id);
 
-					// Name
+                    ImGui::TableNextRow();
+
+                    // ID
+                    ImGui::TableNextColumn();
+                    ImGui::AlignTextToFramePadding();
+                    ImGui::Text("%u", entry.id);
+
+                    // Name
                     ImGui::TableNextColumn();
                     ImGui::TextUnformatted(entry.name.c_str());
 
-					// Modified
-					ImGui::TableNextColumn();
-					ImGui::TextUnformatted(entry.modified.c_str());
+                    // Modified
+                    ImGui::TableNextColumn();
+                    ImGui::TextUnformatted(entry.modified.c_str());
 
-					ImGui::TableNextColumn();
+                    ImGui::TableNextColumn();
 
-					if (ImGui::Button(multiemitter_mode ? "Select object" : "Import object"))
-						confirm_import(entry.id);
+                    if (ImGui::Button(pending_delete_id == entry.id ? "Confirm?##delete-sandbox-level" : "Delete##delete-sandbox-level", UI(70., 0.))) {
+                        if (pending_delete_id != entry.id) {
+                            pending_delete_id = entry.id;
+                        } else {
+                            pending_delete_id = -1;
 
-					ImGui::PopID();
-				}
+                            if (G->delete_partial(entry.id)) {
+                                pending_reload = true;
+                            }
+                        }
+                    }
 
-				ImGui::EndTable();
+                    ImGui::SameLine();
 
-				if (!any_found)
-					ImGui::TextDisabled("No objects found.");
-			}
+                    if (ImGui::Button(multiemitter_mode ? "Select object" : "Import object"))
+                        confirm_import(entry.id);
 
-			ImGui::EndChild();
+                    ImGui::PopID();
+                }
 
-			ImGui::EndPopup();
-		}
-	}
+                ImGui::EndTable();
+
+                if (!any_found)
+                    ImGui::TextDisabled("No objects found.");
+            }
+
+            ImGui::EndChild();
+
+            ImGui::EndPopup();
+        }
+    }
 }
