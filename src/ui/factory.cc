@@ -145,14 +145,12 @@ namespace UiFactory {
             }
             ImGui::EndCombo();
         }
-
-        ImGui_ButtonBar(apply_properties);
     }
 
     void column_two() {
         ImGuiTableFlags flags = ImGuiTableFlags_SizingStretchProp | ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_ScrollY;
 
-        if (ImGui::BeginTable("factory_objects", 3, flags, ImVec2(0, UI(400)))) {
+        if (ImGui::BeginTable("factory_objects", 3, flags, ImGui::GetContentRegionAvail())) {
 
             ImGui::TableSetupColumn("Enabled", ImGuiTableColumnFlags_WidthFixed, UI(17.f));
             ImGui::TableSetupColumn("Index", ImGuiTableColumnFlags_WidthFixed, UI(17.f));
@@ -209,7 +207,12 @@ namespace UiFactory {
         if (ImGui::BeginPopupModal("Factory", REF_TRUE, MODAL_FLAGS)) {
             ImGui_CloseOnTapout();
 
-            entity* e = G->selection.e;
+            const float footer_height =
+                ImGui::GetStyle().SeparatorSize +
+                ImGui::GetFrameHeightWithSpacing() +
+                ImGui::GetStyle().ItemSpacing.y;
+
+            ImGui::BeginChild("##factory", ImVec2(0, -footer_height), ImGuiChildFlags_AlwaysAutoResize | ImGuiChildFlags_AutoResizeX);
 
             if (ImGui::BeginTable("layout", 2, ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV)) {
                 ImGui::TableSetupColumn("Left", ImGuiTableColumnFlags_WidthStretch);
@@ -218,18 +221,30 @@ namespace UiFactory {
                 ImGui::TableNextRow();
                 ImGui::TableSetColumnIndex(0);
 
-                ImGui::BeginChild("left_panel", UI(0, 412), ImGuiChildFlags_AlwaysAutoResize | ImGuiChildFlags_AutoResizeX);
+                ImGui::BeginChild("left_panel", ImVec2(0, 0), ImGuiChildFlags_AlwaysAutoResize | ImGuiChildFlags_AutoResizeX);
                 column_one();
                 ImGui::EndChild();
 
                 ImGui::TableSetColumnIndex(1);
 
-                ImGui::BeginChild("right_panel", UI(0, 412), false);
+                ImGui::BeginChild("right_panel", ImVec2(0, 0), false);
                 column_two();
                 ImGui::EndChild();
 
                 ImGui::EndTable();
             }
+
+            ImGui::EndChild();
+
+            ImGui::Separator();
+
+            if (ImGui_SaveButton() || ImGui_SaveKeybind())
+                apply_properties();
+
+            ImGui::SameLine();
+
+            if (ImGui_CancelButton())
+                ImGui::CloseCurrentPopup();
 
             ImGui::EndPopup();
         }
