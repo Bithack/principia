@@ -65,20 +65,6 @@ JNI_FUNC(void, addActionAsTriple)(JNIEnv *env, jclass jcls, jint action_id, jlon
     P.add_action(action_id, (void*)vec);
 }
 
-JNI_FUNC(void, openState)(JNIEnv *env, jclass jcls, jint level_type, jint local_id, jint save_id, jboolean from_menu) {
-    uint32_t *info = (uint32_t*)malloc(sizeof(uint32_t)*3);
-    info[0] = level_type;
-    info[1] = local_id;
-    info[2] = save_id;
-
-    if (from_menu) {
-        G->state.test_playing = false;
-        G->screen_back = P.s_menu_play;
-    }
-
-    P.add_action(ACTION_OPEN_STATE, info);
-}
-
 JNI_FUNC(void, setMultiemitterObject)(JNIEnv *env, jclass jcls, jlong level_id) {
     P.add_action(ACTION_MULTIEMITTER_SET, (uint32_t)level_id);
 }

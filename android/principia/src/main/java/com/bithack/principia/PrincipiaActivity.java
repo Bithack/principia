@@ -78,7 +78,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
     public static final int DIALOG_LEVEL_PROPERTIES = 123;
     public static final int DIALOG_PROMPT_SETTINGS  = 129;
     public static final int DIALOG_LUASCRIPT        = 141;
-    public static final int DIALOG_OPEN_STATE       = 156;
     public static final int DIALOG_PUBLISH          = 300;
     public static final int DIALOG_LOGIN            = 301;
     public static final int DIALOG_REGISTER         = 303;
@@ -142,7 +141,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
 
         SDLActivity.mSingleton.runOnUiThread(() -> {
             try {SDLActivity.mSingleton.removeDialog(DIALOG_OPEN);} catch(Exception ignored){}
-            try {SDLActivity.mSingleton.removeDialog(DIALOG_OPEN_STATE);} catch(Exception ignored){}
             try {SDLActivity.mSingleton.removeDialog(DIALOG_MULTIEMITTER);} catch(Exception ignored){}
             try {SDLActivity.mSingleton.removeDialog(DIALOG_OPEN_OBJECT);} catch(Exception ignored){}
             SDLActivity.mSingleton.showDialog(num);
@@ -170,14 +168,13 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
 
         switch (num) {
 
-        case DIALOG_OPEN:               d = (new OpenDialog(false)).get_dialog(); break;
+        case DIALOG_OPEN:               d = (new OpenDialog()).get_dialog(); break;
         case DIALOG_LEVEL_PROPERTIES:   d = LevelDialog.get_dialog(); break;
         case DIALOG_ROBOT:              d = RobotDialog.get_dialog(); break;
         case DIALOG_MULTIEMITTER:       d = (new ImportDialog(true)).get_dialog(); break;
         case DIALOG_OPEN_OBJECT:        d = (new ImportDialog(false)).get_dialog(); break;
         case DIALOG_PROMPT_SETTINGS:    d = PromptSettingsDialog.get_dialog(); break;
         case DIALOG_LUASCRIPT:          d = ScriptDialog.get_dialog(); break;
-        case DIALOG_OPEN_STATE:         d = (new OpenDialog(true)).get_dialog(); break;
 
         case DIALOG_PUBLISH:            d = PublishDialog.get_dialog(); break;
         case DIALOG_LOGIN:              d = LoginDialog.get_dialog(); break;
@@ -293,7 +290,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
             case DIALOG_REGISTER:
             case DIALOG_PROMPT_SETTINGS:
             case DIALOG_OPEN:
-            case DIALOG_OPEN_STATE:
             case DIALOG_OPEN_OBJECT:
             case DIALOG_MULTIEMITTER:
                 break;

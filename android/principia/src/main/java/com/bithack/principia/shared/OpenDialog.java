@@ -21,23 +21,18 @@ public class OpenDialog
 
     public static ListView lv;
 
-    public OpenDialog(final boolean is_state)
+    public OpenDialog()
     {
         PrincipiaActivity.open_adapter.clear();
 
         AlertDialog.Builder bld = new AlertDialog.Builder(PrincipiaActivity.mSingleton);
 
-        String level_list = PrincipiaBackend.getLevels(is_state ? PrincipiaActivity.LEVEL_LOCAL_STATE : PrincipiaActivity.LEVEL_LOCAL);
+        String level_list = PrincipiaBackend.getLevels(PrincipiaActivity.LEVEL_LOCAL);
         Log.v("Principia", "Level list: " + level_list);
         String[] levels = level_list.split("\n");
 
         level_names = new String[levels.length];
-
-        if (is_state) {
-            bld.setTitle("Open save");
-        } else {
-            bld.setTitle("Open level");
-        }
+        bld.setTitle("Open level");
 
         if (level_list.length() > 0) {
             for (int x=0; x<levels.length; x++) {
@@ -89,14 +84,9 @@ public class OpenDialog
                     public void onItemClick(AdapterView<?> parent, View view,
                             int position, long id) {
                         Level level = (Level)parent.getAdapter().getItem(position);
-                        if (is_state) {
-                            PrincipiaBackend.openState(level.get_level_type(), level.get_id(), level.get_save_id(), PrincipiaActivity.is_cool); /* XXX */
-                        } else {
-                            PrincipiaBackend.addActionAsInt(PrincipiaActivity.ACTION_OPEN, level.get_id());
-                        }
+                        PrincipiaBackend.addActionAsInt(PrincipiaActivity.ACTION_OPEN, level.get_id());
                         _dialog.dismiss();
                     }
-
                 });
                 lv.setAdapter(PrincipiaActivity.open_adapter);
                 PrincipiaActivity.mSingleton.registerForContextMenu(lv);

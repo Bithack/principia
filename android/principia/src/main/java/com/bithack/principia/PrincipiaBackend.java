@@ -94,7 +94,5 @@ public class PrincipiaBackend
 
     public static native void fixed();
 
-    public static native void openState(int level_type, int level_id, int save_id, boolean from_menu);
-
     public static native void openDialog(int dialog_id);
 }
