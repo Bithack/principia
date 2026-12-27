@@ -8,12 +8,12 @@ if(NINTENDO_SWITCH)
 		"SKIP"
 	)
 else()
-	set(DEP_SDL_VER "3.4.20")
+	set(DEP_SDL_VER "3.4.22")
 	download_dep_tarball(
 		"SDL"
 		"${DEP_SDL_VER}"
 		"https://github.com/libsdl-org/SDL/releases/download/release-${DEP_SDL_VER}/SDL3-${DEP_SDL_VER}.tar.gz"
-		"f3bb06f55bed9557227a700af2ea62e49497ebdf58037732a731a5fb3ef8581f"
+		"60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427"
 	)
 endif()
 
