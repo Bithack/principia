@@ -75,7 +75,7 @@ namespace UiOpenState {
         ImGui::SetNextWindowSize(
             ImVec2(
                 std::min(viewport->WorkSize.x * 0.98f, UI(600.)),
-                std::max(viewport->WorkSize.y * 0.98f, UI(1.))),
+                std::min(viewport->WorkSize.y * 0.98f, UI(600.))),
             ImGuiCond_Always);
         if (ImGui::BeginPopupModal("Open state", REF_TRUE, MODAL_FLAGS)) {
             ImGui_CloseOnEsc();

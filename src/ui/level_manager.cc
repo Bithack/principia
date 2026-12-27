@@ -68,7 +68,12 @@ namespace UiLevelManager {
         handle_do_open(&do_open, "Level Manager");
 
         ImGui_CenterNextWindow();
-        ImGui::SetNextWindowSize(UI(700., 0.));
+        ImGuiViewport *viewport = ImGui::GetMainViewport();
+        ImGui::SetNextWindowSize(
+            ImVec2(
+                std::min(viewport->WorkSize.x * 0.98f, UI(800.)),
+                std::min(viewport->WorkSize.y * 0.98f, UI(600.))),
+            ImGuiCond_Always);
         if (ImGui::BeginPopupModal("Level Manager", REF_TRUE, MODAL_FLAGS)) {
             ImGui_CloseOnTapout();
 
@@ -96,13 +101,20 @@ namespace UiLevelManager {
             ImGui::Separator();
 
             //Actual level list
-            ImGui::BeginChild("save_list_child", UI(0., 400.), ImGuiChildFlags_NavFlattened, FRAME_FLAGS);
-            if (ImGui::BeginTable("save_list", 5, ImGuiTableFlags_NoSavedSettings | ImGuiTableFlags_Borders)) {
+            ImGui::BeginChild("save_list_child", UI(0., 0.), ImGuiChildFlags_NavFlattened, FRAME_FLAGS);
+#ifdef SDL_PLATFORM_ANDROID
+    #define LVLMAN_TABLE_COLUMNS 4
+#else
+    #define LVLMAN_TABLE_COLUMNS 5
+#endif
+            if (ImGui::BeginTable("save_list", LVLMAN_TABLE_COLUMNS, ImGuiTableFlags_NoSavedSettings | ImGuiTableFlags_Borders)) {
                 //Setup table columns
                 ImGui::TableSetupColumn("ID", ImGuiTableColumnFlags_WidthFixed);
                 ImGui::TableSetupColumn("Name", ImGuiTableColumnFlags_WidthStretch);
                 ImGui::TableSetupColumn("Last modified", ImGuiTableColumnFlags_WidthFixed);
+#ifndef SDL_PLATFORM_ANDROID
                 ImGui::TableSetupColumn("Version", ImGuiTableColumnFlags_WidthFixed);
+#endif
                 ImGui::TableSetupColumn("Actions", ImGuiTableColumnFlags_WidthFixed);
                 ImGui::TableHeadersRow();
 
@@ -168,11 +180,13 @@ namespace UiLevelManager {
                     if (ImGui::TableNextColumn())
                         ImGui::Text("%s", level->modified_date);
 
+#ifndef SDL_PLATFORM_ANDROID
                     //Version
                     if (ImGui::TableNextColumn()) {
                         const char *version_str = level_version_string(level->version);
                         ImGui::Text("%s", version_str);
                     }
+#endif
 
                     //Actions
                     if (ImGui::TableNextColumn()) {
