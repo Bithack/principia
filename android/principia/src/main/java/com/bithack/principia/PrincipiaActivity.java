@@ -6,7 +6,6 @@ import com.bithack.principia.shared.Level;
 import com.bithack.principia.shared.LevelDialog;
 import com.bithack.principia.shared.LoginDialog;
 import com.bithack.principia.shared.OpenDialog;
-import com.bithack.principia.shared.PromptSettingsDialog;
 import com.bithack.principia.shared.PublishDialog;
 import com.bithack.principia.shared.RegisterDialog;
 import com.bithack.principia.shared.ScriptDialog;
@@ -59,9 +58,7 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
     public static final int ACTION_AUTOSAVE = 49;
 
     public static final int DIALOG_OPEN             = 103;
-    public static final int DIALOG_NEW_LEVEL        = 104;
     public static final int DIALOG_LEVEL_PROPERTIES = 123;
-    public static final int DIALOG_PROMPT_SETTINGS  = 129;
     public static final int DIALOG_LUASCRIPT        = 141;
     public static final int DIALOG_PUBLISH          = 300;
     public static final int DIALOG_LOGIN            = 301;
@@ -145,7 +142,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
 
         case DIALOG_OPEN:               d = (new OpenDialog()).get_dialog(); break;
         case DIALOG_LEVEL_PROPERTIES:   d = LevelDialog.get_dialog(); break;
-        case DIALOG_PROMPT_SETTINGS:    d = PromptSettingsDialog.get_dialog(); break;
         case DIALOG_LUASCRIPT:          d = ScriptDialog.get_dialog(); break;
 
         case DIALOG_PUBLISH:            d = PublishDialog.get_dialog(); break;
@@ -222,11 +218,9 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
     }
 
     @Override
-    public void onPrepareDialog(int d, Dialog dialog, Bundle bundle)
-    {
+    public void onPrepareDialog(int d, Dialog dialog, Bundle bundle) {
         switch (d) {
             case DIALOG_LEVEL_PROPERTIES:   LevelDialog.prepare(dialog); break;
-            case DIALOG_PROMPT_SETTINGS:    PromptSettingsDialog.prepare(dialog); break;
             case DIALOG_LUASCRIPT:          ScriptDialog.prepare(dialog); break;
             case DIALOG_PUBLISH:            PublishDialog.prepare(dialog); break;
             case DIALOG_LOGIN:              LoginDialog.prepare(dialog); break;
@@ -237,7 +231,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
             case DIALOG_PUBLISH:
             case DIALOG_LOGIN:
             case DIALOG_REGISTER:
-            case DIALOG_PROMPT_SETTINGS:
             case DIALOG_OPEN:
                 break;
 
@@ -252,8 +245,7 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
         //dialog.setOnCancelListener(this);
     }
 
-    public void onDismiss(DialogInterface dialog)
-    {
+    public void onDismiss(DialogInterface dialog) {
         Log.v("Principia", "dialog onDismiss called");
         open_dialogs.remove(dialog);
         num_dialogs --;

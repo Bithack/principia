@@ -61,11 +61,6 @@
     <string name="email">Email address</string>
     <string name="register_account">Register new account</string>
     <string name="register_account_description">Register a new account to access the community site.</string>
-    <string name="button_1">Button #1</string>
-    <string name="button_2">Button #2</string>
-    <string name="button_3">Button #3</string>
-    <string name="prompt_button_description">Leave the button text empty to disable the button.</string>
-    <string name="prompt_message">Enter the prompt message here.</string>
     <string name="alpha">Alpha</string>
     <string name="green">Green</string>
     <string name="blue">Blue</string>

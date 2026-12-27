@@ -62,10 +62,6 @@ public class PrincipiaBackend
     public static native boolean isPaused();
     public static native void setPaused(boolean b);
 
-    public static native void setPromptPropertyString(int property_index, String str);
-    public static native String getPromptPropertyString(int property_index);
-    public static native void refreshPrompt();
-
     public static native void setLevelType(int type);
     public static native int getLevelType();
 

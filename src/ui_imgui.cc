@@ -97,7 +97,7 @@ void ui::open_dialog(int num, void *data/*=0*/) {
         _NOANDR(DIALOG_LOGIN, UiLogin::open())
         _DIALOG(DIALOG_LEVEL_INFO, UiMessage::open((char *)data, MessageType::LevelInfo))
         _DIALOG(DIALOG_PROMPT, if (G) { G->reset_touch(false); } UiPrompt::open())
-        _NOANDR(DIALOG_PROMPT_SETTINGS, UiPromptSettings::open())
+        _DIALOG(DIALOG_PROMPT_SETTINGS, UiPromptSettings::open())
         _DIALOG(DIALOG_SANDBOX_TIPS, UiTips::open())
 
         case CLOSE_ABSOLUTELY_ALL_DIALOGS:

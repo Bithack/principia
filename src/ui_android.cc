@@ -163,47 +163,6 @@ JNI_FUNC(void, setPaused)(JNIEnv *env, jclass _cls, jboolean b) {
     _tms.is_paused = (b ? true : false);
 }
 
-/** ++Prompt **/
-JNI_FUNC(void, setPromptPropertyString)(JNIEnv *env, jclass _jcls, jint property_index, jstring value) {
-    if (G->current_prompt) {
-        const char *tmp = env->GetStringUTFChars(value, 0);
-        G->current_prompt->set_property(property_index, tmp);
-        env->ReleaseStringUTFChars(value, tmp);
-    }
-}
-
-JNI_FUNC(jstring, getPromptPropertyString)(JNIEnv *env, jclass _jcls, jint property_index) {
-    char *nm = 0;
-
-    if (G->current_prompt) {
-        tms_infof("Current prompt is set!");
-        nm = G->current_prompt->properties[property_index].v.s.buf;
-    } else {
-        tms_infof("Current prompt is not set!");
-    }
-
-    if (nm == 0)
-        return env->NewStringUTF("");
-
-    return env->NewStringUTF(nm);
-}
-
-JNI_FUNC(void, refreshPrompt)(JNIEnv *env, jclass _jcls) {
-    if (G->current_prompt) {
-        ui::message("Prompt properties saved!");
-        G->current_prompt = 0;
-    }
-}
-
-JNI_FUNC(void, fixed)(JNIEnv *env, jclass _jcls) {
-    if (G->selection.e) {
-        entity *e = G->selection.e;
-
-        P.add_action(ACTION_HIGHLIGHT_SELECTED, 0);
-        P.add_action(ACTION_RESELECT, 0);
-    }
-}
-
 /** ++++++++++++++++++++++++++ **/
 
 static char *_tmp_args[2];
