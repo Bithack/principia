@@ -107,9 +107,9 @@ void ui::open_dialog(int num, void *data/*=0*/) {
 
         default:
 #ifdef SDL_PLATFORM_ANDROID
-            jmethodID mid = env->GetStaticMethodID(cls, "open_dialog", "(IZ)V");
+            jmethodID mid = env->GetStaticMethodID(cls, "open_dialog", "(I)V");
             if (mid)
-                env->CallStaticVoidMethod(cls, mid, (jvalue*)(jint)num, (jboolean)(data ? true : false));
+                env->CallStaticVoidMethod(cls, mid, (jvalue*)(jint)num);
 #else
             tms_warnf("Unhandled dialog ID: %d", num);
 #endif
