@@ -193,8 +193,6 @@ namespace UiRobot {
 
         item_cb_append("Feet", &feet, NUM_FEET_TYPES, _feet_to_item);
         item_cb_append("Bolt Set", &bolt_set, NUM_BOLT_SETS, _bolt_to_item);
-
-        ImGui_ButtonBar(apply_properties);
     }
 
     void column_two() {
@@ -239,6 +237,11 @@ namespace UiRobot {
 
         ImGui_CenterNextWindow();
 
+        const float footer_height =
+            ImGui::GetStyle().SeparatorSize +
+            ImGui::GetFrameHeightWithSpacing() +
+            ImGui::GetStyle().ItemSpacing.y;
+
         ImGuiViewport *viewport = ImGui::GetMainViewport();
         ImGui::SetNextWindowSize(
             ImVec2(
@@ -249,7 +252,7 @@ namespace UiRobot {
         if (ImGui::BeginPopupModal("Robot settings", REF_TRUE, MODAL_FLAGS)) {
             ImGui_CloseOnTapout();
 
-            entity* e = G->selection.e;
+            ImGui::BeginChild("##content", ImVec2(0, -footer_height), ImGuiChildFlags_AlwaysAutoResize | ImGuiChildFlags_AutoResizeX);
 
             if (ImGui::BeginTable("layout", 2, ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV)) {
                 ImGui::TableSetupColumn("Left", ImGuiTableColumnFlags_WidthStretch);
@@ -258,18 +261,30 @@ namespace UiRobot {
                 ImGui::TableNextRow();
                 ImGui::TableSetColumnIndex(0);
 
-                ImGui::BeginChild("left_panel", UI(350, 470), false);
+                ImGui::BeginChild("left_panel", UI(320, 0), false);
                 column_one();
                 ImGui::EndChild();
 
                 ImGui::TableSetColumnIndex(1);
 
-                ImGui::BeginChild("right_panel", UI(175, 470), false);
+                ImGui::BeginChild("right_panel", UI(175, 0), false);
                 column_two();
                 ImGui::EndChild();
 
                 ImGui::EndTable();
             }
+
+            ImGui::EndChild();
+
+            ImGui::Separator();
+
+            if (ImGui_SaveButton() || ImGui_SaveKeybind())
+                apply_properties();
+
+            ImGui::SameLine();
+
+            if (ImGui_CancelButton())
+                ImGui::CloseCurrentPopup();
 
             ImGui::EndPopup();
         }
