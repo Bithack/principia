@@ -72,7 +72,7 @@ void ui::open_dialog(int num, void *data/*=0*/) {
         _DIALOG(DIALOG_CAMTARGETER, UiCamTargeter::open())
         _DIALOG(DIALOG_SET_FREQ_RANGE, UiFrequency::open(true))
         _DIALOG(DIALOG_SET_PKG_LEVEL, UiPkgLvlSelector::open())
-        _NOANDR(DIALOG_ROBOT, UiRobot::open())
+        _DIALOG(DIALOG_ROBOT, UiRobot::open())
         _DIALOG(DIALOG_TIMER, UiTimer::open())
         _DIALOG(DIALOG_SYNTHESIZER, UiSynthesizer::open())
         _DIALOG(DIALOG_SEQUENCER, UiSequencer::open())

@@ -2,14 +2,11 @@
 
 #if defined(SDL_PLATFORM_ANDROID)
 
-#include "command.hh"
 #include "game.hh"
-#include "item.hh"
 #include "main.hh"
 #include "menu-play.hh"
 #include "object_factory.hh"
 #include "pkgman.hh"
-#include "robot_base.hh"
 #include "settings.hh"
 #include "soundmanager.hh"
 #include "ui.hh"
@@ -99,15 +96,6 @@ JNI_FUNC(void, setPropertyInt)(JNIEnv *env, jclass _jcls, jint property_index, j
         e->properties[property_index].v.i = (uint32_t)value;
     else
         tms_errorf("Invalid set_property int");
-}
-
-JNI_FUNC(void, setPropertyInt8)(JNIEnv *env, jclass _jcls, jint property_index, jint value) {
-    entity *e = G->selection.e;
-
-    if (e && property_index < e->num_properties && e->properties[property_index].type == P_INT8)
-        e->properties[property_index].v.i8 = (uint8_t)value;
-    else
-        tms_errorf("Invalid set_property int8");
 }
 
 JNI_FUNC(void, setSetting)(JNIEnv *env, jclass _jcls, jstring setting_name, jboolean value) {
@@ -207,235 +195,9 @@ JNI_FUNC(void, refreshPrompt)(JNIEnv *env, jclass _jcls) {
     }
 }
 
-
-JNI_FUNC(jstring, getEquipmentsHeadEquipment)(JNIEnv *env, jclass _jcls) {
-    std::stringstream ss;
-
-    for (int x=0; x<NUM_HEAD_EQUIPMENT_TYPES; ++x) {
-        uint32_t item_id = _head_equipment_to_item[x];
-        const struct item_option &i = item_options[item_id];
-
-        if (x == 0)
-            ss << "None,";
-        else
-            ss << i.name << ",";
-    }
-
-    return env->NewStringUTF(ss.str().c_str());
-}
-
-JNI_FUNC(jstring, getEquipmentsHead)(JNIEnv *env, jclass _jcls) {
-    std::stringstream ss;
-
-    for (int x=0; x<NUM_HEAD_TYPES; ++x) {
-        const struct item_option &i = item_options[_head_to_item[x]];
-
-        if (x == 0)
-            ss << "None,";
-        else
-            ss << i.name << ",";
-    }
-
-    return env->NewStringUTF(ss.str().c_str());
-}
-
-JNI_FUNC(jstring, getEquipmentsBackEquipment)(JNIEnv *env, jclass _jcls) {
-    std::stringstream ss;
-
-    for (int x=0; x<NUM_BACK_EQUIPMENT_TYPES; ++x) {
-        const struct item_option &i = item_options[_back_to_item[x]];
-
-        if (x == 0)
-            ss << "None,";
-        else
-            ss << i.name << ",";
-    }
-
-    return env->NewStringUTF(ss.str().c_str());
-}
-
-JNI_FUNC(jstring, getEquipmentsFrontEquipment)(JNIEnv *env, jclass _jcls) {
-    std::stringstream ss;
-
-    for (int x=0; x<NUM_FRONT_EQUIPMENT_TYPES; ++x) {
-        const struct item_option &i = item_options[_front_to_item[x]];
-
-        if (x == 0)
-            ss << "None,";
-        else
-            ss << i.name << ",";
-    }
-
-    return env->NewStringUTF(ss.str().c_str());
-}
-
-JNI_FUNC(jstring, getEquipmentsFeet)(JNIEnv *env, jclass _jcls) {
-    std::stringstream ss;
-
-    for (int x=0; x<NUM_FEET_TYPES; ++x) {
-        const struct item_option &i = item_options[_feet_to_item[x]];
-
-        if (x == 0)
-            ss << "None,";
-        else
-            ss << i.name << ",";
-    }
-
-    return env->NewStringUTF(ss.str().c_str());
-}
-
-JNI_FUNC(jstring, getEquipmentsBoltSet)(JNIEnv *env, jclass _jcls) {
-    std::stringstream ss;
-
-    for (int x=0; x<NUM_BOLT_SETS; ++x) {
-        const struct item_option &i = item_options[_bolt_to_item[x]];
-
-        ss << i.name << ",";
-    }
-
-    return env->NewStringUTF(ss.str().c_str());
-}
-
-JNI_FUNC(jstring, getEquipmentsWeapons)(JNIEnv *env, jclass _jcls) {
-    std::stringstream ss;
-
-    for (int x=1; x<NUM_WEAPONS; ++x) {
-        uint32_t item_id = _weapon_to_item[x];
-        const struct item_option &i = item_options[_weapon_to_item[x]];
-
-        ss << item_id << "=" << i.name << ",";
-    }
-
-    return env->NewStringUTF(ss.str().c_str());
-}
-
-JNI_FUNC(jstring, getEquipmentsTools)(JNIEnv *env, jclass _jcls) {
-    std::stringstream ss;
-
-    for (int x=1; x<NUM_TOOLS; ++x) {
-        uint32_t item_id = _tool_to_item[x];
-        if (item_id == 0)
-            continue;
-
-        const struct item_option &i = item_options[_tool_to_item[x]];
-
-        ss << item_id << "=" << i.name << ",";
-    }
-
-    return env->NewStringUTF(ss.str().c_str());
-}
-
-JNI_FUNC(jstring, getCompatibleCircuits)(JNIEnv *env, jclass _jcls) {
-    std::stringstream ss;
-
-    if (!G->selection.e || !G->selection.e->is_robot())
-        return env->NewStringUTF("");
-
-    robot_base *r = static_cast<robot_base*>(G->selection.e);
-
-    for (int x=0; x<NUM_CIRCUITS; ++x) {
-        uint32_t item_id = _circuit_flag_to_item(1ULL << x);
-        if (item_id == 0)
-            continue;
-
-        if ((1ULL << x) & r->circuits_compat) {
-            const struct item_option &i = item_options[item_id];
-            ss << item_id << "=" << i.name << ",";
-        }
-    }
-
-    return env->NewStringUTF(ss.str().c_str());
-}
-
 JNI_FUNC(void, fixed)(JNIEnv *env, jclass _jcls) {
     if (G->selection.e) {
         entity *e = G->selection.e;
-
-        if (e->is_robot()) {
-            W->add_action(e->id, ACTION_CALL_ON_LOAD);
-        }
-
-        P.add_action(ACTION_HIGHLIGHT_SELECTED, 0);
-        P.add_action(ACTION_RESELECT, 0);
-    }
-}
-
-JNI_FUNC(jstring, getRobotData)(JNIEnv *env, jclass _jcls) {
-    std::stringstream ss;
-
-    if (!G->selection.e || !G->selection.e->is_robot()) {
-        return env->NewStringUTF("");
-    }
-
-    robot_base *r = static_cast<robot_base*>(G->selection.e);
-
-    ss << r->is_player() << ","
-       << r->has_feature(CREATURE_FEATURE_HEAD) << ","
-       << r->has_feature(CREATURE_FEATURE_BACK_EQUIPMENT) << ","
-       << r->has_feature(CREATURE_FEATURE_FRONT_EQUIPMENT) << ","
-       << r->has_feature(CREATURE_FEATURE_WEAPONS) << ","
-       << r->has_feature(CREATURE_FEATURE_TOOLS) << ","
-       << (int)r->properties[ROBOT_PROPERTY_HEAD_EQUIPMENT].v.i8 << ","
-       << (int)r->properties[ROBOT_PROPERTY_HEAD].v.i8 << ","
-       << (int)r->properties[ROBOT_PROPERTY_BACK].v.i8 << ","
-       << (int)r->properties[ROBOT_PROPERTY_FRONT].v.i8 << ","
-       << (int)r->properties[ROBOT_PROPERTY_FEET].v.i8 << ","
-       << (int)r->properties[ROBOT_PROPERTY_BOLT_SET].v.i8 << ","
-       << (int)r->properties[ROBOT_PROPERTY_STATE].v.i8 << ","
-       << (int)r->properties[ROBOT_PROPERTY_ROAMING].v.i8 << ","
-       << (int)r->properties[ROBOT_PROPERTY_DIR].v.i8 << ","
-       << (int)r->properties[ROBOT_PROPERTY_FACTION].v.i8 << ","
-       << r->circuits_compat << ","
-        ;
-
-    return env->NewStringUTF(ss.str().c_str());
-}
-
-JNI_FUNC(jstring, getRobotEquipment)(JNIEnv *env, jclass _jcls) {
-    if (!G->selection.e || !G->selection.e->is_robot())
-        return env->NewStringUTF("");
-
-    robot_base *r = static_cast<robot_base*>(G->selection.e);
-
-    return env->NewStringUTF(r->properties[ROBOT_PROPERTY_EQUIPMENT].v.s.buf);
-}
-
-/** ++Robot **/
-JNI_FUNC(jint, getRobotState)(JNIEnv *env, jclass _jcls) {
-    if (G->selection.e && G->selection.e->flag_active(ENTITY_IS_ROBOT))
-        return (jint)G->selection.e->properties[1].v.i8;
-
-    return 0;
-}
-
-JNI_FUNC(jboolean, getRobotRoam)(JNIEnv *env, jclass _jcls) {
-    if (G->selection.e && G->selection.e->flag_active(ENTITY_IS_ROBOT))
-        return (jboolean)G->selection.e->properties[2].v.i8;
-
-    return JNI_FALSE;
-}
-
-JNI_FUNC(jint, getRobotDir)(JNIEnv *env, jclass _jcls) {
-    if (G->selection.e && G->selection.e->flag_active(ENTITY_IS_ROBOT))
-        return (jint)G->selection.e->properties[4].v.i8;
-
-    return 0;
-}
-
-JNI_FUNC(void, setRobotStuff)(JNIEnv *env, jclass _jcls, jint state, jint faction, jboolean roam, jint dir) {
-
-    if (G->selection.e && G->selection.e->flag_active(ENTITY_IS_ROBOT)) {
-        G->selection.e->properties[1].v.i8 = state;
-        G->selection.e->properties[2].v.i8 = roam?1:0;
-        G->selection.e->properties[4].v.i8 = dir;
-        G->selection.e->properties[ROBOT_PROPERTY_FACTION].v.i8 = faction;
-        switch (dir) {
-            case 0: ((robot_base*)G->selection.e)->set_i_dir(0.f); break;
-            case 1: ((robot_base*)G->selection.e)->set_i_dir(DIR_LEFT); break;
-            case 2: ((robot_base*)G->selection.e)->set_i_dir(DIR_RIGHT); break;
-        }
-
-        ui::message("Robot properties saved!");
 
         P.add_action(ACTION_HIGHLIGHT_SELECTED, 0);
         P.add_action(ACTION_RESELECT, 0);
@@ -754,10 +516,6 @@ JNI_FUNC(jboolean, getLevelFlag)(JNIEnv *env, jclass _jcls, jlong _flag) {
     uint64_t f = (1ULL << flag);
 
     return (jboolean)(l->flag_active(f));
-}
-
-JNI_FUNC(void, openDialog)(JNIEnv *env, jclass _jcls, jint dialog_id) {
-    ui::open_dialog((int)dialog_id);
 }
 
 }

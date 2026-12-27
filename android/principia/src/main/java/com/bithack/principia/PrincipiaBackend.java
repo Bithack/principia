@@ -12,7 +12,6 @@ public class PrincipiaBackend
 
     public static native String getPropertyString(int property_index);
     public static native void setPropertyInt(int property_index, long value);
-    public static native void setPropertyInt8(int property_index, int value);
     public static native void setPropertyString(int property_index, String value);
     public static native String getAvailableBgs();
 
@@ -58,11 +57,6 @@ public class PrincipiaBackend
 
     public static native String getLevels(int level_type);
 
-    public static native int getRobotState();
-    public static native boolean getRobotRoam();
-    public static native int getRobotDir();
-    public static native void setRobotStuff(int state, int faction, boolean roam, int dir);
-
     public static native void setLevelName(String name);
     public static native void setLevelDescription(String descr);
     public static native boolean isPaused();
@@ -77,19 +71,5 @@ public class PrincipiaBackend
 
     public static native int getMaxLevelVersion();
 
-    public static native String getRobotData();
-    public static native String getRobotEquipment();
-    public static native String getEquipmentsHeadEquipment();
-    public static native String getEquipmentsHead();
-    public static native String getEquipmentsBackEquipment();
-    public static native String getEquipmentsFrontEquipment();
-    public static native String getEquipmentsFeet();
-    public static native String getEquipmentsBoltSet();
-    public static native String getEquipmentsWeapons();
-    public static native String getEquipmentsTools();
-    public static native String getCompatibleCircuits();
-
     public static native void fixed();
-
-    public static native void openDialog(int dialog_id);
 }

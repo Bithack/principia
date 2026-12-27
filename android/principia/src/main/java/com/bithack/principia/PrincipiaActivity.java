@@ -9,7 +9,6 @@ import com.bithack.principia.shared.OpenDialog;
 import com.bithack.principia.shared.PromptSettingsDialog;
 import com.bithack.principia.shared.PublishDialog;
 import com.bithack.principia.shared.RegisterDialog;
-import com.bithack.principia.shared.RobotDialog;
 import com.bithack.principia.shared.ScriptDialog;
 
 import android.app.Dialog;
@@ -48,12 +47,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
     public static final int LEVEL_LOCAL   = 0;
     public static final int LEVEL_DB      = 1;
     public static final int LEVEL_MAIN    = 2;
-    public static final int LEVEL_SYS     = 3;
-    public static final int LEVEL_PARTIAL = 4;
-
-    public static final int LEVEL_LOCAL_STATE = 100;
-    public static final int LEVEL_DB_STATE    = 101;
-    public static final int LEVEL_MAIN_STATE  = 102;
 
     public static final int ACTION_OPEN = 1;
     public static final int ACTION_LOGIN =  7;
@@ -61,14 +54,12 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
     public static final int ACTION_UPGRADE_LEVEL = 16;
     public static final int ACTION_HIGHLIGHT_SELECTED = 28;
     public static final int ACTION_DELETE_LEVEL = 34;
-    public static final int ACTION_DELETE_PARTIAL = 35;
     public static final int ACTION_SET_LEVEL_TYPE = 36;
     public static final int ACTION_ENTITY_MODIFIED = 38;
     public static final int ACTION_AUTOSAVE = 49;
 
     public static final int DIALOG_OPEN             = 103;
     public static final int DIALOG_NEW_LEVEL        = 104;
-    public static final int DIALOG_ROBOT            = 116;
     public static final int DIALOG_LEVEL_PROPERTIES = 123;
     public static final int DIALOG_PROMPT_SETTINGS  = 129;
     public static final int DIALOG_LUASCRIPT        = 141;
@@ -154,7 +145,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
 
         case DIALOG_OPEN:               d = (new OpenDialog()).get_dialog(); break;
         case DIALOG_LEVEL_PROPERTIES:   d = LevelDialog.get_dialog(); break;
-        case DIALOG_ROBOT:              d = RobotDialog.get_dialog(); break;
         case DIALOG_PROMPT_SETTINGS:    d = PromptSettingsDialog.get_dialog(); break;
         case DIALOG_LUASCRIPT:          d = ScriptDialog.get_dialog(); break;
 
@@ -236,7 +226,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
     {
         switch (d) {
             case DIALOG_LEVEL_PROPERTIES:   LevelDialog.prepare(dialog); break;
-            case DIALOG_ROBOT:              RobotDialog.prepare(dialog); break;
             case DIALOG_PROMPT_SETTINGS:    PromptSettingsDialog.prepare(dialog); break;
             case DIALOG_LUASCRIPT:          ScriptDialog.prepare(dialog); break;
             case DIALOG_PUBLISH:            PublishDialog.prepare(dialog); break;
