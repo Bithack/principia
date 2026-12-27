@@ -4,7 +4,6 @@ import com.bithack.principia.shared.ConfirmDialog;
 import com.bithack.principia.shared.Level;
 import com.bithack.principia.shared.LoginDialog;
 import com.bithack.principia.shared.OpenDialog;
-import com.bithack.principia.shared.PublishDialog;
 import com.bithack.principia.shared.RegisterDialog;
 import com.bithack.principia.shared.ScriptDialog;
 
@@ -41,7 +40,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
 
     public static final int ACTION_OPEN = 1;
     public static final int ACTION_LOGIN =  7;
-    public static final int ACTION_PUBLISH = 11;
     public static final int ACTION_HIGHLIGHT_SELECTED = 28;
     public static final int ACTION_DELETE_LEVEL = 34;
     public static final int ACTION_ENTITY_MODIFIED = 38;
@@ -49,7 +47,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
 
     public static final int DIALOG_OPEN             = 103;
     public static final int DIALOG_LUASCRIPT        = 141;
-    public static final int DIALOG_PUBLISH          = 300;
     public static final int DIALOG_LOGIN            = 301;
     public static final int DIALOG_REGISTER         = 303;
 
@@ -134,7 +131,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
         switch (num) {
         case DIALOG_OPEN:               d = (new OpenDialog()).get_dialog(); break;
         case DIALOG_LUASCRIPT:          d = ScriptDialog.get_dialog(); break;
-        case DIALOG_PUBLISH:            d = PublishDialog.get_dialog(); break;
         case DIALOG_LOGIN:              d = LoginDialog.get_dialog(); break;
         case DIALOG_REGISTER:           d = RegisterDialog.get_dialog(); break;
 
@@ -211,13 +207,11 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
     public void onPrepareDialog(int d, Dialog dialog, Bundle bundle) {
         switch (d) {
             case DIALOG_LUASCRIPT:          ScriptDialog.prepare(dialog); break;
-            case DIALOG_PUBLISH:            PublishDialog.prepare(dialog); break;
             case DIALOG_LOGIN:              LoginDialog.prepare(dialog); break;
         }
 
         /* Dialogs that need a separate onShowListener */
         switch (d) {
-            case DIALOG_PUBLISH:
             case DIALOG_LOGIN:
             case DIALOG_REGISTER:
             case DIALOG_OPEN:

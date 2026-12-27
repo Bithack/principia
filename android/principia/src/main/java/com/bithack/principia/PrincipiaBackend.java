@@ -21,19 +21,12 @@ public class PrincipiaBackend
     public static native void login(String username, String password);
     public static native void register(String username, String email, String password);
 
-    public static native String getLevelName();
-    public static native String getLevelDescription();
-
-    public static native void setLevelLocked(boolean state);
-
     public static native void setarg(String arg);
 
     public static native void textEditDone(String text);
 
     public static native String getLevels(int level_type);
 
-    public static native void setLevelName(String name);
-    public static native void setLevelDescription(String descr);
     public static native boolean isPaused();
     public static native void setPaused(boolean b);
 

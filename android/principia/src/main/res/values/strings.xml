@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Principia</string>
-    <string name="title">Title</string>
-    <string name="description">Description</string>
-    <string name="locked">Locked</string>
-    <string name="locked_description">Disallow players from seeing or playing this level outside of packages.</string>
     <string name="password">Password</string>
     <string name="username">Username</string>
     <string name="confirm_password">Confirm password</string>
@@ -18,7 +14,6 @@
     <string name="confirm_cancel_script_dialog">Are you sure you want to cancel the LuaScript dialog? Any unsaved changes will be lost!</string>
     <string name="close">Close</string>
     <string name="loading">Loading…</string>
-    <string name="ok">OK</string>
     <string name="reload">Reload</string>
     <string name="sandbox_back_dna">Do not ask when quitting sandbox level</string>
     <string name="confirm_quit_level">Are you sure you want to quit this level?</string>

@@ -53,7 +53,12 @@ namespace UiPublish {
             ImGui::InputText("##name", &name);
 
             ImGui::Text("Description:");
-            ImGui::InputTextMultiline("##description", &description, UI(350, 170), ImGuiInputTextFlags_WordWrap);
+#ifdef SDL_PLATFORM_ANDROID
+            const float desc_height = 80.f;
+#else
+            const float desc_height = 170.f;
+#endif
+            ImGui_InputTextMultiline("##description", &description, UI(350, desc_height), ImGuiInputTextFlags_WordWrap);
 
             ImGui::Checkbox("Locked", &locked);
             ImGui::SetItemTooltip("Disallow other players from seeing this level on the community site.");

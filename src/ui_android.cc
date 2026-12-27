@@ -4,12 +4,10 @@
 
 #include "game.hh"
 #include "main.hh"
-#include "menu-play.hh"
 #include "object_factory.hh"
 #include "pkgman.hh"
 #include "settings.hh"
 #include "soundmanager.hh"
-#include "ui.hh"
 #include <sstream>
 #include <tms/cpp.hh>
 #include "network.hh"
@@ -209,33 +207,6 @@ JNI_FUNC(void, setarg)(JNIEnv *env, jclass _jcls, jstring arg) {
     env->ReleaseStringUTFChars(arg, tmp);
 }
 
-JNI_FUNC(void, setLevelName)(JNIEnv *env, jclass _jcls, jstring name) {
-    const char *tmp = env->GetStringUTFChars(name, 0);
-    int len = env->GetStringUTFLength(name);
-
-    if (len > LEVEL_NAME_MAX_LEN) {
-        len = LEVEL_NAME_MAX_LEN;
-    }
-
-    memcpy(W->level.name, tmp, len);
-    W->level.name_len = len;
-
-    env->ReleaseStringUTFChars(name, tmp);
-}
-
-JNI_FUNC(jstring, getLevelName)(JNIEnv *env, jclass _jcls) {
-    jstring str;
-    char tmp[257];
-
-    char *nm = W->level.name;
-    memcpy(tmp, nm, W->level.name_len);
-
-    tmp[W->level.name_len] = '\0';
-
-    str = env->NewStringUTF(tmp);
-    return str;
-}
-
 JNI_FUNC(jstring, getLevels)(JNIEnv *env, jclass _jcls, jint level_type) {
     std::stringstream b("", std::ios_base::app | std::ios_base::out);
 
@@ -258,46 +229,6 @@ JNI_FUNC(jstring, getLevels)(JNIEnv *env, jclass _jcls, jint level_type) {
     str = env->NewStringUTF(b.str().c_str());
     return str;
 }
-
-JNI_FUNC(jstring, getLevelDescription)(JNIEnv *env, jclass _jcls) {
-    char *descr = W->level.descr;
-    if (descr == 0 || W->level.descr_len == 0) {
-        return env->NewStringUTF("");
-    }
-
-    return env->NewStringUTF(descr);
-}
-
-JNI_FUNC(void, setLevelDescription)(JNIEnv *env, jclass _jcls, jstring descr) {
-    lvlinfo *l = &W->level;
-    const char *tmp = env->GetStringUTFChars(descr, 0);
-    int len = env->GetStringUTFLength(descr);
-
-    if (len > LEVEL_DESCR_MAX_LEN)
-        len = LEVEL_DESCR_MAX_LEN;
-
-    if (len == 0) {
-        l->descr = 0;
-    } else {
-        l->descr = (char*)realloc(l->descr, len+1);
-
-        memcpy(l->descr, tmp, len);
-        l->descr[len] = '\0';
-    }
-
-    l->descr_len = len;
-
-    env->ReleaseStringUTFChars(descr, tmp);
-
-    tms_debugf("New description: '%s'", l->descr);
-}
-
-JNI_FUNC(void, setLevelLocked)(JNIEnv *env, jclass _jcls, jboolean locked) {
-    lvlinfo *l = &W->level;
-
-    l->visibility = ((bool)locked ? LEVEL_LOCKED : LEVEL_VISIBLE);
-}
-
 
 }
 
