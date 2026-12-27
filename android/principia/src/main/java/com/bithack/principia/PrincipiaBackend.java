@@ -55,6 +55,8 @@ public class PrincipiaBackend
 
     public static native void setarg(String arg);
 
+    public static native void textEditDone(String text);
+
     public static native String getLevels(int level_type);
 
     public static native void setLevelName(String name);

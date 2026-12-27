@@ -6,7 +6,7 @@
 namespace UiPromptSettings {
     static bool do_open = false;
 
-    static char prompt_text[701];
+    static std::string prompt_text;
     static char response_text[3][51];
 
     void apply_properties() {
@@ -15,7 +15,7 @@ namespace UiPromptSettings {
             for (int i = 0; i < 3; ++i)
                 e->set_property(i, response_text[i]);
 
-            e->set_property(3, prompt_text);
+            e->set_property(3, prompt_text.c_str());
 
             P.add_action(ACTION_HIGHLIGHT_SELECTED, 0);
             P.add_action(ACTION_RESELECT, 0);
@@ -34,8 +34,7 @@ namespace UiPromptSettings {
                 response_text[i][sizeof(response_text[i]) - 1] = '\0';
             }
 
-            strncpy(prompt_text, e->properties[3].v.s.buf, sizeof(prompt_text) - 1);
-            prompt_text[sizeof(prompt_text) - 1] = '\0';
+            prompt_text = e->properties[3].v.s.buf;
         }
     }
 
@@ -48,8 +47,8 @@ namespace UiPromptSettings {
             ImGui_CloseOnTapout();
 
             ImGui::SetNextItemWidth(-FLT_MIN);
-            ImGui::InputTextMultiline("##message", prompt_text, sizeof(prompt_text), ImVec2(0, ImGui::GetTextLineHeight() * 8),
-                ImGuiInputTextFlags_WordWrap);
+            ImGui_InputTextMultiline("##message", &prompt_text, ImVec2(0, ImGui::GetTextLineHeight() * 8),
+                ImGuiInputTextFlags_WordWrap, 700);
 
             ImGui::Separator();
 

@@ -119,6 +119,10 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
         });
     }
 
+    public static void open_text_edit(final String text) {
+        TextEditDialog.run(text);
+    }
+
     private List<Dialog> open_dialogs = new ArrayList<Dialog>();
 
     public static void confirm(final String text, final String button1, final int action1, final long action1_data, final String button2, final int action2, final long action2_data, final String button3, final int action3, final long action3_data, final boolean dna_sandbox) {

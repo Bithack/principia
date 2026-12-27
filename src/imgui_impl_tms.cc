@@ -110,6 +110,16 @@ static void ImGui_ImplSDL3_UpdateIme()
     ImGuiPlatformImeData* data = &bd->ImeData;
     SDL_Window* window = SDL_GetKeyboardFocus();
 
+    // Ignore IME requests when we control text input with our own native text edit dialog
+    if (ImGui_NativeTextEdit_Active()) {
+        if (bd->ImeWindow != nullptr) {
+            SDL_StopTextInput(bd->ImeWindow);
+            bd->ImeWindow = nullptr;
+        }
+        bd->ImeDirty = false;
+        return;
+    }
+
     // Stop previous input
     if ((!(data->WantVisible || data->WantTextInput) || bd->ImeWindow != window) && bd->ImeWindow != nullptr)
     {

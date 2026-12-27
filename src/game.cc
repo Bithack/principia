@@ -2334,7 +2334,7 @@ int game::render() {
 #ifdef SDL_PLATFORM_ANDROID
     // Delay on Android when a native dialog covers the screen
     if (!P.focused && (!G->current_prompt || !G->current_prompt->get_base_prompt()))
-        SDL_Delay(500);
+        SDL_Delay(100);
 #endif
 
     int ierr;

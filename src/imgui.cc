@@ -3,6 +3,7 @@
 #include "settings.hh"
 #include <algorithm>
 #include <vector>
+#include <SDL3/SDL.h>
 
 #if defined(PRINCIPIA_BACKEND_IMGUI)
 
@@ -56,6 +57,128 @@ void handle_do_open(bool *do_open, const char* name) {
         *do_open = false;
         ImGui::OpenPopup(name);
     }
+}
+
+// ANDROID NATIVE TEXT EDIT //
+
+// This code handles opening a native Android text input dialog for multiline text input
+// for more user friendly UX
+
+#ifdef SDL_PLATFORM_ANDROID
+#define IMGUI_NATIVE_EDIT true
+extern void ui_android_open_text_edit(const char *text);
+#else
+#define IMGUI_NATIVE_EDIT false
+void ui_android_open_text_edit(const char *text) {}
+#endif
+
+#include <cstring>
+#include <mutex>
+
+struct MaxLengthData {
+    size_t max_length;
+};
+
+static int MaxLengthCallback(ImGuiInputTextCallbackData *data) {
+    auto *max = static_cast<MaxLengthData *>(data->UserData);
+
+    if (data->BufTextLen > (int)max->max_length)
+        data->DeleteChars((int)max->max_length, data->BufTextLen - (int)max->max_length);
+
+    return 0;
+}
+
+static bool nte_open = false;
+static std::string *nte_str = nullptr;
+
+static std::mutex nte_result_mutex;
+static std::string nte_result;
+static bool nte_result_ready = false;
+static bool nte_result_cancelled = false;
+
+/// Write a pending result back into the buffer, returns true if the buffer changed
+static bool nte_commit(std::string *str, size_t max_length) {
+    std::string result;
+    bool cancelled;
+
+    {
+        std::lock_guard<std::mutex> lock(nte_result_mutex);
+
+        if (!nte_result_ready)
+            return false;
+
+        result = std::move(nte_result);
+        cancelled = nte_result_cancelled;
+        nte_result_ready = false;
+    }
+
+    nte_open = false;
+
+    if (cancelled || str != nte_str) {
+        nte_str = nullptr;
+        return false;
+    }
+
+    if (result.size() > max_length)
+        result.resize(max_length);
+
+    *str = std::move(result);
+    nte_str = nullptr;
+
+    return true;
+}
+
+bool ImGui_NativeTextEdit_Active() {
+    return nte_open;
+}
+
+void ImGui_NativeTextEdit_Result(const char *text) {
+    std::lock_guard<std::mutex> lock(nte_result_mutex);
+
+    nte_result_cancelled = (text == nullptr);
+
+    if (text)
+        nte_result = text;
+
+    nte_result_ready = true;
+}
+
+bool ImGui_InputTextMultiline(const char *label, std::string *buf,
+        const ImVec2 &size, ImGuiInputTextFlags flags,
+        size_t max_length,
+        ImGuiInputTextCallback callback, void *user_data) {
+
+    bool changed = false;
+
+    if (IMGUI_NATIVE_EDIT)
+        changed = nte_commit(buf, max_length);
+
+    MaxLengthData max_data { max_length };
+    if (max_length != std::string::npos) {
+        flags |= ImGuiInputTextFlags_CallbackEdit;
+        callback = MaxLengthCallback;
+        user_data = &max_data;
+    }
+
+    changed |= ImGui::InputTextMultiline(label, buf, size, flags, callback, user_data);
+
+    if (IMGUI_NATIVE_EDIT && !(flags & ImGuiInputTextFlags_ReadOnly) && !nte_open && ImGui::IsItemActivated()) {
+        // Hand the editing over to the native Android text edit dialog
+
+        {
+            std::lock_guard<std::mutex> lock(nte_result_mutex);
+            nte_result_ready = false;
+            nte_result.clear();
+        }
+
+        nte_str = buf;
+        nte_open = true;
+
+        ImGui::ClearActiveID();
+        ui_android_open_text_edit(buf->c_str());
+    }
+
+    return changed;
 }
 
 // FILE LOADING //

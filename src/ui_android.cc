@@ -16,6 +16,18 @@
 #include <jni.h>
 #include <sstream>
 
+#include "imgui.hh"
+
+void ui_android_open_text_edit(const char *text) {
+    JNIEnv *env = (JNIEnv*) SDL_GetAndroidJNIEnv();
+    jobject activity = (jobject) SDL_GetAndroidActivity();
+    jclass cls = env->GetObjectClass(activity);
+    jmethodID mid = env->GetStaticMethodID(cls, "open_text_edit", "(Ljava/lang/String;)V");
+
+    jstring jtext = env->NewStringUTF(text ? text : "");
+    env->CallStaticVoidMethod(cls, mid, jtext);
+}
+
 /** ++Generic **/
 
 extern "C" {
@@ -153,6 +165,17 @@ JNI_FUNC(void, focusGL)(JNIEnv *env, jclass _jcls, jboolean focus) {
         sm::pause_all();
 
     tms_infof("received focus event: %d", (int)(bool)focus);
+}
+
+JNI_FUNC(void, textEditDone)(JNIEnv *env, jclass _jcls, jstring text) {
+    if (!text) {
+        ImGui_NativeTextEdit_Result(nullptr);
+        return;
+    }
+
+    const char *tmp = env->GetStringUTFChars(text, 0);
+    ImGui_NativeTextEdit_Result(tmp);
+    env->ReleaseStringUTFChars(text, tmp);
 }
 
 JNI_FUNC(jboolean, isPaused)(JNIEnv *env, jclass _cls) {

@@ -123,6 +123,20 @@ void ImGui_CenterNextWindow();
 //if &do_open, *do_open = false, and open popup with name
 void handle_do_open(bool *do_open, const char* name);
 
+/// Wrapper function for multiline input text widget which will open a native text
+/// edit dialog on Android for better UX.
+bool ImGui_InputTextMultiline(const char *label, std::string *buf,
+    const ImVec2 &size, ImGuiInputTextFlags flags = 0,
+    size_t max_length = std::string::npos,
+    ImGuiInputTextCallback callback = nullptr,
+    void *user_data = nullptr);
+
+/// Whether the Android native multiline text edit dialog is currently open.
+bool ImGui_NativeTextEdit_Active();
+
+// Called from JNI when the dialog closes with the resulting text
+void ImGui_NativeTextEdit_Result(const char *text);
+
 class ImguiDriver {
 public:
 	void init();

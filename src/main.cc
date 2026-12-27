@@ -1034,8 +1034,6 @@ void tproject_step() {
 }
 
 void tproject_soft_resume() {
-    ui::open_dialog(CLOSE_ABSOLUTELY_ALL_DIALOGS);
-
     tms_infof("SOFT RESUME ---------------------");
     for (int x=0; x<5; x++) {
         glActiveTexture(GL_TEXTURE0+x);
