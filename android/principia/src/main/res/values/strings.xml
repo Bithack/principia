@@ -15,6 +15,4 @@
     <string name="close">Close</string>
     <string name="loading">Loading…</string>
     <string name="reload">Reload</string>
-    <string name="sandbox_back_dna">Do not ask when quitting sandbox level</string>
-    <string name="confirm_quit_level">Are you sure you want to quit this level?</string>
 </resources>

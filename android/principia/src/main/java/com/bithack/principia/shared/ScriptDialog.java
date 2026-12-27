@@ -2,11 +2,11 @@ package com.bithack.principia.shared;
 
 import com.bithack.principia.PrincipiaActivity;
 import com.bithack.principia.R;
-import com.bithack.principia.shared.ConfirmDialog.OnOptionSelectedListener;
 import com.bithack.principia.shared.CustomLinearLayout.OnKeyboardStateChangedListener;
 
 import com.bithack.principia.PrincipiaBackend;
 
+import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.DialogInterface;
 import android.os.Bundle;
@@ -72,16 +72,16 @@ public class ScriptDialog {
             cancel.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    new ConfirmDialog()
-                    .set_listener(new OnOptionSelectedListener() {
-                        @Override
-                        public void onOptionSelected(int option) {
-                            if (option == ConfirmDialog.OPTION_YES) {
+                    new AlertDialog.Builder(v.getContext())
+                        .setMessage(R.string.confirm_cancel_script_dialog)
+                        .setPositiveButton("Yes", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
                                 _dialog.dismiss();
                             }
-                        }
-                    })
-                    .run(PrincipiaActivity.mSingleton.getString(R.string.confirm_cancel_script_dialog));
+                        })
+                        .setNegativeButton("No", null)
+                        .show();
                 }
             });
         }

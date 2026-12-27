@@ -1,6 +1,5 @@
 package com.bithack.principia;
 
-import com.bithack.principia.shared.ConfirmDialog;
 import com.bithack.principia.shared.LoginDialog;
 import com.bithack.principia.shared.RegisterDialog;
 import com.bithack.principia.shared.ScriptDialog;
@@ -31,10 +30,7 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
     public static final int LEVEL_DB      = 1;
     public static final int LEVEL_MAIN    = 2;
 
-    public static final int ACTION_OPEN = 1;
-    public static final int ACTION_LOGIN =  7;
     public static final int ACTION_HIGHLIGHT_SELECTED = 28;
-    public static final int ACTION_DELETE_LEVEL = 34;
     public static final int ACTION_ENTITY_MODIFIED = 38;
     public static final int ACTION_AUTOSAVE = 49;
 
@@ -99,19 +95,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
     }
 
     private List<Dialog> open_dialogs = new ArrayList<Dialog>();
-
-    public static void confirm(final String text, final String button1, final int action1, final long action1_data, final String button2, final int action2, final long action2_data, final String button3, final int action3, final long action3_data, final boolean dna_sandbox) {
-        SDLActivity.mSingleton.runOnUiThread(() -> new ConfirmDialog()
-            .set_listener(option -> {
-                if (option == ConfirmDialog.OPTION_YES)
-                    PrincipiaBackend.addActionAsInt(action1, action1_data);
-                else if (option == ConfirmDialog.OPTION_NO)
-                    PrincipiaBackend.addActionAsInt(action2, action2_data);
-                else if (option == ConfirmDialog.OPTION_3)
-                    PrincipiaBackend.addActionAsInt(action3, action3_data);
-            })
-            .run(text, button1, button2, button3, dna_sandbox));
-    }
 
     @Override
     protected Dialog onCreateDialog(int num) {
