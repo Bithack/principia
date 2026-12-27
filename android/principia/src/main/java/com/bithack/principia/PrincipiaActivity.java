@@ -1,9 +1,7 @@
 package com.bithack.principia;
 
 import com.bithack.principia.shared.ConfirmDialog;
-import com.bithack.principia.shared.Level;
 import com.bithack.principia.shared.LoginDialog;
-import com.bithack.principia.shared.OpenDialog;
 import com.bithack.principia.shared.RegisterDialog;
 import com.bithack.principia.shared.ScriptDialog;
 
@@ -17,11 +15,6 @@ import android.view.WindowManager;
 import android.widget.Toast;
 
 import java.util.ArrayList;
-
-import android.view.*;
-import android.view.ContextMenu.ContextMenuInfo;
-import android.widget.AdapterView.AdapterContextMenuInfo;
-import android.widget.ArrayAdapter;
 
 import org.libsdl.app.SDLActivity;
 
@@ -45,7 +38,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
     public static final int ACTION_ENTITY_MODIFIED = 38;
     public static final int ACTION_AUTOSAVE = 49;
 
-    public static final int DIALOG_OPEN             = 103;
     public static final int DIALOG_LUASCRIPT        = 141;
     public static final int DIALOG_LOGIN            = 301;
     public static final int DIALOG_REGISTER         = 303;
@@ -79,8 +71,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
         }
 
         this.handle_intent(this.getIntent());
-
-        open_adapter = new ArrayAdapter<Level>(SDLActivity.mSingleton, android.R.layout.select_dialog_item);
     }
 
     public static void message(final String s, final int longd) {
@@ -100,7 +90,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
 
     public static void open_dialog(final int num) {
         SDLActivity.mSingleton.runOnUiThread(() -> {
-            try {SDLActivity.mSingleton.removeDialog(DIALOG_OPEN);} catch(Exception ignored){}
             SDLActivity.mSingleton.showDialog(num);
         });
     }
@@ -129,7 +118,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
         Dialog d = null;
 
         switch (num) {
-        case DIALOG_OPEN:               d = (new OpenDialog()).get_dialog(); break;
         case DIALOG_LUASCRIPT:          d = ScriptDialog.get_dialog(); break;
         case DIALOG_LOGIN:              d = LoginDialog.get_dialog(); break;
         case DIALOG_REGISTER:           d = RegisterDialog.get_dialog(); break;
@@ -169,40 +157,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
         return d;
     }
 
-    public static ArrayAdapter<Level> open_adapter;
-
-    @Override
-    public void onCreateContextMenu(ContextMenu menu, View v,
-              ContextMenuInfo menuInfo) {
-        super.onCreateContextMenu(menu, v, menuInfo);
-        if (v == OpenDialog.lv) {
-            AdapterContextMenuInfo aInfo = (AdapterContextMenuInfo) menuInfo;
-
-            final Level level = open_adapter.getItem(aInfo.position);
-
-            menu.setHeaderTitle("Options for " + level.get_name());
-            menu.add(1, 1, 1, "Delete")
-                .setOnMenuItemClickListener(item -> {
-                    new ConfirmDialog()
-                    .set_listener(option -> {
-                        if (option == ConfirmDialog.OPTION_YES) {
-                            PrincipiaBackend.addActionAsTriple(ACTION_DELETE_LEVEL, level.get_level_type(), level.get_id(), level.get_save_id());
-                            open_adapter.remove(level);
-                        }
-                    })
-                    .run("Are you sure you want to delete this level?");
-
-                    return false;
-                });
-        }
-
-        /* For the details option:
-         * Level ID
-         * Level name
-         * Date modified
-         */
-    }
-
     @Override
     public void onPrepareDialog(int d, Dialog dialog, Bundle bundle) {
         switch (d) {
@@ -214,7 +168,6 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
         switch (d) {
             case DIALOG_LOGIN:
             case DIALOG_REGISTER:
-            case DIALOG_OPEN:
                 break;
 
             default: dialog.setOnShowListener(this); break;

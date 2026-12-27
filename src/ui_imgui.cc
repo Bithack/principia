@@ -53,7 +53,7 @@ void ui::open_dialog(int num, void *data/*=0*/) {
         _DIALOG(DIALOG_POLYGON_COLOR, UiObjColorPicker::open())
         _DIALOG(DIALOG_SAVE, UiSave::open(false))
         _DIALOG(DIALOG_SAVE_COPY, UiSave::open(true))
-        _NOANDR(DIALOG_OPEN, UiLevelManager::open())
+        _DIALOG(DIALOG_OPEN, UiLevelManager::open())
         _DIALOG(DIALOG_OPEN_STATE, UiOpenState::open(data && VOID_TO_UINT8(data) == 1))
         _DIALOG(DIALOG_OPEN_OBJECT, UiOpenObject::open(false))
         _DIALOG(DIALOG_MULTIEMITTER, UiOpenObject::open(true))
