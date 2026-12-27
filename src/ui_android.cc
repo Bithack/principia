@@ -5,6 +5,7 @@
 #include "game.hh"
 #include "main.hh"
 #include "object_factory.hh"
+#include "luascript.hh"
 #include "soundmanager.hh"
 #include <tms/cpp.hh>
 #include "network.hh"
@@ -38,47 +39,6 @@ JNI_FUNC(jstring, getCookies)(JNIEnv *env, jclass jcls) {
     P_get_cookie_data(&token);
 
     return env->NewStringUTF(token);
-}
-
-JNI_FUNC(void, addActionAsInt)(JNIEnv *env, jclass jcls, jint action_id, jlong action_data) {
-    uint64_t d = (uint64_t)((int64_t)action_data);
-    P.add_action(action_id, d);
-}
-
-JNI_FUNC(jstring, getPropertyString)(JNIEnv *env, jclass _jcls, jint property_index) {
-    char *nm = 0;
-    entity *e = G->selection.e;
-
-    if (e && property_index < e->num_properties && e->properties[property_index].type == P_STR) {
-        nm = e->properties[property_index].v.s.buf;
-    }
-
-    if (nm == 0) {
-        return env->NewStringUTF("");
-    }
-
-    return env->NewStringUTF(nm);
-}
-
-JNI_FUNC(void, setPropertyString)(JNIEnv *env, jclass _jcls, jint property_index, jstring value) {
-    entity *e = G->selection.e;
-
-    if (e && property_index < e->num_properties && e->properties[property_index].type == P_STR) {
-        const char *tmp = env->GetStringUTFChars(value, 0);
-        e->set_property(property_index, tmp);
-        env->ReleaseStringUTFChars(value, tmp);
-    } else {
-        tms_errorf("Invalid set_property string");
-    }
-}
-
-JNI_FUNC(void, setPropertyInt)(JNIEnv *env, jclass _jcls, jint property_index, jlong value) {
-    entity *e = G->selection.e;
-
-    if (e && property_index < e->num_properties && e->properties[property_index].type == P_INT)
-        e->properties[property_index].v.i = (uint32_t)value;
-    else
-        tms_errorf("Invalid set_property int");
 }
 
 JNI_FUNC(void, login)(JNIEnv *env, jclass _jcls, jstring username, jstring password) {
@@ -162,6 +122,26 @@ JNI_FUNC(void, setarg)(JNIEnv *env, jclass _jcls, jstring arg) {
     tproject_set_args(2, _tmp_args);
 
     env->ReleaseStringUTFChars(arg, tmp);
+}
+
+JNI_FUNC(jstring, getLuaScript)(JNIEnv *env, jclass _jcls) {
+    entity *e = G->selection.e;
+    char *nm = e->properties[0].v.s.buf;
+    return env->NewStringUTF(nm == 0 ? "" : nm);
+}
+
+JNI_FUNC(void, setLuaScript)(JNIEnv *env, jclass _jcls, jstring code) {
+    entity *e = G->selection.e;
+
+    const char *tmp = env->GetStringUTFChars(code, 0);
+    e->set_property(0, tmp);
+    env->ReleaseStringUTFChars(code, tmp);
+
+    e->properties[1].v.i |= LUASCRIPT_INCLUDE_STRING | LUASCRIPT_INCLUDE_TABLE | LUASCRIPT_LISTEN_ON_INPUT;
+
+    P.add_action(ACTION_HIGHLIGHT_SELECTED, 0);
+    P.add_action(ACTION_ENTITY_MODIFIED, 0);
+    P.add_action(ACTION_AUTOSAVE, 0);
 }
 
 }
