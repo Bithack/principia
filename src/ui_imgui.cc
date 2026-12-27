@@ -40,7 +40,7 @@ void ui::open_dialog(int num, void *data/*=0*/) {
 
     switch (num) {
         _DIALOG(DIALOG_SANDBOX_MENU, UiSandboxMenu::open())
-        _NOANDR(DIALOG_LEVEL_PROPERTIES, UiLevelProperties::open())
+        _DIALOG(DIALOG_LEVEL_PROPERTIES, UiLevelProperties::open())
         _DIALOG(DIALOG_EXPORT, UiExport::open())
         _DIALOG(DIALOG_PLAY_MENU, UiPlayMenu::open())
         _DIALOG(DIALOG_QUICKADD, UiQuickadd::open())
@@ -144,11 +144,11 @@ void ui::emit_signal(int num, void *data/*=0*/) {
             ui::next_action = ACTION_IGNORE;
             UiLogin::complete_login(num);
             break;
+#endif
 
         case SIGNAL_REFRESH_BORDERS:
             UiLevelProperties::reload_border_sizes();
             break;
-#endif
     }
 
     ui::next_action = ACTION_IGNORE;
@@ -176,29 +176,7 @@ void ui::confirm(const char *text,
         struct confirm_data _confirm_data/*=none*/
         ) {
 
-#ifdef SDL_PLATFORM_ANDROID
-    JNIEnv *env = (JNIEnv *) SDL_GetAndroidJNIEnv();
-    jobject activity = (jobject) SDL_GetAndroidActivity();
-    jclass cls = env->GetObjectClass(activity);
-
-    jmethodID mid = env->GetStaticMethodID(cls, "confirm", "(Ljava/lang/String;Ljava/lang/String;IJLjava/lang/String;IJLjava/lang/String;IJZ)V");
-
-    if (!mid)
-        return;
-
-    jstring _text = env->NewStringUTF(text);
-    jstring _button1 = env->NewStringUTF(button1);
-    jstring _button2 = env->NewStringUTF(button2);
-    jstring _button3 = env->NewStringUTF(button3 ? button3 : "");
-    env->CallStaticVoidMethod(cls, mid,
-            _text,
-            _button1, (jint)action1.action_id, (jlong)action1.action_data,
-            _button2, (jint)action2.action_id, (jlong)action2.action_data,
-            _button3, (jint)action3.action_id, (jlong)action3.action_data,
-            (jboolean)_confirm_data.confirm_type == CONFIRM_TYPE_BACK_SANDBOX);
-#else
     UiConfirm::open(text, button1, action1, button2, action2, button3, action3, _confirm_data);
-#endif
 }
 
 void ui::alert(const char *text, uint8_t alert_type/*=ALERT_INFORMATION*/) {
