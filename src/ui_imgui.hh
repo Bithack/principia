@@ -14,7 +14,7 @@ enum class MessageType {
 namespace UiSandboxMenu     { void open(); void layout(); }
 namespace UiPlayMenu        { void open(); void layout(); }
 namespace UiLevelManager    { void open(); void layout(); }
-namespace UiLogin           { void open(); void layout(); void complete_login(int signal); }
+namespace UiLogin           { void open(); void layout(); void complete_login(DialogSignal signal); }
 namespace UiMessage         { void open(const char* msg, MessageType typ = MessageType::Message); void layout(); }
 namespace UiSettings        { void open(); void layout(); }
 namespace UiLuaEditor       { void open(entity *e = G->selection.e); void layout(); }

@@ -8,6 +8,7 @@
 #include "types.hh"
 #include "const.hh"
 #include "object_factory.hh"
+#include "ui.hh"
 
 #include <set>
 #include <map>
@@ -503,7 +504,7 @@ class entity : public tms::entity
 
     b2Vec2 _pos;
     float _angle;
-    int dialog_id;
+    Dialog dialog_id;
 
     /// default state contains velocity and angular velocity of a single body
     float state[3];

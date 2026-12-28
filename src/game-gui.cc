@@ -463,7 +463,7 @@ void game::config_btn_pressed(entity *e) {
                 break;
         }
 
-        if (e->dialog_id != DIALOG_IGNORE) {
+        if (e->dialog_id != DIALOG_NONE) {
             if (e->dialog_id == DIALOG_POLYGON) {
                 /* if a corner is selected, open a color configuration dialog for that corner */
                 int corner = this->get_selected_shape_corner();
@@ -774,10 +774,6 @@ int game::menu_handle_event(tms::event *ev) {
                         }
 
                         this->state.modified = true;
-
-                        if (W->is_paused()) {
-                            ui::emit_signal(SIGNAL_ENTITY_CONSTRUCTED, UINT_TO_VOID(pending_ent[pid]->id));
-                        }
                     } else {
                         delete pending_ent[pid];
                     }

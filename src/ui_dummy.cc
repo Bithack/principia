@@ -5,8 +5,8 @@
 #ifdef NO_UI
 
 void ui::init() {}
-void ui::open_dialog(int num, void *data/*=0*/) {}
-void ui::emit_signal(int num, void *data/*=0*/) {}
+void ui::open_dialog(Dialog num, void *data/*=0*/) {}
+void ui::emit_signal(DialogSignal num, void *data/*=0*/) {}
 void ui::quit() {}
 void ui::set_next_action(int action_id) {}
 void ui::open_error_dialog(const char *error_msg) {}

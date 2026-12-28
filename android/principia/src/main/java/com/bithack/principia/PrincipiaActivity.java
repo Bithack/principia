@@ -20,12 +20,12 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
 
     public static int num_dialogs = 0;
 
-    public static final int DIALOG_LUASCRIPT        = 141;
-    public static final int DIALOG_LOGIN            = 301;
-    public static final int DIALOG_REGISTER         = 303;
+    public static final int DIALOG_LOGIN            = 1;
+    public static final int DIALOG_REGISTER         = 2;
+    public static final int DIALOG_LUASCRIPT        = 3;
 
-    public static final int CLOSE_REGISTER_DIALOG        = 202;
-    public static final int DISABLE_REGISTER_LOADER      = 203;
+    public static final int CLOSE_REGISTER_DIALOG        = 4;
+    public static final int DISABLE_REGISTER_LOADER      = 5;
 
     public WebViewManager webman;
 

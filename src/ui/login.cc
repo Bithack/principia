@@ -14,7 +14,7 @@ namespace UiLogin {
     static std::string password{""};
     static LoginStatus login_status = LoginStatus::No;
 
-    void complete_login(int signal) {
+    void complete_login(DialogSignal signal) {
         if (signal == SIGNAL_LOGIN_SUCCESS)
             login_status = LoginStatus::ResultSuccess;
         else if (signal == SIGNAL_LOGIN_FAILED)

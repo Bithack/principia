@@ -33,7 +33,7 @@ entity::entity()
     this->set_flag(ENTITY_CAN_MOVE, true);
     this->set_flag(ENTITY_CAN_BE_GRABBED, true);
 
-    this->dialog_id = -1;
+    this->dialog_id = DIALOG_NONE;
 
     this->in_dragfield = false;
     this->interacted_with = false;

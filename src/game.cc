@@ -1248,7 +1248,7 @@ void game::reset_touch(bool hard/*=true*/) {
 int game::pause() {
     tms_debugf("game::pause");
     sm::stop_all();
-    ui::open_dialog(CLOSE_ABSOLUTELY_ALL_DIALOGS);
+    ui::open_dialog(CLOSE_ALL_DIALOGS);
 
     if (!settings["touch_controls"]->v.b)
         SDL_SetWindowMouseGrab(_tms._window, false);
@@ -5511,11 +5511,9 @@ void game::apply_pending_connection(int n) {
 }
 
 int game::handle_input_playing(tms::event *ev, int action) {
-    if (ev->type == TMS_EV_POINTER_DOWN) {
-        ui::open_dialog(CLOSE_ALL_DIALOGS);
-
+    if (ev->type == TMS_EV_POINTER_DOWN)
         this->render_controls = false;
-    }
+
     if (this->state.waiting) {
         if (this->state.finished) {
             if ((ev->type == TMS_EV_KEY_PRESS && ev->data.key.keycode == TMS_KEY_ENTER)
@@ -7126,7 +7124,7 @@ int game::handle_input_paused(tms::event *ev, int action) {
                     disable_menu = true;
                     static int cur_dialog = 115;
                     tms_debugf("Opening dialog %d", cur_dialog);
-                    ui::open_dialog(cur_dialog ++);
+                    ui::open_dialog((Dialog)cur_dialog ++);
                 }
                 break;
 
@@ -7658,8 +7656,6 @@ int game::handle_input_paused(tms::event *ev, int action) {
         if (this->get_mode() == GAME_MODE_ROTATE || this->get_mode() == GAME_MODE_GRAB) {
             this->set_mode(GAME_MODE_DEFAULT);
         }
-        /* close all menus */
-        ui::open_dialog(CLOSE_ALL_DIALOGS);
 
         int pid = ev->data.motion.pointer_id;
         down[pid] = true;
@@ -9863,9 +9859,6 @@ entity *game::editor_construct_entity(uint32_t g_id, int pid, bool force_on_pid,
 
         this->recent[0] = (int)e->g_id;
     }
-
-    if (W->is_paused())
-        ui::emit_signal(SIGNAL_ENTITY_CONSTRUCTED, UINT_TO_VOID(e->id));
 
     this->state.modified = true;
 
