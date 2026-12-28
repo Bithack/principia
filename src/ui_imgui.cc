@@ -261,12 +261,8 @@ void ui::render() {
 }
 
 bool ui::is_blocking() {
-#ifdef SDL_PLATFORM_ANDROID
-    return false;
-#else
     ImGuiIO& io = ImGui::GetIO();
     return io.WantCaptureKeyboard || io.WantCaptureMouse;
-#endif
 }
 
 #endif
