@@ -1,9 +1,5 @@
 package com.bithack.principia;
 
-import com.bithack.principia.shared.LoginDialog;
-import com.bithack.principia.shared.RegisterDialog;
-import com.bithack.principia.shared.ScriptDialog;
-
 import android.app.Dialog;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -24,22 +20,10 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
 
     public static int num_dialogs = 0;
 
-    static Toast last_toast = null;
-
-    public static final int LEVEL_LOCAL   = 0;
-    public static final int LEVEL_DB      = 1;
-    public static final int LEVEL_MAIN    = 2;
-
-    public static final int ACTION_HIGHLIGHT_SELECTED = 28;
-    public static final int ACTION_ENTITY_MODIFIED = 38;
-    public static final int ACTION_AUTOSAVE = 49;
-
     public static final int DIALOG_LUASCRIPT        = 141;
     public static final int DIALOG_LOGIN            = 301;
     public static final int DIALOG_REGISTER         = 303;
 
-    public static final int CLOSE_ALL_DIALOGS            = 200;
-    public static final int CLOSE_ABSOLUTELY_ALL_DIALOGS = 201;
     public static final int CLOSE_REGISTER_DIALOG        = 202;
     public static final int DISABLE_REGISTER_LOADER      = 203;
 
@@ -70,14 +54,7 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
     }
 
     public static void message(final String s, final int longd) {
-        SDLActivity.mSingleton.runOnUiThread(() -> {
-            if (last_toast != null)
-                last_toast.setText(s);
-            else
-                last_toast = Toast.makeText(SDLActivity.mSingleton, s, longd==1?Toast.LENGTH_LONG:Toast.LENGTH_SHORT);
-
-            last_toast.show();
-        });
+        SDLActivity.showToast(s, longd, -1, 0, 0);
     }
 
     public static void open_url(final String url) {
@@ -94,79 +71,49 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
         TextEditDialog.run(text);
     }
 
-    private List<Dialog> open_dialogs = new ArrayList<Dialog>();
-
     @Override
     protected Dialog onCreateDialog(int num) {
         Dialog d = null;
 
-        switch (num) {
-        case DIALOG_LUASCRIPT:          d = ScriptDialog.get_dialog(); break;
-        case DIALOG_LOGIN:              d = LoginDialog.get_dialog(); break;
-        case DIALOG_REGISTER:           d = RegisterDialog.get_dialog(); break;
-
-        case CLOSE_ALL_DIALOGS:         break; /* do nothing */
-        case CLOSE_ABSOLUTELY_ALL_DIALOGS:
-            SDLActivity.mSingleton.runOnUiThread(() -> {
-                Log.v("Principia", "Closing all dialogs.");
-
-                for (Dialog open_dialog : open_dialogs) {
-                    Log.v("Principia", "Closing a dialog["+open_dialog.toString()+"]");
-                    //open_dialog.dismiss();
-                }
-                open_dialogs.clear();
-            });
-            break;
-
-        case CLOSE_REGISTER_DIALOG:
-            SDLActivity.mSingleton.runOnUiThread(() -> RegisterDialog.get_dialog().dismiss());
-            break;
-
-        case DISABLE_REGISTER_LOADER:
-            SDLActivity.mSingleton.runOnUiThread(() -> RegisterDialog.progressbar.setVisibility(View.GONE));
-            break;
-
-        default: Log.e("Principia", "Unhandled UI Dialog: "+num); break;
+        if (num == CLOSE_REGISTER_DIALOG) {
+            SDLActivity.mSingleton.runOnUiThread(
+                () -> RegisterDialog.get_dialog().dismiss());
+            return null;
         }
 
-        if (d != null) {
-            Log.v("Principia", "Adding dialog: "+ d);
-            //this.open_dialogs.add(d);
-            if (d.getWindow() != null) {
-                d.getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,WindowManager.LayoutParams.FLAG_FULLSCREEN);
-            }
+        if (num == DISABLE_REGISTER_LOADER) {
+            SDLActivity.mSingleton.runOnUiThread(
+                () -> RegisterDialog.progressbar.setVisibility(View.GONE));
+            return null;
         }
+
+        if (num == DIALOG_LUASCRIPT)
+            d = ScriptDialog.get_dialog();
+        else if (num == DIALOG_LOGIN)
+            d = LoginDialog.get_dialog();
+        else if (num == DIALOG_REGISTER)
+            d = RegisterDialog.get_dialog();
+
+        if (d != null && d.getWindow() != null)
+            d.getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
 
         return d;
     }
 
     @Override
     public void onPrepareDialog(int d, Dialog dialog, Bundle bundle) {
-        switch (d) {
-            case DIALOG_LUASCRIPT:          ScriptDialog.prepare(dialog); break;
-            case DIALOG_LOGIN:              LoginDialog.prepare(dialog); break;
-        }
+        if (d == DIALOG_LUASCRIPT)
+            ScriptDialog.prepare(dialog);
 
-        /* Dialogs that need a separate onShowListener */
-        switch (d) {
-            case DIALOG_LOGIN:
-            case DIALOG_REGISTER:
-                break;
+        if (d != DIALOG_LOGIN && d != DIALOG_REGISTER)
+            dialog.setOnShowListener(this);
 
-            default: dialog.setOnShowListener(this); break;
-        }
-
-        /* Dialogs that need to dismiss HARD */
-        switch (d) {
-            default: dialog.setOnDismissListener(this); break;
-        }
-
-        //dialog.setOnCancelListener(this);
+        // Dialogs that need to dismiss HARD
+        dialog.setOnDismissListener(this);
     }
 
     public void onDismiss(DialogInterface dialog) {
-        Log.v("Principia", "dialog onDismiss called");
-        open_dialogs.remove(dialog);
+        Log.v(TAG, "dialog onDismiss called");
         num_dialogs --;
         if (num_dialogs <= 0){
             num_dialogs = 0;
@@ -175,20 +122,17 @@ public class PrincipiaActivity extends SDLActivity implements View.OnSystemUiVis
     }
 
     public void onShow(DialogInterface dialog) {
-        Log.v("Principia", "dialog onShow called");
-        this.open_dialogs.add((Dialog) dialog);
-        num_dialogs  ++;
-        if (num_dialogs == 1) {
+        Log.v(TAG, "dialog onShow called");
+        num_dialogs++;
+        if (num_dialogs == 1)
             PrincipiaBackend.focusGL(false);
-        }
     }
 
     public static void on_show(DialogInterface dialog) {
-        Log.v("Principia", "dialog onShow called");
-        num_dialogs ++;
-        if (num_dialogs == 1) {
+        Log.v(TAG, "dialog onShow called");
+        num_dialogs++;
+        if (num_dialogs == 1)
             PrincipiaBackend.focusGL(false);
-        }
     }
 
     private void handle_intent(Intent i) {

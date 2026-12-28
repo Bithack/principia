@@ -4,8 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layout_margin="0dp"
-    android:orientation="vertical"
-    tools:context=".shared.ScriptDialog" >
+    android:orientation="vertical">
 
     <LinearLayout
         android:id="@+id/ll_end"
@@ -30,7 +29,7 @@
 
     </LinearLayout>
 
-    <com.bithack.principia.shared.CustomLinearLayout
+    <com.bithack.principia.CustomLinearLayout
         android:id="@+id/ll_code"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -51,7 +50,7 @@
 
             <requestFocus />
         </EditText>
-    </com.bithack.principia.shared.CustomLinearLayout>
+    </com.bithack.principia.CustomLinearLayout>
 
 </RelativeLayout>
             <!--  android:imeOptions="actionDone|flagNoFullscreen|flagNoExtractUi|flagNoEnterAction|flagForceAscii"-->

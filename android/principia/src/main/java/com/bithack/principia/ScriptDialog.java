@@ -1,9 +1,4 @@
-package com.bithack.principia.shared;
-
-import com.bithack.principia.PrincipiaActivity;
-import com.bithack.principia.R;
-
-import com.bithack.principia.PrincipiaBackend;
+package com.bithack.principia;
 
 import android.app.AlertDialog;
 import android.app.Dialog;
@@ -48,18 +43,18 @@ public class ScriptDialog {
                 ll_end.setVisibility(View.GONE);
         });
         ll_end = view.findViewById(R.id.ll_end);
+
         code = view.findViewById(R.id.script_code);
         code.setHorizontallyScrolling(true);
-        int ime_options = code.getImeOptions();
-        save = view.findViewById(R.id.script_save);
-        ime_options |= 0x80000000; // force ascii
-        code.setImeOptions(ime_options);
-        cancel = view.findViewById(R.id.script_cancel);
+        code.setImeOptions(code.getImeOptions() | 0x80000000); // force ascii
 
+        save = view.findViewById(R.id.script_save);
         save.setOnClickListener(v -> {
             save();
             _dialog.dismiss();
         });
+
+        cancel = view.findViewById(R.id.script_cancel);
         cancel.setOnClickListener(v -> new AlertDialog.Builder(v.getContext())
             .setMessage(R.string.confirm_cancel_script_dialog)
             .setPositiveButton("Yes", (dialog, which) -> _dialog.dismiss())

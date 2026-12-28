@@ -93,14 +93,6 @@ JNI_FUNC(void, textEditDone)(JNIEnv *env, jclass _jcls, jstring text) {
     env->ReleaseStringUTFChars(text, tmp);
 }
 
-JNI_FUNC(jboolean, isPaused)(JNIEnv *env, jclass _cls) {
-    return (jboolean)(_tms.is_paused == true);
-}
-
-JNI_FUNC(void, setPaused)(JNIEnv *env, jclass _cls, jboolean b) {
-    _tms.is_paused = (b ? true : false);
-}
-
 /** ++++++++++++++++++++++++++ **/
 
 static char *_tmp_args[2];

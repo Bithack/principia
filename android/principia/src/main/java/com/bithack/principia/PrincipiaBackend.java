@@ -1,7 +1,6 @@
 package com.bithack.principia;
 
-public class PrincipiaBackend
-{
+public class PrincipiaBackend {
     public static native String getCookies();
     public static native String getCommunityHost();
 
@@ -13,9 +12,6 @@ public class PrincipiaBackend
     public static native void setarg(String arg);
 
     public static native void textEditDone(String text);
-
-    public static native boolean isPaused();
-    public static native void setPaused(boolean b);
 
     public static native String getLuaScript();
     public static native void setLuaScript(String code);
