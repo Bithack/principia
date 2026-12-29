@@ -21,7 +21,7 @@ void main() {
     SET_AMBIENT_OCCL
 
     FS_diffuse_texcoord = vec4(
-            clamp(dot(LIGHT, nor)*_DIFFUSE, 0., 1.),
+            max(dot(LIGHT, nor)*_DIFFUSE, 0.),
             0.,
             texcoord.x,
             texcoord.y

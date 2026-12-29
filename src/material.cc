@@ -337,7 +337,7 @@ GLSL(
         vec4 pos = MVP*vec4(position, 1.);
         SET_SHADOW
         SET_AMBIENT_OCCL
-        FS_diffuse = vec2(clamp(dot(LIGHT, nor)*_DIFFUSE, 0., 1.), .05*nor.z);
+        FS_diffuse = vec2(max(dot(LIGHT, nor)*_DIFFUSE, 0.), .05*nor.z);
         gl_Position = pos;
     }
 ),

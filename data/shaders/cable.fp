@@ -6,7 +6,7 @@ VARYINGS
 
 void main() {
     vec3 n = normalize(FS_normal);
-    float diffuse = clamp(dot(LIGHT, n)*_DIFFUSE, 0., 1.);
+    float diffuse = max(dot(LIGHT, n)*_DIFFUSE, 0.);
     float ambient = _AMBIENT + .25*n.z;
     vec4 color = vec4(.4, .4, .4, 1.);
 
