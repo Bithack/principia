@@ -169,8 +169,8 @@ static entity* new_integergate() { return new integergate(); }
 static entity* new_ceilgate() { return new ceilgate(); }
 static entity* new_squaregate() { return new squaregate(); }
 static entity* new_sqrtgate() { return new sqrtgate(); }
-static entity* new_ball_wood() { return new ball(0); }
-static entity* new_ball_iron() { return new ball(1); }
+static entity* new_ball_wood() { return new ball(BALL_WOOD); }
+static entity* new_ball_iron() { return new ball(BALL_METAL); }
 static entity* new_generator() { return new generator(); }
 static entity* new_powercable() { return new cable(CABLE_BLACK); }
 static entity* new_signalcable() { return new cable(CABLE_RED); }
@@ -286,7 +286,7 @@ static entity* new_sawtooth() { return new sawtooth(); }
 static entity* new_jumper() { return new jumper(); }
 static entity* new_ibox() { return new box(1); }
 static entity* new_pbox() { return new box(2); }
-static entity* new_iball() { return new ball(2); }
+static entity* new_iball() { return new ball(BALL_INTERACTIVE); }
 static entity* new_halfunpack() { return new halfunpack(); }
 static entity* new_halfpack() { return new halfpack(); }
 static entity* new_eatan2() { return new eatan2(); }
@@ -401,6 +401,7 @@ static entity* new_treasure_chest() { return new treasure_chest(); }
 static entity* new_decoration() { return new decoration(); }
 static entity* new_megasplitter() { return new megasplitter(); }
 static entity* new_ladder_step() { return new ladder_step(); }
+static entity* new_plastic_ball() { return new ball(BALL_PLASTIC); }
 
 uint32_t of::_id = 1;
 
@@ -631,6 +632,7 @@ static entity* (*c_creator[])() = {
     &new_megasplitter,
     &new_ladder_step,
     &new_mini_spikebot, /* 225 */
+    &new_plastic_ball
 };
 
 static int num_creators = sizeof(c_creator)/sizeof(void*);

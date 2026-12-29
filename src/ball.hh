@@ -2,6 +2,13 @@
 
 #include "entity.hh"
 
+enum {
+    BALL_WOOD,
+    BALL_METAL,
+    BALL_INTERACTIVE,
+    BALL_PLASTIC,
+};
+
 void ball_update_customz(struct tms_entity *e);
 
 /**
@@ -35,12 +42,19 @@ class ball : public entity {
     void layermove(int dir);
 
     void add_to_world();
-    const char* get_name(){
-        if (btype == 0)
+    const char* get_name() {
+        if (btype == BALL_WOOD)
             return "Ball";
-        else if (btype == 1)
+        else if (btype == BALL_METAL)
             return "Metal Ball";
-        else
+        else if (btype == BALL_INTERACTIVE)
             return "Interactive Ball";
-    };
+        else if (btype == BALL_PLASTIC)
+            return "Plastic Ball";
+        else
+            return "Unknown Ball";
+    }
+
+    void set_color(tvec4 c);
+    tvec4 get_color();
 };

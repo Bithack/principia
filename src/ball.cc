@@ -1,7 +1,7 @@
-#include "material.hh"
 #include "ball.hh"
-#include "world.hh"
+#include "material.hh"
 #include "model.hh"
+#include "world.hh"
 
 void ball_update_customz(struct tms_entity *e) {
     ball *b = (ball*)e;
@@ -37,16 +37,27 @@ ball::ball(int type) {
     this->set_mesh(mesh_factory::get_mesh(MODEL_SPHERE));
 
     switch (type) {
-        case 0: // Ball
+        case BALL_WOOD:
             this->set_material(&m_wood);
             break;
-        case 1: // Metal ball
+        case BALL_METAL:
             this->set_material(&m_iron);
             this->set_flag(ENTITY_IS_MAGNETIC, true);
             break;
-        case 2: // Interactive ball
+        case BALL_INTERACTIVE:
             this->set_material(&m_interactive);
             this->set_flag(ENTITY_IS_INTERACTIVE, true);
+            break;
+        case BALL_PLASTIC:
+            this->set_material(&m_plastic);
+            this->set_flag(ENTITY_HAS_CONFIG, true);
+            this->set_flag(ENTITY_IS_PLASTIC, true);
+            this->dialog_id = DIALOG_BEAM_COLOR;
+            this->set_num_properties(3);
+            this->properties[0].type = P_FLT;
+            this->properties[1].type = P_FLT;
+            this->properties[2].type = P_FLT;
+            this->set_color4(.5f, .3f, .3f);
             break;
     }
 
@@ -61,6 +72,16 @@ void ball::on_load(bool created, bool has_state) {
     this->layer_new = this->get_layer();
     this->layer_old = this->get_layer();
     this->layer_blend = 1.f;
+
+    if (this->btype == BALL_PLASTIC) {
+        float r = this->properties[0].v.f;
+        float g = this->properties[1].v.f;
+        float b = this->properties[2].v.f;
+        this->set_uniform("~color", r, g, b, 1.f);
+
+        if (created)
+            this->set_color4(r, g, b);
+    }
 }
 
 void ball::setup() {
@@ -115,3 +136,26 @@ void ball::add_to_world() {
     ((struct tms_entity*)this)->update = tms::_oopassthrough_entity_update;
 }
 
+void ball::set_color(tvec4 c) {
+    if (this->btype != BALL_PLASTIC)
+        return;
+
+    this->properties[0].v.f = c.r;
+    this->properties[1].v.f = c.g;
+    this->properties[2].v.f = c.b;
+    this->set_uniform("~color", TVEC4_INLINE(c));
+
+    if (this->gr)
+        W->add_action(this->id, ACTION_FINALIZE_GROUP);
+}
+
+tvec4 ball::get_color() {
+    if (this->btype != BALL_PLASTIC)
+        return tvec4f(0.f, 0.f, 0.f, 0.f);
+
+    float r = this->properties[0].v.f;
+    float g = this->properties[1].v.f;
+    float b = this->properties[2].v.f;
+
+    return tvec4f(r, g, b, 1.0f);
+}
