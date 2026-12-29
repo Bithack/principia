@@ -2705,7 +2705,9 @@ int game::render() {
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     } else {
         if (material_factory::background_id == BG_COLORED_SPACE) {
-            glClearColor(this->state.bg_color.r, this->state.bg_color.g, this->state.bg_color.b, 1.f);
+            glClearColor(GAMMA_CORRECTF(this->state.bg_color.r),
+                    GAMMA_CORRECTF(this->state.bg_color.g),
+                    GAMMA_CORRECTF(this->state.bg_color.b), 1.f);
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         } else if (material_factory::background_id == BG_SPACE || material_factory::background_id == BG_OUTDOOR) {
             tms_assertf((ierr = glGetError()) == 0, "gl error %d in game::render before space bg", ierr);
