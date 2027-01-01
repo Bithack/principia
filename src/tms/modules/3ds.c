@@ -32,8 +32,8 @@ load_3ds_model(struct tms_model *model,
     SDL_SeekIO(fp, 0, SEEK_SET);
 
     while (SDL_TellIO(fp) < filesz) {
-        SDL_ReadIO(fp, &chunk_id, 2);
-        SDL_ReadIO(fp, &chunk_len, 4);
+        SDL_ReadU16LE(fp, &chunk_id);
+        SDL_ReadU32LE(fp, &chunk_len);
 
         //tms_debugf("chunk id: %x, chunk size: %d", chunk_id, chunk_len);
 
@@ -59,7 +59,7 @@ load_3ds_model(struct tms_model *model,
                 break;
 
             case 0x4110: /* vertices list */
-                SDL_ReadIO(fp, &num_items, 2);
+                SDL_ReadU16LE(fp, &num_items);
 
                 //tms_debugf("found vertices chunk, num items: %d", num_items);
 
@@ -77,14 +77,21 @@ load_3ds_model(struct tms_model *model,
                 tms_gbuffer_realloc(model->vertices, sz + num_items * sizeof(struct mdl_vert));
                 vertex_buf = (struct mdl_vert *)(model->vertices->buf+sz);
 
-                for (int x=0; x<num_items; x++) {
-                    SDL_ReadIO(fp, &vertex_buf[x].pos, 4 * 3);
+                for (int x = 0; x < num_items; x++) {
+                    uint32_t v;
+                    SDL_ReadU32LE(fp, &v);
+                    memcpy(&vertex_buf[x].pos.x, &v, sizeof(float));
+                    SDL_ReadU32LE(fp, &v);
+                    memcpy(&vertex_buf[x].pos.y, &v, sizeof(float));
+                    SDL_ReadU32LE(fp, &v);
+                    memcpy(&vertex_buf[x].pos.z, &v, sizeof(float));
+
                     vertex_buf[x].nor = (tvec3){0,0,0};
                 }
                 break;
 
             case 0x4120: /* faces list */
-                SDL_ReadIO(fp, &num_items, 2);
+                SDL_ReadU16LE(fp, &num_items);
                 // tms_debugf("found faces chunk, num items: %d", num_items);
                 tms_assertf(num_indices == 0, "face list specified more than once, not supported");
                 num_indices = num_items * 3;
@@ -93,9 +100,10 @@ load_3ds_model(struct tms_model *model,
                 tms_gbuffer_realloc(model->indices, sz+ num_indices * sizeof(uint16_t));
                 index_buf = (uint16_t *)(model->indices->buf + sz);
 
-                for (int x=0; x<num_items; x++) {
+                for (int x = 0; x < num_items; x++) {
                     uint16_t _i[4];
-                    SDL_ReadIO(fp, &_i, (sizeof(uint16_t) * 4));
+                    for (int n = 0; n < 4; n++)
+                        SDL_ReadU16LE(fp, &_i[n]);
 
                     /* calculate this face's normal and update the vertices */
                     tvec3 a = vertex_buf[_i[0]].pos;
@@ -117,14 +125,18 @@ load_3ds_model(struct tms_model *model,
                 break;
 
             case 0x4140: /* texture coordinates */
-                SDL_ReadIO(fp, &num_items, 2);
+                SDL_ReadU16LE(fp, &num_items);
 
                 // tms_debugf("found uv mapping chunk, num items: %d", num_items);
                 tms_assertf(num_vertices != 0, "oops! texture coordinates specified before vertices list, unsupported at this time");
                 //tms_assertf(num_items*sizeof(struct mdl_vert) == vertices->size, "number texture coordinates does not match number of vertices");
 
                 for (int x=0; x<num_items; x++) {
-                    SDL_ReadIO(fp, &vertex_buf[x].uv, 4 * 2);
+                    uint32_t v;
+                    SDL_ReadU32LE(fp, &v);
+                    memcpy(&vertex_buf[x].uv.x, &v, sizeof(float));
+                    SDL_ReadU32LE(fp, &v);
+                    memcpy(&vertex_buf[x].uv.y, &v, sizeof(float));
                 }
 
                 break;
