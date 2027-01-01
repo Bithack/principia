@@ -764,9 +764,10 @@ bool pkginfo::open(int type, uint32_t id) {
     }
 
     _fread(&this->version, 1, 1, fp);
-    if (this->version >= 2)
+    if (this->version >= 2) {
         _fread(&this->community_id, 1, sizeof(uint32_t), fp);
-    else
+        this->community_id = SDL_Swap32LE(this->community_id);
+    } else
         this->community_id = 0;
 
     _fread(this->name, 1, 255, fp);
@@ -786,6 +787,7 @@ bool pkginfo::open(int type, uint32_t id) {
 
     for (int x=0; x<this->num_levels; x++) {
         _fread(&this->levels[x], 1, sizeof(uint32_t), fp);
+        this->levels[x] = SDL_Swap32LE(this->levels[x]);
     }
 
     _fclose(fp);
